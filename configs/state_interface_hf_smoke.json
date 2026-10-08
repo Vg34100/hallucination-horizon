@@ -1,0 +1,92 @@
+{
+  "_comment": "Tiny Hugging Face real-model smoke (pipeline check, NOT evidence): smoke bank, 5 states x 4 serializers x 2 samples = 40 generations. Uses the locally cached BASE model meta-llama/Llama-3.1-8B (pinned snapshot); it has no chat template, so hf.chat_template is deliberately 'never' (raw prompt). Swap in an instruct model (chat_template 'require') for anything resembling the POC.",
+  "name": "si_hf_smoke",
+  "state_bank": {
+    "name": "smoke_v1",
+    "path": "data/state_banks/smoke_v1.jsonl",
+    "n_states": 5,
+    "base_seed": 202,
+    "grid_sizes": [
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    "wall_densities": [
+      0.2,
+      0.3
+    ],
+    "min_distance": 2,
+    "min_branching_factor": 2,
+    "detour_fraction": 0.4
+  },
+  "serializers": [
+    "natural_language",
+    "json",
+    "key_value",
+    "predicates"
+  ],
+  "prompt_template": "minimal_action_only/v1",
+  "samples_per_cell": 2,
+  "seed": 4,
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_tokens": 16
+  },
+  "models": [
+    {
+      "model_id": "llama3.1-8b-base-nf4",
+      "provider": "huggingface",
+      "model": "meta-llama/Llama-3.1-8B",
+      "hf": {
+        "dtype": "bfloat16",
+        "quantization": "bnb_4bit",
+        "bnb_4bit_quant_type": "nf4",
+        "bnb_4bit_compute_dtype": "bfloat16",
+        "bnb_4bit_use_double_quant": true,
+        "device_map": "cuda",
+        "chat_template": "never",
+        "local_files_only": true,
+        "revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b"
+      }
+    }
+  ],
+  "fake_models": [
+    {
+      "model_id": "fake-oracle-invariant",
+      "provider": "fake",
+      "model": "oracle",
+      "fake": {
+        "behavior": "oracle",
+        "epsilon": 0.2,
+        "malformed_rate": 0.05
+      }
+    },
+    {
+      "model_id": "fake-oracle-json-sensitive",
+      "provider": "fake",
+      "model": "oracle",
+      "fake": {
+        "behavior": "oracle",
+        "epsilon": {
+          "default": 0.1,
+          "json": 0.7
+        },
+        "malformed_rate": 0.05
+      }
+    }
+  ],
+  "output_dir": "results/state_interface",
+  "analysis": {
+    "bootstrap_samples": 1000,
+    "permutation_samples": 500,
+    "ci_level": 0.95,
+    "min_samples_for_js": 2,
+    "seed": 20260101
+  }
+}

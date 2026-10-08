@@ -6,3 +6,8 @@ docs/references
 data/runs
 *.png
 __pycache__
+*.egg-info
+.pytest_cache
+# state_interface run outputs (fake/smoke runs are disposable; archive real runs deliberately)
+results/
+*:Zone.Identifier

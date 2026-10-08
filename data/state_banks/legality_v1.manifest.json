@@ -1,0 +1,82 @@
+{
+  "bank_name": "legality_v1",
+  "config": {
+    "base_seed": 20261008,
+    "detour_fraction": null,
+    "exclude_banks": [
+      "data/state_banks/poc_v1.jsonl",
+      "data/state_banks/smoke_v1.jsonl",
+      "data/state_banks/tiny_v1.jsonl",
+      "data/state_banks/calibration_v1.jsonl",
+      "data/state_banks/direction_v1.jsonl"
+    ],
+    "grid_sizes": [
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    "max_attempts": 200000,
+    "max_distance": null,
+    "min_adjacent_walls": 1,
+    "min_branching_factor": 1,
+    "min_distance": 2,
+    "n_states": 40,
+    "name": "legality_v1",
+    "path": "data/state_banks/legality_v1.jsonl",
+    "purpose": "CALIBRATION ONLY (capability decomposition) - NOT paper-evaluation data",
+    "wall_densities": [
+      0.25,
+      0.35
+    ]
+  },
+  "distributions": {
+    "branching_factor": {
+      "1": 7,
+      "2": 23,
+      "3": 10
+    },
+    "n_optimal_actions": {
+      "1": 32,
+      "2": 8
+    },
+    "shortest_distance": {
+      "10": 2,
+      "2": 9,
+      "3": 6,
+      "4": 6,
+      "5": 6,
+      "6": 7,
+      "7": 3,
+      "8": 1
+    }
+  },
+  "generation_stats": {
+    "attempts": 114,
+    "difficulty_class_counts": {
+      "detour": 10,
+      "direct": 30
+    },
+    "rejections": {
+      "branching_too_low": 0,
+      "distance_out_of_range": 10,
+      "duplicate": 0,
+      "in_excluded_bank": 0,
+      "stratum_full": 0,
+      "too_few_adjacent_walls": 33,
+      "too_few_open_cells": 0,
+      "unreachable": 31
+    }
+  },
+  "generator": "uniform_random_walls/v1",
+  "jsonl_sha256": "6e12646fdaf076fb65da99c7a5cc5358cda1b2f1e92f725db15a3eaea44c240b",
+  "n_greedy_misleading_states": 6,
+  "n_states": 40,
+  "n_tied_optimal_states": 8,
+  "record_schema": "state_bank_record/v1",
+  "state_schema": "canonical_grid_state/v1"
+}

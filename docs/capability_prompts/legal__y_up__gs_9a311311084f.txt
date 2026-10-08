@@ -1,0 +1,66 @@
+diagnostic: legal
+interface: Y_UP (natural_language_yup@v1)
+template: legal_moves_reasoning/v1
+parser: legal_set_final_line/v1
+task: legal_moves
+state_id: gs_9a311311084f
+ground truth: valid=['N', 'E'] optimal=['N', 'E']
+debug picture (canonical frame, N up; NOT shown to the model):
+#..#.
+...#G
+.##..
+#....
+.#A..
+
+============================== EXPERIMENT PROMPT ==============================
+You control an agent in a grid world.
+Each action moves the agent one cell. Moving into a wall or outside the grid is not allowed.
+Every wall is listed in the state description; all other cells in the grid are open.
+
+State description:
+The grid is 5 cells wide and 5 cells tall.
+Positions are written as (x, y).
+Position (0, 0) is the south-west corner.
+x increases toward the east and y increases toward the north.
+Action N moves one cell north (y increases by 1).
+Action S moves one cell south (y decreases by 1).
+Action E moves one cell east (x increases by 1).
+Action W moves one cell west (x decreases by 1).
+The agent is at (2, 0).
+The goal is at (4, 3).
+There are walls at (1, 0), (0, 1), (1, 2), (2, 2), (3, 3), (0, 4), and (3, 4).
+
+Available actions: N, S, E, W
+Task: identify every action that is legal from the agent's current position, meaning that it moves the agent into an open cell inside the grid. You do not need to plan a route to the goal.
+You may reason briefly before answering. The last line of your reply must have exactly this form:
+LEGAL: <actions>
+where <actions> is a comma-separated list of all legal actions (for example: LEGAL: N, E).
+
+============================== EXACT MODEL INPUT (chat_template) ==============================
+<|im_start|>system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+You control an agent in a grid world.
+Each action moves the agent one cell. Moving into a wall or outside the grid is not allowed.
+Every wall is listed in the state description; all other cells in the grid are open.
+
+State description:
+The grid is 5 cells wide and 5 cells tall.
+Positions are written as (x, y).
+Position (0, 0) is the south-west corner.
+x increases toward the east and y increases toward the north.
+Action N moves one cell north (y increases by 1).
+Action S moves one cell south (y decreases by 1).
+Action E moves one cell east (x increases by 1).
+Action W moves one cell west (x decreases by 1).
+The agent is at (2, 0).
+The goal is at (4, 3).
+There are walls at (1, 0), (0, 1), (1, 2), (2, 2), (3, 3), (0, 4), and (3, 4).
+
+Available actions: N, S, E, W
+Task: identify every action that is legal from the agent's current position, meaning that it moves the agent into an open cell inside the grid. You do not need to plan a route to the goal.
+You may reason briefly before answering. The last line of your reply must have exactly this form:
+LEGAL: <actions>
+where <actions> is a comma-separated list of all legal actions (for example: LEGAL: N, E).<|im_end|>
+<|im_start|>assistant
+

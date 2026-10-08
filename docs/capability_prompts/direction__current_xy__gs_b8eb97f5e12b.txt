@@ -1,0 +1,64 @@
+diagnostic: direction
+interface: CURRENT_XY (natural_language@v1)
+template: brief_reasoning_final/v1
+parser: final_line/v1
+task: next_action
+state_id: gs_b8eb97f5e12b
+ground truth: valid=['N', 'E'] optimal=['N']
+debug picture (canonical frame, N up; NOT shown to the model):
+.....
+G....
+.....
+.....
+A....
+
+============================== EXPERIMENT PROMPT ==============================
+You control an agent in a grid world. Your task is to reach the goal in as few moves as possible.
+Each action moves the agent one cell. Moving into a wall or outside the grid is not allowed.
+Every wall is listed in the state description; all other cells in the grid are open.
+
+State description:
+The grid is 5 cells wide and 5 cells tall.
+Positions are written as (x, y).
+Position (0, 0) is the north-west corner.
+x increases toward the east and y increases toward the south.
+Action N moves one cell north (y decreases by 1).
+Action S moves one cell south (y increases by 1).
+Action E moves one cell east (x increases by 1).
+Action W moves one cell west (x decreases by 1).
+The agent is at (0, 4).
+The goal is at (0, 1).
+There are no walls.
+
+Available actions: N, S, E, W
+You may reason briefly before answering. The last line of your reply must have exactly this form:
+FINAL: <action>
+where <action> is one of N, S, E, or W.
+
+============================== EXACT MODEL INPUT (chat_template) ==============================
+<|im_start|>system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+You control an agent in a grid world. Your task is to reach the goal in as few moves as possible.
+Each action moves the agent one cell. Moving into a wall or outside the grid is not allowed.
+Every wall is listed in the state description; all other cells in the grid are open.
+
+State description:
+The grid is 5 cells wide and 5 cells tall.
+Positions are written as (x, y).
+Position (0, 0) is the north-west corner.
+x increases toward the east and y increases toward the south.
+Action N moves one cell north (y decreases by 1).
+Action S moves one cell south (y increases by 1).
+Action E moves one cell east (x increases by 1).
+Action W moves one cell west (x decreases by 1).
+The agent is at (0, 4).
+The goal is at (0, 1).
+There are no walls.
+
+Available actions: N, S, E, W
+You may reason briefly before answering. The last line of your reply must have exactly this form:
+FINAL: <action>
+where <action> is one of N, S, E, or W.<|im_end|>
+<|im_start|>assistant
+

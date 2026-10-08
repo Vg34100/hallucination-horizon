@@ -1,0 +1,28 @@
+{
+  "gate_id": "final_competence_gate/v1",
+  "purpose": "Pre-specified competence gate for the candidate frozen POC interface. Defined and saved BEFORE the final_competence_v1 bank was generated and before any model output for it. CALIBRATION ONLY - not paper-evaluation data.",
+  "defined_at_utc": "2026-10-06T22:05:29+00:00",
+  "condition": {
+    "model": "Qwen/Qwen2.5-7B-Instruct @ a09a35458c702b33eeacc393d103063234e8bc28 (HF, bnb_4bit nf4, bf16 compute)",
+    "serializer": "natural_language_yup_legal@v1 (y-up natural language + explicit legal-action set)",
+    "prompt_template": "brief_reasoning_final/v1",
+    "parser": "final_line/v1 (strict, no fallback)",
+    "generation": {"temperature": 0.7, "top_p": 0.95, "max_tokens": 1024},
+    "design": "40 fresh states x 5 samples = 200 generations"
+  },
+  "criteria": {
+    "max_parse_failure_rate": 0.10,
+    "min_optimal_action_rate": 0.75,
+    "max_invalid_action_rate": 0.10,
+    "model_minus_best_constant_ci_low_gt": 0.0,
+    "model_minus_marginal_matched_ci_low_gt": 0.0,
+    "tracking_index_ci_low_gt": 0.0
+  },
+  "notes": [
+    "All rates are means over states; CIs are 95% percentile bootstrap resampling states (B=2000).",
+    "Rates use point estimates; the three differences use the CI lower bound.",
+    "The best constant action is chosen post hoc as the constant with the highest optimal rate on these states (conservative for the model).",
+    "Uniform-valid is reported as a reference only and is NOT part of the gate.",
+    "The gate passes only if ALL six criteria pass."
+  ]
+}

@@ -1,0 +1,60 @@
+condition: CURRENT
+state_id: gs_bf821932260a  (bank calibration_v1 index 0)
+serializer: natural_language@v1
+template: minimal_action_only/v1
+parser: strict_exact_label/v1
+max_tokens: 16
+prompt_sha256: 73aa8e2fc617aabc0d24bad43bebdd0c041c1b8c5197c0a6e8440cc43629e9a0
+ground truth: valid=['N', 'S', 'E'] optimal=['N'] distance=2 class=direct
+debug picture (NOT shown to the model):
+G.#.
+...#
+A...
+..#.
+
+============================== EXPERIMENT PROMPT ==============================
+You control an agent in a grid world. Your task is to reach the goal in as few moves as possible.
+Each action moves the agent one cell. Moving into a wall or outside the grid is not allowed.
+Every wall is listed in the state description; all other cells in the grid are open.
+
+State description:
+The grid is 4 cells wide and 4 cells tall.
+Positions are written as (x, y).
+Position (0, 0) is the north-west corner.
+x increases toward the east and y increases toward the south.
+Action N moves one cell north (y decreases by 1).
+Action S moves one cell south (y increases by 1).
+Action E moves one cell east (x increases by 1).
+Action W moves one cell west (x decreases by 1).
+The agent is at (0, 2).
+The goal is at (0, 0).
+There are walls at (2, 0), (3, 1), and (2, 3).
+
+Available actions: N, S, E, W
+Reply with exactly one action label (N, S, E, or W) and nothing else.
+
+============================== EXACT MODEL INPUT (chat_template) ==============================
+<|im_start|>system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+You control an agent in a grid world. Your task is to reach the goal in as few moves as possible.
+Each action moves the agent one cell. Moving into a wall or outside the grid is not allowed.
+Every wall is listed in the state description; all other cells in the grid are open.
+
+State description:
+The grid is 4 cells wide and 4 cells tall.
+Positions are written as (x, y).
+Position (0, 0) is the north-west corner.
+x increases toward the east and y increases toward the south.
+Action N moves one cell north (y decreases by 1).
+Action S moves one cell south (y increases by 1).
+Action E moves one cell east (x increases by 1).
+Action W moves one cell west (x decreases by 1).
+The agent is at (0, 2).
+The goal is at (0, 0).
+There are walls at (2, 0), (3, 1), and (2, 3).
+
+Available actions: N, S, E, W
+Reply with exactly one action label (N, S, E, or W) and nothing else.<|im_end|>
+<|im_start|>assistant
+

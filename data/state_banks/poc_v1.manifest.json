@@ -1,0 +1,88 @@
+{
+  "bank_name": "poc_v1",
+  "config": {
+    "base_seed": 20261005,
+    "detour_fraction": 0.5,
+    "grid_sizes": [
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "max_attempts": 200000,
+    "max_distance": null,
+    "min_branching_factor": 2,
+    "min_distance": 2,
+    "n_states": 200,
+    "name": "poc_v1",
+    "path": "data/state_banks/poc_v1.jsonl",
+    "wall_densities": [
+      0.15,
+      0.25,
+      0.35
+    ]
+  },
+  "distributions": {
+    "branching_factor": {
+      "2": 88,
+      "3": 73,
+      "4": 39
+    },
+    "n_optimal_actions": {
+      "1": 107,
+      "2": 91,
+      "3": 2
+    },
+    "shortest_distance": {
+      "10": 8,
+      "11": 4,
+      "12": 2,
+      "13": 3,
+      "14": 1,
+      "15": 4,
+      "17": 1,
+      "2": 17,
+      "3": 23,
+      "4": 25,
+      "5": 37,
+      "6": 23,
+      "7": 21,
+      "8": 19,
+      "9": 12
+    }
+  },
+  "generation_stats": {
+    "attempts": 856,
+    "difficulty_class_counts": {
+      "detour": 100,
+      "direct": 100
+    },
+    "rejections": {
+      "branching_too_low": 81,
+      "distance_out_of_range": 72,
+      "duplicate": 0,
+      "stratum_full": 389,
+      "too_few_open_cells": 0,
+      "unreachable": 114
+    }
+  },
+  "generator": "uniform_random_walls/v1",
+  "jsonl_sha256": "0907e3ca74633f705ab86661b7f59973fcc0968250c2efe0b5304b37298162e6",
+  "n_greedy_misleading_states": 38,
+  "n_states": 200,
+  "n_tied_optimal_states": 93,
+  "record_schema": "state_bank_record/v1",
+  "state_schema": "canonical_grid_state/v1"
+}

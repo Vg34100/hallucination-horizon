@@ -1,0 +1,64 @@
+diagnostic: planning
+interface: ROW_COLUMN (natural_language_rowcol@v1)
+template: brief_reasoning_final/v1
+parser: final_line/v1
+task: next_action
+state_id: gs_5de7a9ab193c
+ground truth: valid=['N', 'S', 'E'] optimal=['N', 'E']
+debug picture (canonical frame, N up; NOT shown to the model):
+..#.#
+.G...
+..#..
+A..##
+.....
+
+============================== EXPERIMENT PROMPT ==============================
+You control an agent in a grid world. Your task is to reach the goal in as few moves as possible.
+Each action moves the agent one cell. Moving into a wall or outside the grid is not allowed.
+Every wall is listed in the state description; all other cells in the grid are open.
+
+State description:
+The grid has 5 rows and 5 columns.
+Positions are written as (row, column).
+Row 0 is the top (northernmost) row and column 0 is the left (westernmost) column.
+Row numbers increase toward the south (down) and column numbers increase toward the east (right).
+Action N moves one cell north (the row number decreases by 1).
+Action S moves one cell south (the row number increases by 1).
+Action E moves one cell east (the column number increases by 1).
+Action W moves one cell west (the column number decreases by 1).
+The agent is at (row 3, column 0).
+The goal is at (row 1, column 1).
+There are walls at (row 0, column 2), (row 0, column 4), (row 2, column 2), (row 3, column 3), and (row 3, column 4).
+
+Available actions: N, S, E, W
+You may reason briefly before answering. The last line of your reply must have exactly this form:
+FINAL: <action>
+where <action> is one of N, S, E, or W.
+
+============================== EXACT MODEL INPUT (chat_template) ==============================
+<|im_start|>system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+You control an agent in a grid world. Your task is to reach the goal in as few moves as possible.
+Each action moves the agent one cell. Moving into a wall or outside the grid is not allowed.
+Every wall is listed in the state description; all other cells in the grid are open.
+
+State description:
+The grid has 5 rows and 5 columns.
+Positions are written as (row, column).
+Row 0 is the top (northernmost) row and column 0 is the left (westernmost) column.
+Row numbers increase toward the south (down) and column numbers increase toward the east (right).
+Action N moves one cell north (the row number decreases by 1).
+Action S moves one cell south (the row number increases by 1).
+Action E moves one cell east (the column number increases by 1).
+Action W moves one cell west (the column number decreases by 1).
+The agent is at (row 3, column 0).
+The goal is at (row 1, column 1).
+There are walls at (row 0, column 2), (row 0, column 4), (row 2, column 2), (row 3, column 3), and (row 3, column 4).
+
+Available actions: N, S, E, W
+You may reason briefly before answering. The last line of your reply must have exactly this form:
+FINAL: <action>
+where <action> is one of N, S, E, or W.<|im_end|>
+<|im_start|>assistant
+

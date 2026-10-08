@@ -1,0 +1,12 @@
+{
+  "bank": "poc_v2",
+  "purpose": "PAPER EVALUATION DATA (POC v2 primary experiment) - immutable",
+  "created_at_utc": "2026-10-07T23:36:18+00:00",
+  "jsonl_sha256": "2ad1bf0176b3eb75f4c56b1dd44515529a94e2cd7f6a94122ce3f701c09a7b93",
+  "manifest_sha256": "f5adab152c3b6431cb25eaaca73c22d3307ea59796fdeef7980355108641cdd4",
+  "git_commit_at_creation": "e325a089dd104cb741b51b12fcfea936f1c3b28a",
+  "git_worktree_dirty": true,
+  "config": "configs/poc_v2/poc_v2_qwen14b.json",
+  "poc_v2_outputs_existing_at_creation": false,
+  "statement": "Generated from a fixed seed before any POC v2 model output existed; no state selected or removed based on model behaviour."
+}

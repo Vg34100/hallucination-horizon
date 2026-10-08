@@ -1,0 +1,91 @@
+{
+  "bank_name": "planning_v2",
+  "config": {
+    "base_seed": 20261009,
+    "detour_fraction": 0.25,
+    "exclude_banks": [
+      "data/state_banks/poc_v1.jsonl",
+      "data/state_banks/smoke_v1.jsonl",
+      "data/state_banks/tiny_v1.jsonl",
+      "data/state_banks/calibration_v1.jsonl",
+      "data/state_banks/direction_v1.jsonl",
+      "data/state_banks/legality_v1.jsonl"
+    ],
+    "grid_sizes": [
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "max_attempts": 200000,
+    "max_branching_factor": 3,
+    "max_distance": 6,
+    "min_branching_factor": 2,
+    "min_distance": 2,
+    "n_states": 40,
+    "name": "planning_v2",
+    "path": "data/state_banks/planning_v2.jsonl",
+    "purpose": "CALIBRATION ONLY (capability decomposition) - NOT paper-evaluation data",
+    "tied_fraction": 0.25,
+    "wall_densities": [
+      0.1,
+      0.15,
+      0.2
+    ]
+  },
+  "distributions": {
+    "branching_factor": {
+      "2": 20,
+      "3": 20
+    },
+    "n_optimal_actions": {
+      "1": 30,
+      "2": 10
+    },
+    "shortest_distance": {
+      "2": 8,
+      "3": 11,
+      "4": 9,
+      "5": 10,
+      "6": 2
+    }
+  },
+  "generation_stats": {
+    "attempts": 232,
+    "difficulty_class_counts": {
+      "detour|tied": 3,
+      "detour|unique": 8,
+      "direct|tied": 7,
+      "direct|unique": 22
+    },
+    "rejections": {
+      "branching_too_high": 29,
+      "branching_too_low": 10,
+      "distance_out_of_range": 53,
+      "duplicate": 0,
+      "in_excluded_bank": 0,
+      "stratum_full": 92,
+      "too_few_open_cells": 0,
+      "unreachable": 8
+    }
+  },
+  "generator": "uniform_random_walls/v1",
+  "jsonl_sha256": "85355696829d0bd3d4bd2e9fcdbe118e597edc4cd1705c9e4f819fbf4b20461f",
+  "n_greedy_misleading_states": 7,
+  "n_states": 40,
+  "n_tied_optimal_states": 10,
+  "record_schema": "state_bank_record/v1",
+  "state_schema": "canonical_grid_state/v1"
+}

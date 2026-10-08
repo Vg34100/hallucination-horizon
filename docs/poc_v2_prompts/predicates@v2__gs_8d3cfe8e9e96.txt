@@ -1,0 +1,52 @@
+INFRASTRUCTURE SMOKE STATE (calibration bank final_competence_v1, NOT paper data)
+state_id: gs_8d3cfe8e9e96
+serializer: predicates@v2  template: brief_reasoning_final/v1  parser: final_line/v1
+ground truth: legal=['N', 'S', 'W'] optimal=['S', 'W']
+debug picture (canonical frame, north up; NOT shown to the model):
+.#..
+#.#.
+##.A
+.#..
+G...
+
+========================= EXACT MODEL INPUT (Qwen2.5-14B chat template) =========================
+<|im_start|>system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+You control an agent in a grid world. Your task is to reach the goal in as few moves as possible.
+Each action moves the agent one cell. Moving into a wall or outside the grid is not allowed.
+Every wall is listed in the state description; all other cells in the grid are open.
+
+State description:
+grid_width(4).
+grid_height(5).
+position_format(x, y).
+origin(0, 0, south_west).
+x_increases_toward(east).
+y_increases_toward(north).
+action_dx(N, 0).
+action_dy(N, 1).
+action_dx(S, 0).
+action_dy(S, -1).
+action_dx(E, 1).
+action_dy(E, 0).
+action_dx(W, -1).
+action_dy(W, 0).
+agent_at(3, 2).
+goal_at(0, 0).
+wall(1, 1).
+wall(0, 2).
+wall(1, 2).
+wall(0, 3).
+wall(2, 3).
+wall(1, 4).
+legal_action(N).
+legal_action(S).
+legal_action(W).
+
+Available actions: N, S, E, W
+You may reason briefly before answering. The last line of your reply must have exactly this form:
+FINAL: <action>
+where <action> is one of N, S, E, or W.<|im_end|>
+<|im_start|>assistant
+

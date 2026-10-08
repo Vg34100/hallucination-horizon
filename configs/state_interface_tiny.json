@@ -1,0 +1,27 @@
+{
+  "_comment": "Tiny bank + fake models for quick pipeline checks. Not an experiment.",
+  "name": "si_tiny",
+  "state_bank": {
+    "name": "tiny_v1",
+    "path": "data/state_banks/tiny_v1.jsonl",
+    "n_states": 8,
+    "base_seed": 101,
+    "grid_sizes": [[5, 5]],
+    "wall_densities": [0.2, 0.3],
+    "min_distance": 2,
+    "min_branching_factor": 2,
+    "detour_fraction": 0.5
+  },
+  "serializers": ["natural_language", "json", "key_value", "predicates"],
+  "prompt_template": "minimal_action_only/v1",
+  "samples_per_cell": 3,
+  "seed": 1,
+  "generation": {"temperature": 0.7, "top_p": 0.95, "max_tokens": 16},
+  "models": [],
+  "fake_models": [
+    {"model_id": "fake-oracle", "provider": "fake", "model": "oracle",
+     "fake": {"behavior": "oracle", "epsilon": 0.2, "malformed_rate": 0.05}}
+  ],
+  "output_dir": "results/state_interface",
+  "analysis": {"bootstrap_samples": 500, "permutation_samples": 200}
+}

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "state-interface"
+version = "0.1.0"
+description = "Matched-state observation-interface sensitivity POC for LLM agents"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+# Preferred real backend (HuggingFaceProvider). Optional: core code and tests never import these.
+hf = ["torch", "transformers>=4.45", "accelerate", "bitsandbytes"]
+# The legacy class project (src/core, src/agents, src/runners, src/viz) still
+# uses requirements.txt (numpy, matplotlib, networkx, pydantic).
+legacy = ["numpy", "matplotlib", "networkx", "pydantic"]
+
+[project.scripts]
+state-interface = "state_interface.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["state_interface*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

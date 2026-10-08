@@ -1,0 +1,94 @@
+{
+  "bank_name": "final_competence_v2",
+  "config": {
+    "base_seed": 20261011,
+    "detour_fraction": 0.3,
+    "exclude_banks": [
+      "data/state_banks/poc_v1.jsonl",
+      "data/state_banks/smoke_v1.jsonl",
+      "data/state_banks/tiny_v1.jsonl",
+      "data/state_banks/calibration_v1.jsonl",
+      "data/state_banks/direction_v1.jsonl",
+      "data/state_banks/legality_v1.jsonl",
+      "data/state_banks/planning_v2.jsonl",
+      "data/state_banks/final_competence_v1.jsonl"
+    ],
+    "grid_sizes": [
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "max_attempts": 200000,
+    "max_branching_factor": 3,
+    "max_distance": 6,
+    "min_branching_factor": 2,
+    "min_distance": 2,
+    "n_states": 40,
+    "name": "final_competence_v2",
+    "path": "data/state_banks/final_competence_v2.jsonl",
+    "purpose": "CALIBRATION ONLY (final competence gate) - NOT PAPER-EVALUATION DATA",
+    "tied_fraction": 0.1,
+    "wall_densities": [
+      0.1,
+      0.15,
+      0.2
+    ]
+  },
+  "distributions": {
+    "branching_factor": {
+      "2": 24,
+      "3": 16
+    },
+    "n_optimal_actions": {
+      "1": 36,
+      "2": 3,
+      "3": 1
+    },
+    "shortest_distance": {
+      "2": 5,
+      "3": 10,
+      "4": 10,
+      "5": 8,
+      "6": 7
+    }
+  },
+  "generation_stats": {
+    "attempts": 1117,
+    "difficulty_class_counts": {
+      "detour|tied": 1,
+      "detour|unique": 11,
+      "direct|tied": 3,
+      "direct|unique": 25
+    },
+    "rejections": {
+      "branching_too_high": 135,
+      "branching_too_low": 66,
+      "distance_out_of_range": 235,
+      "duplicate": 0,
+      "in_excluded_bank": 0,
+      "stratum_full": 600,
+      "too_few_open_cells": 0,
+      "unreachable": 41
+    }
+  },
+  "generator": "uniform_random_walls/v1",
+  "jsonl_sha256": "43eefa18e26da443465ed6a139cfd78ad47ec8ff704d7e010afcdb9e42198825",
+  "n_greedy_misleading_states": 8,
+  "n_states": 40,
+  "n_tied_optimal_states": 4,
+  "record_schema": "state_bank_record/v1",
+  "state_schema": "canonical_grid_state/v1"
+}

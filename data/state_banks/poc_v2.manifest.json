@@ -1,0 +1,102 @@
+{
+  "bank_name": "poc_v2",
+  "config": {
+    "balance_unique_direction": true,
+    "base_seed": 20261007,
+    "detour_fraction": 0.35,
+    "exclude_banks": [
+      "data/state_banks/calibration_v1.jsonl",
+      "data/state_banks/direction_v1.jsonl",
+      "data/state_banks/final_competence_v1.jsonl",
+      "data/state_banks/final_competence_v2.jsonl",
+      "data/state_banks/legality_v1.jsonl",
+      "data/state_banks/planning_v2.jsonl",
+      "data/state_banks/poc_v1.jsonl",
+      "data/state_banks/smoke_v1.jsonl",
+      "data/state_banks/tiny_v1.jsonl"
+    ],
+    "grid_sizes": [
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "max_attempts": 200000,
+    "max_branching_factor": 3,
+    "max_distance": 6,
+    "min_branching_factor": 2,
+    "min_distance": 2,
+    "n_states": 200,
+    "name": "poc_v2",
+    "path": "data/state_banks/poc_v2.jsonl",
+    "purpose": "PAPER EVALUATION DATA (POC v2 primary experiment) - immutable once generated",
+    "tied_fraction": 0.25,
+    "wall_densities": [
+      0.1,
+      0.15,
+      0.2
+    ]
+  },
+  "distributions": {
+    "branching_factor": {
+      "2": 113,
+      "3": 87
+    },
+    "n_optimal_actions": {
+      "1": 149,
+      "2": 49,
+      "3": 2
+    },
+    "shortest_distance": {
+      "2": 47,
+      "3": 33,
+      "4": 49,
+      "5": 41,
+      "6": 30
+    }
+  },
+  "generation_stats": {
+    "attempts": 3680,
+    "difficulty_class_counts": {
+      "detour|tied": 18,
+      "detour|unique|E": 13,
+      "detour|unique|N": 13,
+      "detour|unique|S": 13,
+      "detour|unique|W": 13,
+      "direct|tied": 33,
+      "direct|unique|E": 25,
+      "direct|unique|N": 24,
+      "direct|unique|S": 24,
+      "direct|unique|W": 24
+    },
+    "rejections": {
+      "branching_too_high": 363,
+      "branching_too_low": 224,
+      "distance_out_of_range": 718,
+      "duplicate": 1,
+      "in_excluded_bank": 1,
+      "stratum_full": 2009,
+      "too_few_open_cells": 0,
+      "unreachable": 164
+    }
+  },
+  "generator": "uniform_random_walls/v1",
+  "jsonl_sha256": "2ad1bf0176b3eb75f4c56b1dd44515529a94e2cd7f6a94122ce3f701c09a7b93",
+  "n_greedy_misleading_states": 50,
+  "n_states": 200,
+  "n_tied_optimal_states": 51,
+  "record_schema": "state_bank_record/v1",
+  "state_schema": "canonical_grid_state/v1"
+}

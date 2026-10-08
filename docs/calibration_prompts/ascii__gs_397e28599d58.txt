@@ -1,0 +1,75 @@
+condition: ASCII
+state_id: gs_397e28599d58  (bank calibration_v1 index 5)
+serializer: ascii_grid@v1
+template: brief_reasoning_final/v1
+parser: final_line/v1
+max_tokens: 1024
+prompt_sha256: 61d3d40deb3ffac85252018efb439fc90b4c450d58e1ca03b5d2eb775f7c601f
+ground truth: valid=['N', 'S', 'E'] optimal=['S'] distance=4 class=detour
+debug picture (NOT shown to the model):
+.....
+#....
+G#A..
+.....
+...#.
+
+============================== EXPERIMENT PROMPT ==============================
+You control an agent in a grid world. Your task is to reach the goal in as few moves as possible.
+Each action moves the agent one cell. Moving into a wall or outside the grid is not allowed.
+Every wall is listed in the state description; all other cells in the grid are open.
+
+State description:
+The grid is 5 cells wide and 5 cells tall.
+Positions are written as (x, y).
+Position (0, 0) is the north-west corner.
+x increases toward the east and y increases toward the south.
+Action N moves one cell north (y decreases by 1).
+Action S moves one cell south (y increases by 1).
+Action E moves one cell east (x increases by 1).
+Action W moves one cell west (x decreases by 1).
+Map legend: A = agent, G = goal, # = wall, . = open cell.
+Map rows run from y = 0 (north, top) to y = 4 (south, bottom); columns run from x = 0 (west, left) to x = 4 (east, right).
+x:   0 1 2 3 4
+y=0: . . . . .
+y=1: # . . . .
+y=2: G # A . .
+y=3: . . . . .
+y=4: . . . # .
+
+Available actions: N, S, E, W
+You may reason briefly before answering. The last line of your reply must have exactly this form:
+FINAL: <action>
+where <action> is one of N, S, E, or W.
+
+============================== EXACT MODEL INPUT (chat_template) ==============================
+<|im_start|>system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+You control an agent in a grid world. Your task is to reach the goal in as few moves as possible.
+Each action moves the agent one cell. Moving into a wall or outside the grid is not allowed.
+Every wall is listed in the state description; all other cells in the grid are open.
+
+State description:
+The grid is 5 cells wide and 5 cells tall.
+Positions are written as (x, y).
+Position (0, 0) is the north-west corner.
+x increases toward the east and y increases toward the south.
+Action N moves one cell north (y decreases by 1).
+Action S moves one cell south (y increases by 1).
+Action E moves one cell east (x increases by 1).
+Action W moves one cell west (x decreases by 1).
+Map legend: A = agent, G = goal, # = wall, . = open cell.
+Map rows run from y = 0 (north, top) to y = 4 (south, bottom); columns run from x = 0 (west, left) to x = 4 (east, right).
+x:   0 1 2 3 4
+y=0: . . . . .
+y=1: # . . . .
+y=2: G # A . .
+y=3: . . . . .
+y=4: . . . # .
+
+Available actions: N, S, E, W
+You may reason briefly before answering. The last line of your reply must have exactly this form:
+FINAL: <action>
+where <action> is one of N, S, E, or W.<|im_end|>
+<|im_start|>assistant
+

@@ -1,0 +1,64 @@
+{
+  "bank_name": "tiny_v1",
+  "config": {
+    "base_seed": 101,
+    "detour_fraction": 0.5,
+    "grid_sizes": [
+      [
+        5,
+        5
+      ]
+    ],
+    "max_attempts": 200000,
+    "max_distance": null,
+    "min_branching_factor": 2,
+    "min_distance": 2,
+    "n_states": 8,
+    "name": "tiny_v1",
+    "path": "data/state_banks/tiny_v1.jsonl",
+    "wall_densities": [
+      0.2,
+      0.3
+    ]
+  },
+  "distributions": {
+    "branching_factor": {
+      "2": 4,
+      "3": 2,
+      "4": 2
+    },
+    "n_optimal_actions": {
+      "1": 4,
+      "2": 4
+    },
+    "shortest_distance": {
+      "2": 2,
+      "3": 1,
+      "5": 3,
+      "6": 1,
+      "8": 1
+    }
+  },
+  "generation_stats": {
+    "attempts": 83,
+    "difficulty_class_counts": {
+      "detour": 4,
+      "direct": 4
+    },
+    "rejections": {
+      "branching_too_low": 10,
+      "distance_out_of_range": 15,
+      "duplicate": 0,
+      "stratum_full": 38,
+      "too_few_open_cells": 0,
+      "unreachable": 12
+    }
+  },
+  "generator": "uniform_random_walls/v1",
+  "jsonl_sha256": "e28411fa109924cd0321a65a49bc4c1006b49febfcf4633145b254a1fb608c73",
+  "n_greedy_misleading_states": 2,
+  "n_states": 8,
+  "n_tied_optimal_states": 4,
+  "record_schema": "state_bank_record/v1",
+  "state_schema": "canonical_grid_state/v1"
+}
