@@ -1,0 +1,108 @@
+{
+  "purpose": "Launch manifest for the frozen POC v2 matched-state experiment. Written BEFORE any POC v2 model output.",
+  "written_at_utc": "2026-10-08T04:02:06+00:00",
+  "code_commit": "a92b937067db96fbcc138dd342976bd77997a971",
+  "branch": "poc-v2-frozen",
+  "research_question": "Holding latent state, objective, action space, action semantics, and exposed decision-relevant information fixed, how much does changing only the observation serialization alter the agent policy beyond ordinary within-serializer sampling variability?",
+  "hashes_sha256": {
+    "configs/poc_v2/poc_v2_qwen14b.json": "6678f7b0589865bd058310bdc3824d816ace1d6b83592bdc1cdd8cd9e3e2f89b",
+    "data/state_banks/poc_v2.jsonl": "2ad1bf0176b3eb75f4c56b1dd44515529a94e2cd7f6a94122ce3f701c09a7b93",
+    "data/state_banks/poc_v2.manifest.json": "f5adab152c3b6431cb25eaaca73c22d3307ea59796fdeef7980355108641cdd4",
+    "data/state_banks/poc_v2.provenance.json": "67960375d92a5e3e001985a486dc9a5454be285df7a894706ceda0c8bcd95731",
+    "configs/final_competence/gate_v1.json": "84612f3a3a1f9c97d5949735370957b6e6ecc9eac11698fe00a9c79d0a228a31",
+    "docs/poc_v2/environment_hf.txt": "65066b66c1db1ef96a43136d04f8ef99d7a22eacf8887502bf210d20906dbd69"
+  },
+  "experiment_identity_hash": "db1b8c434bb8b22c0936ba630b6a69e3cbebc258018e4f33950e16f27a673e2d",
+  "expected_run_id": "si_poc_v2_qwen14b-hf-db1b8c434b",
+  "expected_run_dir": "results/state_interface/poc_v2/si_poc_v2_qwen14b-hf-db1b8c434b",
+  "design": {
+    "states": 200,
+    "serializers": [
+      "natural_language@v2",
+      "json@v2",
+      "key_value@v2",
+      "predicates@v2"
+    ],
+    "samples_per_cell": 5,
+    "generations": 4000,
+    "bank": {
+      "name": "poc_v2",
+      "base_seed": 20261007,
+      "n_states": 200
+    },
+    "prompt_template": "brief_reasoning_final/v1",
+    "parser": "final_line/v1",
+    "task": "next_action"
+  },
+  "model": {
+    "repo": "Qwen/Qwen2.5-14B-Instruct",
+    "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "tokenizer": "same repo and revision (hf.tokenizer=null)",
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "quantization": "bnb_4bit",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_use_double_quant": true,
+    "dtype": "bfloat16",
+    "device_map": "cuda",
+    "local_files_only": true
+  },
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_tokens": 1024,
+    "top_k": null,
+    "num_ctx": null,
+    "sampler": "per_row_seeded_batch/v2",
+    "batch_size": 5,
+    "model_card_defaults": "not applied (explicit GenerationConfig; neutral repetition_penalty/min_p/typical/epsilon/eta)"
+  },
+  "seeds": {
+    "run_seed": 20261007,
+    "formula": "int(sha256(f'{run_seed}|{model_id}|{state_id}|{serializer_id}|{sample_index}').hexdigest()[:8], 16) & 0x7FFFFFFF",
+    "model_id": "qwen2.5-14b-instruct",
+    "all_4000_distinct": true,
+    "batching_or_resume_changes_seeds": false
+  },
+  "analysis": {
+    "version": "poc_analysis/v4",
+    "bootstrap_samples": 2000,
+    "permutation_samples": 1000,
+    "ci_level": 0.95,
+    "min_samples_for_js": 5,
+    "seed": 20261007,
+    "primary_estimand": "mean over states of (cross-serializer - same-serializer) exact-action disagreement; parse failure = own category",
+    "uncertainty": "state-clustered percentile bootstrap; state-stratified permutation test"
+  },
+  "environment": {
+    "header": [
+      "Inference environment for POC v2 (captured 2026-10-08T04:01:07Z)",
+      "python: 3.14.4  executable: /home/pablo/dev/vidi/multi-modality/.venv/bin/python",
+      "torch 2.11.0+cu128 cuda 12.8 cudnn 91900",
+      "GPU/driver: NVIDIA GeForce RTX 5080, 591.44, 16303 MiB",
+      "OS: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64"
+    ],
+    "torch": "2.11.0+cu128",
+    "transformers": "5.17.0",
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.50.2",
+    "huggingface_hub": "1.33.0",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.2"
+  },
+  "verification_at_freeze": {
+    "tests": "336 passed, 1 skipped (repo venv) + 4/4 torch sampler tests (inference env)",
+    "serializer_round_trips_poc_v2": "800/800",
+    "input_audit": "passed (40 prompts; 60/60 smoke input hashes match)",
+    "competence_gate": "final_competence_gate/v1 passed: sequential (0.805 optimal) and batched (0.825 optimal)",
+    "poc_v2_outputs_exist": false
+  },
+  "expected_resources": {
+    "gpu_peak_allocated_gb": 10.5,
+    "gpu_whole_card_peak_gb_incl_other_processes": 14.4,
+    "runtime_hours_estimate": "about 6.6 (range 5.5-7.5) from per-serializer smoke batch times"
+  },
+  "launch_command": "PYTHONPATH=src ~/dev/vidi/multi-modality/.venv/bin/python -m state_interface.cli run --config configs/poc_v2/poc_v2_qwen14b.json --provider hf --yes",
+  "archive_plan": "docs/poc_v2/archive_plan.md"
+}
