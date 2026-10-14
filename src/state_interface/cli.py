@@ -9,6 +9,8 @@
     python -m state_interface.cli run             --config configs/state_interface_poc.json --provider hf --yes
     python -m state_interface.cli analyze         --run results/state_interface/<run_id>
     python -m state_interface.cli ollama-models   --config configs/state_interface_poc.json
+    python -m state_interface.cli rollout-run     --config configs/rollout_v1/rollout_v1_smoke.json --provider fake
+    python -m state_interface.cli rollout-analyze --run results/state_interface/rollout_v1/<run_id> --out <dir>
 """
 
 from __future__ import annotations
@@ -43,6 +45,9 @@ from state_interface.state_bank import (
     load_state_bank,
     write_state_bank,
 )
+from state_interface.rollouts.analysis import analyze_rollouts
+from state_interface.rollouts.config import load_rollout_config
+from state_interface.rollouts.runner import ReplayMismatch, order_start_states, planned_bounds, run_rollouts
 from state_interface.verification import verify_states
 
 LARGE_RUN_THRESHOLD = 400
@@ -50,7 +55,10 @@ CLI_PROVIDERS = tuple(m for m in PROVIDER_MODES if m != "config")
 
 
 def _load(args: argparse.Namespace) -> ExperimentConfig:
-    cfg = load_config(args.config)
+    if "rollout" in json.loads(Path(args.config).read_text(encoding="utf-8")):
+        cfg = load_rollout_config(args.config).base  # bank/serializer/model commands work on rollout configs too
+    else:
+        cfg = load_config(args.config)
     if getattr(args, "ollama_url", None):
         cfg = dataclasses.replace(cfg, ollama=dataclasses.replace(cfg.ollama, base_url=args.ollama_url))
     return cfg
@@ -264,6 +272,43 @@ def cmd_ollama_models(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_rollout_run(args: argparse.Namespace) -> int:
+    cfg = load_rollout_config(args.config)
+    models = resolve_models(cfg.base, args.provider)
+    bank, _ = load_state_bank(cfg.base.state_bank.path, verify=False)
+    starts = order_start_states(cfg, bank)
+    if args.limit_states is not None:
+        starts = starts[: args.limit_states]
+    bounds = planned_bounds(cfg, len(starts), [r.ground_truth.shortest_distance for r in starts])
+    real = [m for m in models if m.provider != "fake"]
+    print(f"Rollout config {cfg.name!r}: {len(starts)} start states x {len(cfg.base.serializers)} serializers x "
+          f"{cfg.rollout.episodes_per_cell} episodes x {len(models)} model(s) = {bounds['episodes']} episodes; "
+          f"at most {bounds['max_decisions']} decisions per model (every episode at its cap)")
+    if real and bounds["max_decisions"] * len(real) > LARGE_RUN_THRESHOLD and not args.yes:
+        print("This is a long real-model run. Re-run with --yes to proceed (completed episodes are replayed, not regenerated).")
+        return 2
+    try:
+        summary = run_rollouts(cfg, provider_mode=args.provider, run_id=args.run_id, limit_states=args.limit_states)
+    except KeyboardInterrupt:
+        print("\nInterrupted. Generated samples are saved; re-run the same command to resume.")
+        return 130
+    print(f"Run directory: {summary.run_dir}")
+    print(f"Episodes complete: {summary.complete_episodes}/{summary.planned_episodes}")
+    if summary.suspended_families:
+        print(f"{len(summary.suspended_families)} families suspended by provider errors; re-run to resume.")
+    print(f"Analyze with: python -m state_interface.cli rollout-analyze --run {summary.run_dir} --out <analysis dir>")
+    return 0
+
+
+def cmd_rollout_analyze(args: argparse.Namespace) -> int:
+    out = args.out or str(Path(args.run) / "analysis")
+    summary = analyze_rollouts(args.run, out, bootstrap_samples=args.bootstrap, permutation_samples=args.permutations,
+                               first_states=args.first_states)
+    print((Path(out) / "report.md").read_text(encoding="utf-8"))
+    print(f"Wrote {out}/ (summary.json, report.md, episodes.csv)")
+    return 0 if summary["models"] else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="state_interface", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -333,6 +378,23 @@ def build_parser() -> argparse.ArgumentParser:
     ck.add_argument("--provider", choices=CLI_PROVIDERS, required=True)
     ck.set_defaults(func=cmd_check_models)
 
+    rr = sub.add_parser("rollout-run", help="run (or resume) a closed-loop rollout experiment")
+    rr.add_argument("--config", required=True, help="rollout config JSON")
+    rr.add_argument("--provider", choices=CLI_PROVIDERS, required=True)
+    rr.add_argument("--run-id", help="explicit run id (default: content-addressed)")
+    rr.add_argument("--limit-states", type=int, help="only the first N start states this session")
+    rr.add_argument("--yes", action="store_true", help="allow a long real-model run")
+    rr.set_defaults(func=cmd_rollout_run)
+
+    ra = sub.add_parser("rollout-analyze", help="pre-specified analysis of a rollout run")
+    ra.add_argument("--run", required=True)
+    ra.add_argument("--out", help="analysis directory (default: <run>/analysis); keep it outside the raw run")
+    ra.add_argument("--bootstrap", type=int)
+    ra.add_argument("--permutations", type=int)
+    ra.add_argument("--first-states", type=int, help="analyse only the first K start states in run order "
+                    "(the pre-specified interim look uses K = rollout.interim_states)")
+    ra.set_defaults(func=cmd_rollout_analyze)
+
     o = sub.add_parser("ollama-models", help="list models installed in Ollama")
     with_config(o, required=False)
     o.set_defaults(func=cmd_ollama_models)
@@ -343,7 +405,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return args.func(args)
-    except (ConfigError, StateBankError, RunConfigMismatch, EquivalenceFailure, ProviderError) as e:
+    except (ConfigError, StateBankError, RunConfigMismatch, EquivalenceFailure, ProviderError, ReplayMismatch) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
 

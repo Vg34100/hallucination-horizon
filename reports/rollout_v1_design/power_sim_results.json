@@ -1,0 +1,236 @@
+{
+  "assumptions": "DESIGN-ONLY power and compute simulation for the rollout experiment (no model calls, no GPU).\n\nBehaviour model (an assumption, not data about the rollout states):\neach position an agent reaches gets a \"profile\" = one POC v2 state of the\nsame (tied, detour) class, drawn at random and shared by all four serializers\n(this keeps POC v2's cross-serializer correlation and state heterogeneity).\nAt that position serializer s then emits a quality category with that POC v2\ncell's smoothed 5-sample frequencies (optimal / valid-suboptimal / illegal /\nparse failure), mapped onto the position's own action sets. Output-token\ncounts are resampled from the same POC v2 cell, and a refill of 5 samples\ncosts 0.054 s x the longest of its 5 outputs (fit to the POC v2 batch latencies).\n\nStart states come from a design-only bank (same generator config as the\nevaluation bank, different seed), so the evaluation bank is never looked at.\n\n    PYTHONPATH=src python reports/rollout_v1_design/power_sim.py [--reps 300] [--perms 200]\n",
+  "reps": 200,
+  "perms": 200,
+  "cap": [
+    2,
+    4
+  ],
+  "designs": {
+    "full N=20 E=2 cap=2d+4": {
+      "power_format_effect_alpha05": 0.92,
+      "power_success_excess_alpha05": 0.705,
+      "mean_success_rate": {
+        "natural_language": 0.89,
+        "json": 0.608,
+        "key_value": 0.702,
+        "predicates": 0.577
+      },
+      "mean_success_range": 0.343,
+      "decisions_mean": 1357,
+      "refill_batches_mean": 536,
+      "gpu_hours_mean": 3.92,
+      "gpu_hours_p90": 4.33
+    },
+    "full N=30 E=2 cap=2d+4": {
+      "power_format_effect_alpha05": 1.0,
+      "power_success_excess_alpha05": 0.865,
+      "mean_success_rate": {
+        "natural_language": 0.895,
+        "json": 0.616,
+        "key_value": 0.727,
+        "predicates": 0.582
+      },
+      "mean_success_range": 0.333,
+      "decisions_mean": 2018,
+      "refill_batches_mean": 800,
+      "gpu_hours_mean": 5.85,
+      "gpu_hours_p90": 6.27
+    },
+    "full N=40 E=2 cap=2d+4": {
+      "power_format_effect_alpha05": 0.99,
+      "power_success_excess_alpha05": 0.95,
+      "mean_success_rate": {
+        "natural_language": 0.896,
+        "json": 0.613,
+        "key_value": 0.715,
+        "predicates": 0.569
+      },
+      "mean_success_range": 0.341,
+      "decisions_mean": 2710,
+      "refill_batches_mean": 1071,
+      "gpu_hours_mean": 7.81,
+      "gpu_hours_p90": 8.36
+    },
+    "full N=50 E=2 cap=2d+4": {
+      "power_format_effect_alpha05": 1.0,
+      "power_success_excess_alpha05": 0.97,
+      "mean_success_rate": {
+        "natural_language": 0.899,
+        "json": 0.611,
+        "key_value": 0.715,
+        "predicates": 0.579
+      },
+      "mean_success_range": 0.335,
+      "decisions_mean": 3392,
+      "refill_batches_mean": 1343,
+      "gpu_hours_mean": 9.81,
+      "gpu_hours_p90": 10.47
+    },
+    "full N=60 E=3 cap=2d+4": {
+      "power_format_effect_alpha05": 1.0,
+      "power_success_excess_alpha05": 1.0,
+      "mean_success_rate": {
+        "natural_language": 0.897,
+        "json": 0.612,
+        "key_value": 0.715,
+        "predicates": 0.572
+      },
+      "mean_success_range": 0.332,
+      "decisions_mean": 6101,
+      "refill_batches_mean": 2000,
+      "gpu_hours_mean": 14.8,
+      "gpu_hours_p90": 15.64
+    },
+    "attenuated N=20 E=2 cap=2d+4": {
+      "power_format_effect_alpha05": 0.59,
+      "power_success_excess_alpha05": 0.31,
+      "mean_success_rate": {
+        "natural_language": 0.903,
+        "json": 0.753,
+        "key_value": 0.803,
+        "predicates": 0.727
+      },
+      "mean_success_range": 0.206,
+      "decisions_mean": 1221,
+      "refill_batches_mean": 504,
+      "gpu_hours_mean": 3.29,
+      "gpu_hours_p90": 3.66
+    },
+    "attenuated N=30 E=2 cap=2d+4": {
+      "power_format_effect_alpha05": 0.645,
+      "power_success_excess_alpha05": 0.465,
+      "mean_success_rate": {
+        "natural_language": 0.894,
+        "json": 0.76,
+        "key_value": 0.809,
+        "predicates": 0.743
+      },
+      "mean_success_range": 0.176,
+      "decisions_mean": 1821,
+      "refill_batches_mean": 757,
+      "gpu_hours_mean": 4.91,
+      "gpu_hours_p90": 5.32
+    },
+    "attenuated N=40 E=2 cap=2d+4": {
+      "power_format_effect_alpha05": 0.825,
+      "power_success_excess_alpha05": 0.605,
+      "mean_success_rate": {
+        "natural_language": 0.894,
+        "json": 0.756,
+        "key_value": 0.811,
+        "predicates": 0.734
+      },
+      "mean_success_range": 0.179,
+      "decisions_mean": 2447,
+      "refill_batches_mean": 1013,
+      "gpu_hours_mean": 6.58,
+      "gpu_hours_p90": 7.16
+    },
+    "attenuated N=50 E=2 cap=2d+4": {
+      "power_format_effect_alpha05": 0.865,
+      "power_success_excess_alpha05": 0.66,
+      "mean_success_rate": {
+        "natural_language": 0.896,
+        "json": 0.759,
+        "key_value": 0.811,
+        "predicates": 0.745
+      },
+      "mean_success_range": 0.167,
+      "decisions_mean": 3030,
+      "refill_batches_mean": 1260,
+      "gpu_hours_mean": 8.16,
+      "gpu_hours_p90": 8.72
+    },
+    "attenuated N=60 E=3 cap=2d+4": {
+      "power_format_effect_alpha05": 0.985,
+      "power_success_excess_alpha05": 0.99,
+      "mean_success_rate": {
+        "natural_language": 0.897,
+        "json": 0.755,
+        "key_value": 0.803,
+        "predicates": 0.738
+      },
+      "mean_success_range": 0.17,
+      "decisions_mean": 5500,
+      "refill_batches_mean": 1849,
+      "gpu_hours_mean": 12.19,
+      "gpu_hours_p90": 13.1
+    },
+    "null N=20 E=2 cap=2d+4": {
+      "power_format_effect_alpha05": 0.03,
+      "power_success_excess_alpha05": 0.025,
+      "mean_success_rate": {
+        "natural_language": 0.899,
+        "json": 0.899,
+        "key_value": 0.898,
+        "predicates": 0.901
+      },
+      "mean_success_range": 0.071,
+      "decisions_mean": 1051,
+      "refill_batches_mean": 466,
+      "gpu_hours_mean": 2.62,
+      "gpu_hours_p90": 2.94
+    },
+    "null N=30 E=2 cap=2d+4": {
+      "power_format_effect_alpha05": 0.04,
+      "power_success_excess_alpha05": 0.02,
+      "mean_success_rate": {
+        "natural_language": 0.895,
+        "json": 0.892,
+        "key_value": 0.889,
+        "predicates": 0.893
+      },
+      "mean_success_range": 0.063,
+      "decisions_mean": 1593,
+      "refill_batches_mean": 705,
+      "gpu_hours_mean": 4.0,
+      "gpu_hours_p90": 4.42
+    },
+    "null N=40 E=2 cap=2d+4": {
+      "power_format_effect_alpha05": 0.08,
+      "power_success_excess_alpha05": 0.03,
+      "mean_success_rate": {
+        "natural_language": 0.897,
+        "json": 0.892,
+        "key_value": 0.89,
+        "predicates": 0.893
+      },
+      "mean_success_range": 0.054,
+      "decisions_mean": 2117,
+      "refill_batches_mean": 936,
+      "gpu_hours_mean": 5.31,
+      "gpu_hours_p90": 5.77
+    },
+    "null N=50 E=2 cap=2d+4": {
+      "power_format_effect_alpha05": 0.03,
+      "power_success_excess_alpha05": 0.015,
+      "mean_success_rate": {
+        "natural_language": 0.896,
+        "json": 0.893,
+        "key_value": 0.895,
+        "predicates": 0.895
+      },
+      "mean_success_range": 0.044,
+      "decisions_mean": 2644,
+      "refill_batches_mean": 1173,
+      "gpu_hours_mean": 6.63,
+      "gpu_hours_p90": 7.21
+    },
+    "null N=60 E=3 cap=2d+4": {
+      "power_format_effect_alpha05": 0.02,
+      "power_success_excess_alpha05": 0.025,
+      "mean_success_rate": {
+        "natural_language": 0.893,
+        "json": 0.892,
+        "key_value": 0.891,
+        "predicates": 0.89
+      },
+      "mean_success_range": 0.034,
+      "decisions_mean": 4811,
+      "refill_batches_mean": 1664,
+      "gpu_hours_mean": 9.6,
+      "gpu_hours_p90": 10.39
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "assumptions": "DESIGN-ONLY power and compute simulation for the rollout experiment (no model calls, no GPU).\n\nBehaviour model (an assumption, not data about the rollout states):\neach position an agent reaches gets a \"profile\" = one POC v2 state of the\nsame (tied, detour) class, drawn at random and shared by all four serializers\n(this keeps POC v2's cross-serializer correlation and state heterogeneity).\nAt that position serializer s then emits a quality category with that POC v2\ncell's smoothed 5-sample frequencies (optimal / valid-suboptimal / illegal /\nparse failure), mapped onto the position's own action sets. Output-token\ncounts are resampled from the same POC v2 cell, and a refill of 5 samples\ncosts 0.054 s x the longest of its 5 outputs (fit to the POC v2 batch latencies).\n\nStart states come from a design-only bank (same generator config as the\nevaluation bank, different seed), so the evaluation bank is never looked at.\n\n    PYTHONPATH=src python reports/rollout_v1_design/power_sim.py [--reps 300] [--perms 200]\n",
+  "reps": 100,
+  "perms": 100,
+  "cap": [
+    2,
+    2
+  ],
+  "designs": {
+    "full N=30 E=2 cap=2d+2": {
+      "power_format_effect_alpha05": 1.0,
+      "power_success_excess_alpha05": 0.88,
+      "mean_success_rate": {
+        "natural_language": 0.872,
+        "json": 0.564,
+        "key_value": 0.66,
+        "predicates": 0.504
+      },
+      "mean_success_range": 0.382,
+      "decisions_mean": 1859,
+      "refill_batches_mean": 762,
+      "gpu_hours_mean": 5.54,
+      "gpu_hours_p90": 6.0
+    },
+    "full N=50 E=2 cap=2d+2": {
+      "power_format_effect_alpha05": 1.0,
+      "power_success_excess_alpha05": 0.99,
+      "mean_success_rate": {
+        "natural_language": 0.867,
+        "json": 0.559,
+        "key_value": 0.659,
+        "predicates": 0.51
+      },
+      "mean_success_range": 0.37,
+      "decisions_mean": 3106,
+      "refill_batches_mean": 1273,
+      "gpu_hours_mean": 9.26,
+      "gpu_hours_p90": 9.83
+    }
+  }
+}

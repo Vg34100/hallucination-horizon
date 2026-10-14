@@ -1,0 +1,101 @@
+{
+  "bank_name": "rollout_v1",
+  "config": {
+    "balance_unique_direction": true,
+    "base_seed": 20261013,
+    "detour_fraction": 0.35,
+    "exclude_banks": [
+      "data/state_banks/calibration_v1.jsonl",
+      "data/state_banks/direction_v1.jsonl",
+      "data/state_banks/final_competence_v1.jsonl",
+      "data/state_banks/final_competence_v2.jsonl",
+      "data/state_banks/legality_v1.jsonl",
+      "data/state_banks/planning_v2.jsonl",
+      "data/state_banks/poc_v1.jsonl",
+      "data/state_banks/poc_v2.jsonl",
+      "data/state_banks/smoke_v1.jsonl",
+      "data/state_banks/tiny_v1.jsonl"
+    ],
+    "grid_sizes": [
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "max_attempts": 200000,
+    "max_branching_factor": 3,
+    "max_distance": 6,
+    "min_branching_factor": 2,
+    "min_distance": 3,
+    "n_states": 40,
+    "name": "rollout_v1",
+    "path": "data/state_banks/rollout_v1.jsonl",
+    "purpose": "PAPER EVALUATION DATA (rollout v1 start states) - immutable once generated",
+    "tied_fraction": 0.25,
+    "wall_densities": [
+      0.1,
+      0.15,
+      0.2
+    ]
+  },
+  "distributions": {
+    "branching_factor": {
+      "2": 26,
+      "3": 14
+    },
+    "n_optimal_actions": {
+      "1": 31,
+      "2": 9
+    },
+    "shortest_distance": {
+      "3": 8,
+      "4": 12,
+      "5": 14,
+      "6": 6
+    }
+  },
+  "generation_stats": {
+    "attempts": 1069,
+    "difficulty_class_counts": {
+      "detour|tied": 3,
+      "detour|unique|E": 3,
+      "detour|unique|N": 3,
+      "detour|unique|S": 3,
+      "detour|unique|W": 2,
+      "direct|tied": 6,
+      "direct|unique|E": 5,
+      "direct|unique|N": 5,
+      "direct|unique|S": 5,
+      "direct|unique|W": 5
+    },
+    "rejections": {
+      "branching_too_high": 71,
+      "branching_too_low": 66,
+      "distance_out_of_range": 460,
+      "duplicate": 0,
+      "in_excluded_bank": 1,
+      "stratum_full": 393,
+      "too_few_open_cells": 0,
+      "unreachable": 38
+    }
+  },
+  "generator": "uniform_random_walls/v1",
+  "jsonl_sha256": "09bcf76034a5389438df81d2bfb4ae09f41bdabb5b4abdc15d41edecbf9b381b",
+  "n_greedy_misleading_states": 7,
+  "n_states": 40,
+  "n_tied_optimal_states": 9,
+  "record_schema": "state_bank_record/v1",
+  "state_schema": "canonical_grid_state/v1"
+}

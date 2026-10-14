@@ -12,8 +12,10 @@ same local model repeatedly at that frozen state and compares
 resampling** variation. The scientific and engineering contract is in
 [`AGENTS.md`](AGENTS.md).
 
-> Status: framework only. No real-model results exist yet, and nothing in this
-> repository supports or refutes the hypothesis.
+> Status (2026-10-13): POC v2 (Qwen2.5-14B-Instruct, 4,000 generations) is complete. The results
+> are in `reports/poc_v2/RESULTS_REPORT.md`: they support the hypothesis for this one model and
+> environment only. The closed-loop rollout experiment (rollout v1) is frozen and approved for launch
+> (2026-10-13; full 40-state run, no interim look); see `docs/rollout_v1/`.
 
 ## Setup
 
@@ -137,7 +139,7 @@ configs. `ollama-models --config …` lists installed tags, and
 `--ollama-url http://HOST:11434` overrides the endpoint (transport only, not
 part of the run identity).
 
-## POC v2: frozen paper experiment (prepared, not yet run)
+## POC v2: frozen paper experiment (completed 2026-10-08; see reports/poc_v2/)
 
 Calibration is closed. Qwen2.5-14B-Instruct passed `final_competence_gate/v1`
 with both the sequential path and the exact batched path. The frozen interface:
@@ -222,6 +224,34 @@ result and labelled as such in every report (analysis v4):
   shares of positive, zero and negative states) next to the aggregate mean;
 * decision-quality disagreement and the unique-optimal and tied-optimal
   subsets (as already pre-specified).
+
+## Rollout v1: closed-loop full-episode experiment (frozen; launch approved 2026-10-13)
+
+Spec: [`docs/rollout_v1/EXPERIMENT_SPEC.md`](docs/rollout_v1/EXPERIMENT_SPEC.md). Agents start from
+40 fresh start states (`data/state_banks/rollout_v1.jsonl`, no overlap with any earlier bank) and act
+in closed loop with the frozen POC v2 interface:
+* each step is a fresh single-turn observation of the current state, with no history;
+* illegal moves and parse failures consume a step without moving;
+* goal = success; the step cap is 2·d0+4.
+
+Decisions come from per-observation sample pools, refilled 5 at a time on the exact POC v2 decoding
+path. Code is in `src/state_interface/rollouts/` (engine, runner, stats, analysis); tests are in
+`tests/test_rollouts.py`.
+
+```bash
+# fake-provider pipeline check (not evidence)
+python -m state_interface.cli rollout-run --config configs/rollout_v1/rollout_v1_smoke.json --provider fake
+# bounded real-model infrastructure smoke on one consumed calibration state (~5 min GPU; not paper data)
+PYTHONPATH=src $HFPY -m state_interface.cli rollout-run --config configs/rollout_v1/rollout_v1_smoke.json --provider hf
+# THE EXPERIMENT: 40 x 4 x 2 = 320 episodes, ~6.5-8.5 h GPU; resumable (re-run the same command).
+# Launched as one full session (no interim look; see docs/rollout_v1/launch_manifest.json).
+PYTHONPATH=src $HFPY -u -m state_interface.cli rollout-run --config configs/rollout_v1/rollout_v1_qwen14b.json --provider hf --yes
+# analysis, written outside the raw run
+python -m state_interface.cli rollout-analyze --run results/state_interface/rollout_v1/<run_id> --out results/state_interface/rollout_v1_analysis/<run_id>
+```
+
+> **Warning:** the rollout run occupies the GPU for most of a working day. `rollout-run` refuses a
+> real-model run without `--yes`.
 
 ## Calibration protocol (competence diagnosis; NOT paper-evaluation data)
 
