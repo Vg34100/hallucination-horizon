@@ -1,0 +1,102 @@
+{
+  "purpose": "Launch manifest for the frozen rollout v1 closed-loop experiment. Written BEFORE any rollout v1 model output on the evaluation bank.",
+  "written_at_utc": "2026-10-14T04:46:11+00:00",
+  "code_commit": "8b0aab8ee651b55de4c3588a3be27d2bab9ab29a",
+  "branch": "rollout-v1-frozen",
+  "parent_branch": "poc-v2-frozen (5177080)",
+  "spec": "docs/rollout_v1/EXPERIMENT_SPEC.md",
+  "hashes_sha256": {
+    "configs/rollout_v1/rollout_v1_qwen14b.json": "30ed3ca7465555792aac7baba8ab6cdc3475edb62d35a3c8aab4fb13f0e27788",
+    "data/state_banks/rollout_v1.jsonl": "09bcf76034a5389438df81d2bfb4ae09f41bdabb5b4abdc15d41edecbf9b381b",
+    "data/state_banks/rollout_v1.manifest.json": "90875df57e77c1b62a4a71f5c74bfca62dd7330edca4b7ad42b7a97ae99d9b62",
+    "src/state_interface/rollouts/engine.py": "bd451937bb532d35f5e1c7c5b94c4ce2d107f57cee0d067878eaa4fab1de373a",
+    "src/state_interface/rollouts/runner.py": "89dc864642d1450c451a19e2adb60b417f5fce268c14511048dc9533f0de90f2",
+    "src/state_interface/rollouts/config.py": "cb0ca63e72423420f7a892181f73bd6fec31f90e315baad990bb6728cfb64e16",
+    "src/state_interface/rollouts/stats.py": "251d74f1a45a0d48ae7fda86dc9aa9fc8e4d9c4e9d1d42b9304f50ab863490b2",
+    "src/state_interface/rollouts/analysis.py": "7d6dd038d69cb5c1417f000c03e7df00f14ea194dfd7a4c4036b55cd30f8e93b",
+    "src/state_interface/cli.py": "6f82dcde62805108a014289e8dd8f74bf81e93c3ffc93a43caee8983d43121f2",
+    "configs/poc_v2/poc_v2_qwen14b.json": "6678f7b0589865bd058310bdc3824d816ace1d6b83592bdc1cdd8cd9e3e2f89b",
+    "docs/poc_v2/environment_hf.txt": "65066b66c1db1ef96a43136d04f8ef99d7a22eacf8887502bf210d20906dbd69"
+  },
+  "experiment_identity_hash": "056a3a03d9e713a830402cbcab4aa297947fafbbdb52251459721dfb6432a755",
+  "expected_run_id": "si_rollout_v1_qwen14b-hf-056a3a03d9",
+  "expected_run_dir": "results/state_interface/rollout_v1/si_rollout_v1_qwen14b-hf-056a3a03d9",
+  "design": {
+    "start_states": 40,
+    "serializers": [
+      "natural_language@v2",
+      "json@v2",
+      "key_value@v2",
+      "predicates@v2"
+    ],
+    "episodes_per_cell": 2,
+    "episodes": 320,
+    "step_cap": "2*d0+4 (10/12/14/16 for d0=3..6)",
+    "rules": "episode_rules/v1",
+    "agent": "memoryless; fresh single-turn observation of the current full state at every decision",
+    "bank": {
+      "name": "rollout_v1",
+      "base_seed": 20261013,
+      "n_states": 40,
+      "d0_range": [
+        3,
+        6
+      ],
+      "excludes": "every earlier bank incl. poc_v2"
+    },
+    "prompt_template": "brief_reasoning_final/v1",
+    "parser": "final_line/v1",
+    "task": "next_action",
+    "run_order": "stratified first 20 (difficulty_class x has_tied_optimal), then bank order; order only",
+    "interim_look": "NOT taken (user decision before launch); single full 40-state session; final primary test at alpha=0.05"
+  },
+  "model": {
+    "repo": "Qwen/Qwen2.5-14B-Instruct",
+    "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "tokenizer": "same repo and revision (hf.tokenizer=null)",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "model_config_sha256": "2ce47553c0f7958207fd9616e388bbeb6035228bb5044a768de32143e101ba6b",
+    "quantization": "bnb_4bit",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_use_double_quant": true,
+    "dtype": "bfloat16",
+    "device_map": "cuda",
+    "local_files_only": true
+  },
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_tokens": 1024,
+    "top_k": null,
+    "sampler": "per_row_seeded_batch/v2",
+    "batch_size": 5,
+    "pool_refill": 5,
+    "seed": 20261013,
+    "seed_formula": "sha256('{seed}|rollout|{model_id}|{start_state_id}|{serializer_id}|{state_id}|{pool_index}')[:8] & 0x7FFFFFFF"
+  },
+  "versions": {
+    "runner": "rollout_runner/v1",
+    "rules": "episode_rules/v1",
+    "analysis": "rollout_analysis/v1",
+    "sample_schema": "rollout_sample_record/v1"
+  },
+  "environment": {
+    "python": "~/dev/vidi/multi-modality/.venv/bin/python",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.17.0",
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.50.2",
+    "gpu": "NVIDIA GeForce RTX 5080 (15.92 GB)",
+    "matches": "docs/poc_v2/environment_hf.txt"
+  },
+  "pre_launch_checks": {
+    "pytest": "361 passed, 1 skipped",
+    "bank_validation": "160/160 round trips",
+    "fake_provider_full_design": "320/320 episodes, 0 errors",
+    "poc_v2_raw_checksums": "6/6 OK (run files + archive)"
+  },
+  "launch_command": "PYTHONPATH=src ~/dev/vidi/multi-modality/.venv/bin/python -u -m state_interface.cli rollout-run --config configs/rollout_v1/rollout_v1_qwen14b.json --provider hf --yes",
+  "resume": "re-run the identical command; completed episodes are replayed and checked, only missing pool blocks are generated"
+}
