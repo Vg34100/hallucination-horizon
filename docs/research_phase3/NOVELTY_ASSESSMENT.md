@@ -1,0 +1,100 @@
+# Contribution and novelty assessment (updated 2026-10-14)
+
+This updates `docs/rollout_v1/PAPER_STRATEGY.md`, which stays authoritative for the older bibliography.
+
+**Verification standard.** Statements about other papers come from their arXiv abstract or HTML pages, read on
+2026-10-14 (Wong et al.: full HTML, first 100k characters). If a paper did not turn up in a search, that is
+recorded as "not found by our searches", never as "does not exist".
+
+## 1. The closest work: Wong, Plaat, Bäck, van Stein, Kononova
+
+*State Design Matters: How Representations Shape Dynamic Reasoning in Large Language Models.* arXiv:2602.15858.
+TMLR 2026 per the earlier verification (OpenReview sKoazMNH84). The arXiv page itself lists no venue.
+
+**What they do** (from the full HTML text):
+
+| aspect | details |
+|---|---|
+| environments | SmartPlay Tower of Hanoi and Messenger; BabyAI (BALROG): GoTo, Open, Pickup, PickUpSeqGoTo, PutNext |
+| granularity | long-form history vs a ≤25-token LLM summary |
+| structure | Hanoi: NaturalLanguage, TaggedList, Matrix, DictList. Messenger: NaturalLanguage, NaturalLanguagePos (*adds* the agent's coordinates), Coordinates, Symbolic |
+| spatial grounding | text, text+image, text+LLM-drawn ASCII map (VoT), oracle VoT |
+| models | Phi4-14B, Llama3.1-8B, DeepSeek-R1-14B, Llama3.3-70B; four VLMs |
+| sampling | T = 0.2, top-p 0.95 |
+| sample sizes | 10 seeds per setting (5 for 70B); BabyAI 25 episodes |
+| statistics | bootstrap test of mean differences |
+| main claims | summaries help; **natural language is the most robust structure**; structured encodings help models with code priors; text spatial encodings beat images; "deriving directionality from raw coordinates remains difficult for LLMs" |
+
+**What they do not do** (as far as the text shows):
+* No mechanical certification that representations carry equal information. Several variants add or remove
+  information by design: summaries, NaturalLanguagePos, Coordinates.
+* No same-state, same-representation resampling baseline.
+* No single-step, matched-state analysis. All results are episode scores.
+* No separation of tie-breaking from decision-quality changes.
+
+## 2. Our candidate contribution, component by component
+
+| component | status in our work | nearest prior work found | novelty judgement |
+|---|---|---|---|
+| (a) format changes closed-loop success | **done** (rollout v1: p = 0.007; NL 0.775 vs JSON and predicates 0.600) | Wong et al. (qualitatively the same headline, NL most robust) | **Not novel as a claim.** Supporting evidence only |
+| (b) mechanically certified information equivalence (decoders, mutation tests, legal-action set included) | **done**, gridworld + workflow | none found for agent observations; certification-like checks exist in table-serialization and metamorphic-testing work (de Zarzà et al. 2026) without decoders | a **methodological** contribution. Modest alone, but it is what makes (c) interpretable |
+| (c) matched-state stochastic baseline and excess-disagreement estimand (cross − same; population value (1/12)Σ‖p_a − p_b‖²) | **done** (POC v2 +0.061; S9 replication +0.068) | τ-bench pass^k (within-condition reliability); FormatSpread (Sclar et al.: spread across formats, no resampling null); UniACE (2605.27898: harness/config sensitivity, rankings reverse; the abstract shows no matched-state resampling null) | **The core distinct element.** No paper found that compares cross-format action distributions against a same-format resampling null at a matched latent state |
+| (d) exact-action vs decision-quality separation (ties are not errors) | **done** | not found in agent-format work | small but real; a reviewer-facing strength |
+| (e) closed-loop link (single-step excess → success) | **done, with a nuance:** the success format effect is significant, but the success-*excess* (S1) is not (p = 0.16) | Wong et al. (episodes only) | the bridge is new; the evidence is mixed and must be reported as such |
+| (f) cross-model validation | **in progress** (Phi-4 gate) | Wong et al. use Phi4-14B too, which gives a *bridge* rather than a threat | needed for any general claim |
+| (g) cross-domain validation (non-spatial) | **prototype** (workflow_env v1) | "Notation Matters" (2605.29676: JSON/TOON/TRON for tool schemas, results and calls on 4 tool benchmarks, 5 open models); the abstract shows no fixed-information certification and no resampling null | adds generality. "Notation Matters" is the **strongest threat for the tool-domain extension**: it already shows format effects in tool-use agents |
+| (h) mechanism: axis binding vs sign convention | **frozen design, not run** | Wong et al. note directionality-from-coordinates difficulty; grid spatial-reasoning probes (2603.17333; 2510.20198; 2603.26323) report axis and heading confusions | a controlled factorial with certified equivalence is new as a design. A positive result would be a modest but concrete finding |
+
+## 3. Strongest remaining novelty threats
+
+1. **Wong et al.** have the same headline for closed-loop success and NL robustness, and use the same model
+   family (Phi-4). Mitigation: never claim "format changes success". Claim the estimand and certification, and
+   that the *matched-state* effect is beyond resampling.
+2. **"Notation Matters" (2605.29676)** for the tool domain. If its full text has repeated runs per format with
+   identical content, our workflow extension loses part of its novelty. **Action:** read its full text before
+   writing.
+3. **UniACE (2605.27898)** for "evaluation scores depend on the configuration". It is large-scale, and a reviewer
+   could see our work as a narrow case. Mitigation: our unit is a *matched decision state* with information held
+   provably constant, which is a sharper causal claim than harness-level differences.
+4. **Prompt-sensitivity statistics** (Sclar et al. FormatSpread; Mizrahi et al. multi-prompt evaluation). A
+   reviewer may argue that "cross − same disagreement" is a standard variance decomposition. True; the novelty is
+   applying it to interactive decision states with certified equivalence, not the formula. Present the formula as
+   a well-understood tool, not as an invention.
+5. **Risk of a weak bridge.** The success-excess result (S1) was not significant. If Phi-4 also shows only
+   single-step effects, the paper's evaluation-validity message rests on success-rate differences, which is
+   Wong-like.
+
+## 4. Is the combination sufficiently distinct?
+
+**For a workshop or short paper: yes**, provided (c) replicates on Phi-4.
+**For a main-track paper:** plausibly, only if at least two of the following hold:
+* (f) replicates;
+* (g) shows the effect in a non-spatial domain with certified equivalence;
+* (h) gives a clean positive or clean null on a pre-registered mechanism.
+
+**Extensions that would add little.**
+* More formats in the gridworld: diminishing returns, and the overlap with Wong et al. grows.
+* Larger closed-loop runs on Qwen alone.
+* Format "rankings": they are confounded by NL calibration in the gridworld, and Wong et al. already report NL
+  robustness.
+
+## 5. Positioning statement (draft, conditional on pending results)
+
+> Prior work shows that observation formats change LLM-agent performance. We ask a narrower measurement
+> question: at a *fixed* decision state whose information content is *mechanically certified* identical across
+> formats, how much of the variation in an agent's actions is attributable to the format, beyond the agent's own
+> sampling variability? And does that matched-state sensitivity alter decision quality and task outcomes?
+
+Only claims backed by collected results may be added.
+
+## Sources consulted in this session
+
+* Wong et al.: <https://arxiv.org/abs/2602.15858>, <https://arxiv.org/html/2602.15858>
+* Notation Matters: <https://arxiv.org/abs/2605.29676>
+* UniACE: <https://arxiv.org/abs/2605.27898>
+* Grid Spatial Understanding: <https://arxiv.org/abs/2603.17333>
+* Stuck in the Matrix: <https://arxiv.org/abs/2510.20198>
+* Computational primitives of spatial reasoning: <https://arxiv.org/abs/2603.26323>
+* ToolSandbox: <https://arxiv.org/abs/2408.04682>
+* τ-bench (via the Sierra blog)
+* AppWorld (ACL 2024)
