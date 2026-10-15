@@ -1,0 +1,11 @@
+model_id,serializer_a,serializer_b,exact_disagreement,quality_disagreement,n_states
+phi-4,natural_language,natural_language,0.23600000000000002,0.16449999999999998,200
+phi-4,json,json,0.2575,0.17600000000000002,200
+phi-4,key_value,key_value,0.2375,0.1545,200
+phi-4,predicates,predicates,0.33149999999999996,0.2495,200
+phi-4,natural_language,json,0.2488,0.16899999999999998,200
+phi-4,natural_language,key_value,0.239,0.16079999999999997,200
+phi-4,natural_language,predicates,0.2914,0.2132,200
+phi-4,json,key_value,0.2476,0.1654,200
+phi-4,json,predicates,0.30079999999999996,0.2132,200
+phi-4,key_value,predicates,0.292,0.21119999999999997,200

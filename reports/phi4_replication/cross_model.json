@@ -1,0 +1,100 @@
+{
+  "status": "SECONDARY-CROSS-MODEL (pre-specified)",
+  "qwen_run": "results/state_interface/poc_v2/si_poc_v2_qwen14b-hf-db1b8c434b",
+  "phi4_run": "results/state_interface/phi4_replication/si_poc_v2_phi4-hf-7361c55817",
+  "excess_difference_phi4_minus_qwen_exact": {
+    "estimate": -0.05675833333333333,
+    "ci95": [
+      -0.07333333333333333,
+      -0.03995833333333333
+    ],
+    "ci_lower_one_sided_95": -0.07042499999999999,
+    "n_states": 200
+  },
+  "excess_difference_phi4_minus_qwen_quality": {
+    "estimate": -0.055325,
+    "ci95": [
+      -0.07306666666666667,
+      -0.03855
+    ],
+    "ci_lower_one_sided_95": -0.07014166666666667,
+    "n_states": 200
+  },
+  "optimal_rate_by_serializer": {
+    "qwen": {
+      "json": 0.6960000000000001,
+      "key_value": 0.699,
+      "natural_language": 0.834,
+      "predicates": 0.602
+    },
+    "phi4": {
+      "json": 0.845,
+      "key_value": 0.858,
+      "natural_language": 0.865,
+      "predicates": 0.801
+    }
+  },
+  "spearman_per_state_optimal_rate_between_models": {
+    "json": {
+      "estimate": 0.37521969261284155,
+      "ci95": [
+        0.24105668013611667,
+        0.4946850139581189
+      ],
+      "ci_lower_one_sided_95": 0.26398397047142647,
+      "n_states": 200
+    },
+    "key_value": {
+      "estimate": 0.4959711939091023,
+      "ci95": [
+        0.3654794541032261,
+        0.6068221071072109
+      ],
+      "ci_lower_one_sided_95": 0.38639260047738794,
+      "n_states": 200
+    },
+    "natural_language": {
+      "estimate": 0.6030315392261062,
+      "ci95": [
+        0.4854843889949336,
+        0.7072449976514631
+      ],
+      "ci_lower_one_sided_95": 0.5040095861023947,
+      "n_states": 200
+    },
+    "predicates": {
+      "estimate": 0.41222286039437483,
+      "ci95": [
+        0.2880165902283316,
+        0.5339322814493819
+      ],
+      "ci_lower_one_sided_95": 0.30788233130728476,
+      "n_states": 200
+    }
+  },
+  "phi4_H_axis_vertical_PRESPECIFIED": {
+    "estimate": 0.025675675675675674,
+    "ci95": [
+      0.005405405405405403,
+      0.0478978978978979
+    ],
+    "ci_lower_one_sided_95": 0.008633633633633632,
+    "n_states": 74
+  },
+  "qwen_H_axis_vertical_PRESPECIFIED_reference": {
+    "estimate": 0.2801051051051051
+  },
+  "phi4_CONTROL_horizontal": {
+    "estimate": 0.030444444444444444,
+    "ci95": [
+      0.000222222222222222,
+      0.060444444444444446
+    ],
+    "ci_lower_one_sided_95": 0.005037037037037035,
+    "n_states": 75
+  },
+  "qwen_CONTROL_horizontal_reference": {
+    "estimate": 0.07970370370370371
+  },
+  "H_axis_supported": true
+}

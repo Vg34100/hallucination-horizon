@@ -1,0 +1,131 @@
+{
+  "status": "EXPLORATORY (docs/research_phase3/OFFLINE_MITIGATION_PLAN.md)",
+  "run": "results/state_interface/phi4_replication/si_poc_v2_phi4-hf-7361c55817",
+  "n_states": 200,
+  "E2_single_sample_optimal": {
+    "json": {
+      "estimate": 0.845,
+      "ci95": [
+        0.807,
+        0.881
+      ]
+    },
+    "key_value": {
+      "estimate": 0.858,
+      "ci95": [
+        0.82,
+        0.89
+      ]
+    },
+    "natural_language": {
+      "estimate": 0.865,
+      "ci95": [
+        0.83,
+        0.898
+      ]
+    },
+    "predicates": {
+      "estimate": 0.801,
+      "ci95": [
+        0.766,
+        0.838
+      ]
+    }
+  },
+  "E1_cross_format_majority_of_4": {
+    "estimate": 0.890102,
+    "ci95": [
+      0.855046,
+      0.923204
+    ]
+  },
+  "E1_single_format_majority_of_4": {
+    "json": {
+      "estimate": 0.8775,
+      "ci95": [
+        0.8345,
+        0.917
+      ]
+    },
+    "key_value": {
+      "estimate": 0.892,
+      "ci95": [
+        0.853,
+        0.929
+      ]
+    },
+    "natural_language": {
+      "estimate": 0.9065,
+      "ci95": [
+        0.87,
+        0.94
+      ]
+    },
+    "predicates": {
+      "estimate": 0.8655,
+      "ci95": [
+        0.8235,
+        0.9065
+      ]
+    }
+  },
+  "E1_cross_minus_single": {
+    "json": {
+      "estimate": 0.012601999999999999,
+      "ci95": [
+        -0.006324000000000002,
+        0.032116
+      ]
+    },
+    "key_value": {
+      "estimate": -0.001898,
+      "ci95": [
+        -0.02105,
+        0.015912
+      ]
+    },
+    "natural_language": {
+      "estimate": -0.016398,
+      "ci95": [
+        -0.036268,
+        0.004709999999999999
+      ]
+    },
+    "predicates": {
+      "estimate": 0.024602,
+      "ci95": [
+        0.0005739999999999952,
+        0.049642
+      ]
+    }
+  },
+  "E1_cross_minus_mean_single": {
+    "estimate": 0.004726999999999995,
+    "ci95": [
+      -0.0013090000000000055,
+      0.011374999999999996
+    ]
+  },
+  "E1_cross_minus_best_single_post_hoc": {
+    "best_format_post_hoc": "natural_language",
+    "estimate": -0.016398,
+    "ci95": [
+      -0.035434,
+      0.005481999999999999
+    ]
+  },
+  "E3_spearman_agreement_vs_optimal": {
+    "estimate": 0.7046794832834687,
+    "ci95": [
+      0.6083919866162307,
+      0.7879431223835226
+    ]
+  },
+  "E4_variance_across_states": {
+    "cross_ensemble": 0.061771991996,
+    "json": 0.08864375000000001,
+    "key_value": 0.078136,
+    "natural_language": 0.06500775,
+    "predicates": 0.09045975
+  }
+}

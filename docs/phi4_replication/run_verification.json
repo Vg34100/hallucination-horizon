@@ -1,0 +1,28 @@
+{
+  "run": "results/state_interface/phi4_replication/si_poc_v2_phi4-hf-7361c55817",
+  "run_id": "si_poc_v2_phi4-hf-7361c55817",
+  "n_states": 200,
+  "serializers": [
+    "natural_language",
+    "json",
+    "key_value",
+    "predicates"
+  ],
+  "samples_per_cell": 5,
+  "n_generations": 4000,
+  "expected_generations": 4000,
+  "status": {
+    "ok": 4000
+  },
+  "stop_reason": {
+    "eos": 3894,
+    "length": 106
+  },
+  "batch_real_rows": {
+    "5": 4000
+  },
+  "load_fingerprint": "0eee640e542faa50",
+  "exit_code_0_in_log": true,
+  "problems": [],
+  "pass": true
+}
