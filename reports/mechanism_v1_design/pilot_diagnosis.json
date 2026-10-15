@@ -1,0 +1,192 @@
+{
+  "status": "EXPLORATORY / CALIBRATION PILOT - does not test H1-H3",
+  "reparse_mismatches": 0,
+  "rescore_mismatches": 0,
+  "parse_failures_by_cell": {
+    "natural_language_ydown_labelled": {
+      "truncated_at_max_tokens": 1
+    },
+    "natural_language_yup_bare": {
+      "other:no_exact_final_line": 1
+    },
+    "predicates_ydown_bare": {
+      "other:no_exact_final_line": 1,
+      "truncated_at_max_tokens": 3
+    },
+    "predicates_ydown_labelled": {
+      "truncated_at_max_tokens": 1
+    },
+    "predicates_yup_bare": {
+      "truncated_at_max_tokens": 4,
+      "other:no_exact_final_line": 1
+    },
+    "predicates_yup_labelled": {
+      "other:no_exact_final_line": 1,
+      "truncated_at_max_tokens": 2
+    }
+  },
+  "mechanism_analysis_v1_descriptive": {
+    "analysis_version": "mechanism_analysis/v1",
+    "n_states": 8,
+    "n_vertical": 4,
+    "n_horizontal": 4,
+    "H1_PRIMARY_predicates_label_effect_on_wrong_axis_vertical": {
+      "estimate": 3.469446951953614e-17,
+      "ci95": [
+        -0.14999999999999997,
+        0.15000000000000005
+      ],
+      "ci_lower_one_sided_95": -0.125,
+      "p_one_sided": 0.6277372262773723,
+      "n_states": 4
+    },
+    "H2_SECONDARY_ydown_minus_yup_wrong_sign_vertical": {
+      "estimate": 0.012500000000000018,
+      "ci95": [
+        -0.03749999999999995,
+        0.07500000000000001
+      ],
+      "ci_lower_one_sided_95": -0.024999999999999967,
+      "p_one_sided": 0.5061493850614939,
+      "n_states": 4
+    },
+    "H3_SECONDARY_label_effect_predicates_minus_nl": {
+      "estimate": 0.05000000000000004,
+      "ci95": [
+        -0.12499999999999997,
+        0.17500000000000004
+      ],
+      "ci_lower_one_sided_95": -0.049999999999999975,
+      "p_one_sided": 0.37676232376762325,
+      "n_states": 4
+    },
+    "CONTROL_horizontal_predicates_label_effect_on_wrong_axis": {
+      "estimate": -0.025,
+      "ci95": [
+        -0.22500000000000003,
+        0.20000000000000004
+      ],
+      "ci_lower_one_sided_95": -0.2,
+      "p_one_sided": 0.7470252974702529,
+      "n_states": 4
+    },
+    "descriptive_means": {
+      "vertical_optimal": {
+        "natural_language|yup|bare": {
+          "optimal": 0.65,
+          "wrong_axis": 0.1,
+          "wrong_sign": 0.25,
+          "illegal": 0.0,
+          "parse_failure": 0.0
+        },
+        "natural_language|yup|labelled": {
+          "optimal": 0.65,
+          "wrong_axis": 0.1,
+          "wrong_sign": 0.25,
+          "illegal": 0.0,
+          "parse_failure": 0.0
+        },
+        "natural_language|ydown|bare": {
+          "optimal": 0.5,
+          "wrong_axis": 0.3,
+          "wrong_sign": 0.2,
+          "illegal": 0.05,
+          "parse_failure": 0.0
+        },
+        "natural_language|ydown|labelled": {
+          "optimal": 0.4,
+          "wrong_axis": 0.4,
+          "wrong_sign": 0.2,
+          "illegal": 0.1,
+          "parse_failure": 0.0
+        },
+        "predicates|yup|bare": {
+          "optimal": 0.30000000000000004,
+          "wrong_axis": 0.35000000000000003,
+          "wrong_sign": 0.15,
+          "illegal": 0.15000000000000002,
+          "parse_failure": 0.2
+        },
+        "predicates|yup|labelled": {
+          "optimal": 0.6,
+          "wrong_axis": 0.3,
+          "wrong_sign": 0.0,
+          "illegal": 0.3,
+          "parse_failure": 0.1
+        },
+        "predicates|ydown|bare": {
+          "optimal": 0.30000000000000004,
+          "wrong_axis": 0.35000000000000003,
+          "wrong_sign": 0.2,
+          "illegal": 0.2,
+          "parse_failure": 0.15000000000000002
+        },
+        "predicates|ydown|labelled": {
+          "optimal": 0.45,
+          "wrong_axis": 0.4,
+          "wrong_sign": 0.1,
+          "illegal": 0.15000000000000002,
+          "parse_failure": 0.05
+        }
+      },
+      "horizontal_optimal": {
+        "natural_language|yup|bare": {
+          "optimal": 0.75,
+          "wrong_axis": 0.15000000000000002,
+          "wrong_sign": 0.05,
+          "illegal": 0.0,
+          "parse_failure": 0.05
+        },
+        "natural_language|yup|labelled": {
+          "optimal": 0.7,
+          "wrong_axis": 0.25,
+          "wrong_sign": 0.05,
+          "illegal": 0.05,
+          "parse_failure": 0.0
+        },
+        "natural_language|ydown|bare": {
+          "optimal": 0.5,
+          "wrong_axis": 0.4,
+          "wrong_sign": 0.1,
+          "illegal": 0.0,
+          "parse_failure": 0.0
+        },
+        "natural_language|ydown|labelled": {
+          "optimal": 0.3,
+          "wrong_axis": 0.6000000000000001,
+          "wrong_sign": 0.05,
+          "illegal": 0.05,
+          "parse_failure": 0.05
+        },
+        "predicates|yup|bare": {
+          "optimal": 0.6,
+          "wrong_axis": 0.25,
+          "wrong_sign": 0.1,
+          "illegal": 0.1,
+          "parse_failure": 0.05
+        },
+        "predicates|yup|labelled": {
+          "optimal": 0.55,
+          "wrong_axis": 0.35,
+          "wrong_sign": 0.05,
+          "illegal": 0.1,
+          "parse_failure": 0.05
+        },
+        "predicates|ydown|bare": {
+          "optimal": 0.5,
+          "wrong_axis": 0.25,
+          "wrong_sign": 0.2,
+          "illegal": 0.2,
+          "parse_failure": 0.05
+        },
+        "predicates|ydown|labelled": {
+          "optimal": 0.55,
+          "wrong_axis": 0.2,
+          "wrong_sign": 0.25,
+          "illegal": 0.1,
+          "parse_failure": 0.0
+        }
+      }
+    }
+  }
+}

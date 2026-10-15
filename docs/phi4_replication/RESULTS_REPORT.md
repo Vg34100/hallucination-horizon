@@ -17,6 +17,7 @@ fails. Phi-4's matched-state excess disagreement is close to zero, and its CI ex
 | independent re-derivation | all 4,000 raw outputs re-parsed with the frozen `final_line/v1` parser, re-scored against `poc_v2` ground truth and prompt hashes re-checked: **0 mismatches** |
 | checksums / archive | `docs/phi4_replication/raw_results.SHA256SUMS`; `~/phi4_archive/phi4_si_poc_v2_phi4-hf-7361c55817_raw.tar.gz` (+ console log) |
 | analysis | frozen `poc_analysis/v4`, unchanged; B = 2000 state bootstrap, 1000 permutations. Workspace `results/state_interface/phi4_replication_analysis/…` (read-only symlinks); tracked copy `reports/phi4_replication/analysis_frozen/` |
+| inference path (audit P1) | all four serializer conditions share the same batch-5 `per_row_seeded_batch/v2` path. Batch-1 and batch-5 decoding differ at the token level (`results/state_interface/phi4_compat/batch_numerics/batch_numerics.json`), so the measured policy is Phi-4 *on this batch-5 inference stack*; this affects all conditions equally and does not bias the excess |
 | cross-model | pre-specified `reports/phi4_replication/cross_model.py` → `reports/phi4_replication/cross_model.json` |
 
 ## 2. Primary and secondary results, Phi-4 vs Qwen (same 200 states)

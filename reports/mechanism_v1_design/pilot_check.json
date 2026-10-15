@@ -1,0 +1,188 @@
+{
+  "status": "EXPLORATORY / CALIBRATION PILOT - feasibility only; does not test H1-H3",
+  "run": "results/state_interface/mechanism_v1_pilot/si_mech_v1_pilot_qwen14b-hf-08f86b3d26",
+  "n_generations": 320,
+  "statuses_ok": 320,
+  "G1_parse_failure_le_0.10_every_cell": false,
+  "G2_predicates_vertical_wrong_axis_count": 28,
+  "G2_pass": true,
+  "GO": false,
+  "cells": {
+    "natural_language_ydown_bare": {
+      "n": 40,
+      "status_ok": 40,
+      "parse_failure_rate": 0,
+      "optimal_rate": 0.5,
+      "illegal_rate": 0.025,
+      "truncations": 0,
+      "input_tokens_mean": 310,
+      "output_tokens_mean": 363.975,
+      "vertical_optimal": {
+        "n": 20,
+        "wrong_axis_count": 6,
+        "wrong_sign_count": 4,
+        "parse_failures": 0
+      },
+      "horizontal_optimal": {
+        "n": 20,
+        "wrong_axis_count": 8,
+        "wrong_sign_count": 2,
+        "parse_failures": 0
+      }
+    },
+    "natural_language_ydown_labelled": {
+      "n": 40,
+      "status_ok": 40,
+      "parse_failure_rate": 0.025,
+      "optimal_rate": 0.35,
+      "illegal_rate": 0.075,
+      "truncations": 1,
+      "input_tokens_mean": 332.875,
+      "output_tokens_mean": 367.425,
+      "vertical_optimal": {
+        "n": 20,
+        "wrong_axis_count": 8,
+        "wrong_sign_count": 4,
+        "parse_failures": 0
+      },
+      "horizontal_optimal": {
+        "n": 20,
+        "wrong_axis_count": 12,
+        "wrong_sign_count": 1,
+        "parse_failures": 1
+      }
+    },
+    "natural_language_yup_bare": {
+      "n": 40,
+      "status_ok": 40,
+      "parse_failure_rate": 0.025,
+      "optimal_rate": 0.7,
+      "illegal_rate": 0,
+      "truncations": 0,
+      "input_tokens_mean": 310,
+      "output_tokens_mean": 395.55,
+      "vertical_optimal": {
+        "n": 20,
+        "wrong_axis_count": 2,
+        "wrong_sign_count": 5,
+        "parse_failures": 0
+      },
+      "horizontal_optimal": {
+        "n": 20,
+        "wrong_axis_count": 3,
+        "wrong_sign_count": 1,
+        "parse_failures": 1
+      }
+    },
+    "natural_language_yup_labelled": {
+      "n": 40,
+      "status_ok": 40,
+      "parse_failure_rate": 0,
+      "optimal_rate": 0.675,
+      "illegal_rate": 0.025,
+      "truncations": 0,
+      "input_tokens_mean": 332.875,
+      "output_tokens_mean": 359.125,
+      "vertical_optimal": {
+        "n": 20,
+        "wrong_axis_count": 2,
+        "wrong_sign_count": 5,
+        "parse_failures": 0
+      },
+      "horizontal_optimal": {
+        "n": 20,
+        "wrong_axis_count": 5,
+        "wrong_sign_count": 1,
+        "parse_failures": 0
+      }
+    },
+    "predicates_ydown_bare": {
+      "n": 40,
+      "status_ok": 40,
+      "parse_failure_rate": 0.1,
+      "optimal_rate": 0.4,
+      "illegal_rate": 0.2,
+      "truncations": 3,
+      "input_tokens_mean": 303.875,
+      "output_tokens_mean": 526.4,
+      "vertical_optimal": {
+        "n": 20,
+        "wrong_axis_count": 7,
+        "wrong_sign_count": 4,
+        "parse_failures": 3
+      },
+      "horizontal_optimal": {
+        "n": 20,
+        "wrong_axis_count": 5,
+        "wrong_sign_count": 4,
+        "parse_failures": 1
+      }
+    },
+    "predicates_ydown_labelled": {
+      "n": 40,
+      "status_ok": 40,
+      "parse_failure_rate": 0.025,
+      "optimal_rate": 0.5,
+      "illegal_rate": 0.125,
+      "truncations": 1,
+      "input_tokens_mean": 319.125,
+      "output_tokens_mean": 458.125,
+      "vertical_optimal": {
+        "n": 20,
+        "wrong_axis_count": 8,
+        "wrong_sign_count": 2,
+        "parse_failures": 1
+      },
+      "horizontal_optimal": {
+        "n": 20,
+        "wrong_axis_count": 4,
+        "wrong_sign_count": 5,
+        "parse_failures": 0
+      }
+    },
+    "predicates_yup_bare": {
+      "n": 40,
+      "status_ok": 40,
+      "parse_failure_rate": 0.125,
+      "optimal_rate": 0.45,
+      "illegal_rate": 0.125,
+      "truncations": 4,
+      "input_tokens_mean": 303.875,
+      "output_tokens_mean": 507.325,
+      "vertical_optimal": {
+        "n": 20,
+        "wrong_axis_count": 7,
+        "wrong_sign_count": 3,
+        "parse_failures": 4
+      },
+      "horizontal_optimal": {
+        "n": 20,
+        "wrong_axis_count": 5,
+        "wrong_sign_count": 2,
+        "parse_failures": 1
+      }
+    },
+    "predicates_yup_labelled": {
+      "n": 40,
+      "status_ok": 40,
+      "parse_failure_rate": 0.075,
+      "optimal_rate": 0.575,
+      "illegal_rate": 0.2,
+      "truncations": 2,
+      "input_tokens_mean": 319.125,
+      "output_tokens_mean": 494.125,
+      "vertical_optimal": {
+        "n": 20,
+        "wrong_axis_count": 6,
+        "wrong_sign_count": 0,
+        "parse_failures": 2
+      },
+      "horizontal_optimal": {
+        "n": 20,
+        "wrong_axis_count": 7,
+        "wrong_sign_count": 1,
+        "parse_failures": 1
+      }
+    }
+  }
+}

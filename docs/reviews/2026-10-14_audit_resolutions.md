@@ -12,10 +12,10 @@ This file tracks what was done about each finding. All work is CPU only; no GPU 
 | M1 | MINOR | **Resolved** by a dated pre-data amendment: wall-list order changes with the convention, so H2 is interpreted as a whole-rendering effect. H1 is unaffected | `2a5d1ac`; `docs/mechanism_v1/EXPERIMENT_SPEC.md` §7.1 |
 | M2 | MINOR | **Resolved** by a power simulation and a pre-data amendment. H1 power is 0.30–0.35 / 0.74–0.80 / 0.95 for δ = 0.05 / 0.10 / 0.15. A null may be reported only as "no evidence of an effect ≥ about 0.15" | `2a5d1ac`; `reports/mechanism_v1_design/power_h1.{py,json}`; spec §7.2 |
 | N1 | MINOR | **Resolved.** The three grid papers are now described as their texts support. Axis confusion is stated to be our own exploratory observation. The contribution scope is restated | `3a4c106`; `docs/research_phase3/NOVELTY_ASSESSMENT.md` |
-| P1 | MINOR | **Open (writing task).** Add the methods sentence on batch-5 path specificity when Phi-4 results are written up | n/a |
-| P2 | MINOR | **Open (writing task).** Report Phi-4's per-format competence beside its excess. Its gate margin was narrow and it is weak on detours | n/a |
-| E3 | MINOR | **Open.** The agreement–correctness correlation stays exploratory and is not to be reported as a finding without a within-format null | n/a |
-| H1 (cross-model) | MINOR | **Open (reporting).** When `cross_model.py` runs, report how many states the H-axis test drops. The script is unchanged because it is pre-specified | n/a |
+| P1 | MINOR | **Resolved (2026-10-15).** Methods sentence on batch-5 path specificity added to the Phi-4 results report (§1, "inference path") | `docs/phi4_replication/RESULTS_REPORT.md` |
+| P2 | MINOR | **Resolved (2026-10-15).** Per-format optimal / invalid / parse-failure rates and direct/detour competence are reported beside the excess. On the 70 evaluation detour states Phi-4 reaches 0.681 (Qwen 0.529), so the gate's weak detour estimate did not carry over | `docs/phi4_replication/RESULTS_REPORT.md` §2 |
+| E3 | MINOR | **Addressed (2026-10-15).** Phi-4 shows the same agreement–optimality Spearman (0.70) with about zero excess, which supports the audit: the correlation is largely mechanical. It stays exploratory and is not a finding | `docs/phi4_replication/RESULTS_REPORT.md` §3.4; `reports/phase3_offline/mitigation_phi4_poc_v2.json` |
+| H1 (cross-model) | MINOR | **Resolved (2026-10-15).** The H-axis test dropped no states (74 vertical-optimal, 75 horizontal-optimal control); reported | `docs/phi4_replication/RESULTS_REPORT.md` §2 |
 | X1 | MINOR | **Open; needs user consent.** Move or delete `~/.claude/projects/-home-pablo-dev-ecs282-project/memory/spatial-failure-project.md` | n/a |
 
 **Additional finding (new, MINOR, resolved).** The `wf1` pilot's cost estimate ("35–50 min") understated episode
