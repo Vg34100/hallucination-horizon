@@ -1,0 +1,52 @@
+{
+  "bank": {
+    "name": "workflow_calib_v1",
+    "path": "data/workflow_banks/workflow_calib_v1.jsonl",
+    "purpose": "CALIBRATION / FEASIBILITY ONLY - never paper-evaluation data. Future evaluation banks must exclude it.",
+    "n_states": 24,
+    "base_seed": 20261016,
+    "min_distance": 3,
+    "max_distance": 7,
+    "dead_end_fraction": 0.5,
+    "exclude_banks": []
+  },
+  "jsonl_sha256": "49ad749a3f92fe4323598a8521243ae44b9a7fd638e90552e55e3dedf1fdbe14",
+  "generation": {
+    "env_version": "workflow_env/v1",
+    "config": {
+      "name": "workflow_calib_v1",
+      "base_seed": 20261016,
+      "n_states": 24,
+      "n_tasks": [
+        5,
+        7
+      ],
+      "n_perms": [
+        2,
+        3
+      ],
+      "min_distance": 3,
+      "max_distance": 7,
+      "min_legal": 2,
+      "dead_end_fraction": 0.5,
+      "max_attempts": 200000,
+      "exclude_hashes": 0
+    },
+    "rejections": {
+      "unsolvable": 16,
+      "distance_out_of_range": 18,
+      "too_few_legal": 6,
+      "no_wrong_choice": 5,
+      "stratum_full": 14
+    }
+  },
+  "n_dead_end_states": 12,
+  "n_tied_optimal_states": 14,
+  "distance_counts": {
+    "3": 7,
+    "4": 7,
+    "5": 5,
+    "6": 4,
+    "7": 1
+  }
+}

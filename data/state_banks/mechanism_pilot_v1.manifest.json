@@ -1,0 +1,101 @@
+{
+  "bank_name": "mechanism_pilot_v1",
+  "config": {
+    "balance_unique_direction": true,
+    "base_seed": 20261017,
+    "detour_fraction": 0.35,
+    "exclude_banks": [
+      "data/state_banks/calibration_v1.jsonl",
+      "data/state_banks/direction_v1.jsonl",
+      "data/state_banks/final_competence_v1.jsonl",
+      "data/state_banks/final_competence_v2.jsonl",
+      "data/state_banks/final_competence_v3.jsonl",
+      "data/state_banks/legality_v1.jsonl",
+      "data/state_banks/planning_v2.jsonl",
+      "data/state_banks/poc_v1.jsonl",
+      "data/state_banks/poc_v2.jsonl",
+      "data/state_banks/rollout_v1.jsonl",
+      "data/state_banks/smoke_v1.jsonl",
+      "data/state_banks/tiny_v1.jsonl"
+    ],
+    "grid_sizes": [
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "max_attempts": 200000,
+    "max_branching_factor": 3,
+    "max_distance": 6,
+    "min_branching_factor": 2,
+    "min_distance": 2,
+    "n_states": 8,
+    "name": "mechanism_pilot_v1",
+    "path": "data/state_banks/mechanism_pilot_v1.jsonl",
+    "purpose": "CALIBRATION / PILOT ONLY - mechanism v1 pilot",
+    "tied_fraction": 0.0,
+    "wall_densities": [
+      0.1,
+      0.15,
+      0.2
+    ]
+  },
+  "distributions": {
+    "branching_factor": {
+      "2": 3,
+      "3": 5
+    },
+    "n_optimal_actions": {
+      "1": 8
+    },
+    "shortest_distance": {
+      "3": 2,
+      "4": 4,
+      "6": 2
+    }
+  },
+  "generation_stats": {
+    "attempts": 301,
+    "difficulty_class_counts": {
+      "detour|tied": 0,
+      "detour|unique|E": 1,
+      "detour|unique|N": 1,
+      "detour|unique|S": 1,
+      "detour|unique|W": 1,
+      "direct|tied": 0,
+      "direct|unique|E": 1,
+      "direct|unique|N": 1,
+      "direct|unique|S": 1,
+      "direct|unique|W": 1
+    },
+    "rejections": {
+      "branching_too_high": 33,
+      "branching_too_low": 14,
+      "distance_out_of_range": 75,
+      "duplicate": 0,
+      "in_excluded_bank": 1,
+      "stratum_full": 157,
+      "too_few_open_cells": 0,
+      "unreachable": 13
+    }
+  },
+  "generator": "uniform_random_walls/v1",
+  "jsonl_sha256": "1ba422b99de93e38b7106489ed1344b17ae33f2b86930b3bc9d3ebf0c088bcbd",
+  "n_greedy_misleading_states": 3,
+  "n_states": 8,
+  "n_tied_optimal_states": 0,
+  "record_schema": "state_bank_record/v1",
+  "state_schema": "canonical_grid_state/v1"
+}

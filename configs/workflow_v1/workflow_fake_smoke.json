@@ -1,0 +1,33 @@
+{
+  "bank": {
+    "name": "workflow_calib_v1",
+    "path": "data/workflow_banks/workflow_calib_v1.jsonl",
+    "purpose": "CALIBRATION / FEASIBILITY ONLY - never paper-evaluation data. Future evaluation banks must exclude it.",
+    "n_states": 24,
+    "base_seed": 20261016,
+    "min_distance": 3,
+    "max_distance": 7,
+    "dead_end_fraction": 0.5,
+    "exclude_banks": []
+  },
+  "serializers": [
+    "natural_language",
+    "json",
+    "key_value",
+    "predicates"
+  ],
+  "seed": 20261016,
+  "name": "wf_calib_fake_smoke",
+  "_comment": "Pipeline check with the fake oracle agent (NOT evidence).",
+  "samples_per_cell": 5,
+  "episodes_per_cell": 2,
+  "n_states": null,
+  "output_dir": "results/workflow_v1/fake_smoke",
+  "fake": {
+    "epsilon": 0.2,
+    "parse_fail": 0.02,
+    "per_serializer_bias": {
+      "predicates": 0.15
+    }
+  }
+}

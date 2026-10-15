@@ -1,0 +1,49 @@
+{
+  "bank": {
+    "name": "workflow_calib_v1",
+    "path": "data/workflow_banks/workflow_calib_v1.jsonl",
+    "purpose": "CALIBRATION / FEASIBILITY ONLY - never paper-evaluation data. Future evaluation banks must exclude it.",
+    "n_states": 24,
+    "base_seed": 20261016,
+    "min_distance": 3,
+    "max_distance": 7,
+    "dead_end_fraction": 0.5,
+    "exclude_banks": []
+  },
+  "serializers": [
+    "natural_language",
+    "json",
+    "key_value",
+    "predicates"
+  ],
+  "seed": 20261016,
+  "name": "wf_pilot_qwen14b",
+  "_comment": "FEASIBILITY PILOT (calibration-only bank; NOT paper evidence). Frozen POC v2 model/decoding: Qwen2.5-14B-Instruct NF4/bf16, T 0.7, top-p 0.95, 1024 tokens, per_row_seeded_batch/v2 batch 5. First 8 calibration states x 4 formats x 5 samples (single step) + 1 closed-loop episode per cell. Run only after the Phi-4 replication has finished (never concurrently).",
+  "samples_per_cell": 5,
+  "episodes_per_cell": 1,
+  "n_states": 8,
+  "output_dir": "results/workflow_v1/pilot",
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_tokens": 1024
+  },
+  "model": {
+    "model_id": "qwen2.5-14b-instruct",
+    "provider": "huggingface",
+    "model": "Qwen/Qwen2.5-14B-Instruct",
+    "hf": {
+      "dtype": "bfloat16",
+      "quantization": "bnb_4bit",
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_compute_dtype": "bfloat16",
+      "bnb_4bit_use_double_quant": true,
+      "device_map": "cuda",
+      "chat_template": "require",
+      "local_files_only": true,
+      "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+      "sampler": "per_row_seeded_batch/v2",
+      "batch_size": 5
+    }
+  }
+}

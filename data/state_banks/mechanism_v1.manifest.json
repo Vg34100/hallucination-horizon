@@ -1,0 +1,104 @@
+{
+  "bank_name": "mechanism_v1",
+  "config": {
+    "balance_unique_direction": true,
+    "base_seed": 20261018,
+    "detour_fraction": 0.35,
+    "exclude_banks": [
+      "data/state_banks/calibration_v1.jsonl",
+      "data/state_banks/direction_v1.jsonl",
+      "data/state_banks/final_competence_v1.jsonl",
+      "data/state_banks/final_competence_v2.jsonl",
+      "data/state_banks/final_competence_v3.jsonl",
+      "data/state_banks/legality_v1.jsonl",
+      "data/state_banks/planning_v2.jsonl",
+      "data/state_banks/poc_v1.jsonl",
+      "data/state_banks/poc_v2.jsonl",
+      "data/state_banks/rollout_v1.jsonl",
+      "data/state_banks/smoke_v1.jsonl",
+      "data/state_banks/tiny_v1.jsonl",
+      "data/state_banks/mechanism_pilot_v1.jsonl"
+    ],
+    "grid_sizes": [
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "max_attempts": 200000,
+    "max_branching_factor": 3,
+    "max_distance": 6,
+    "min_branching_factor": 2,
+    "min_distance": 2,
+    "n_states": 48,
+    "name": "mechanism_v1",
+    "path": "data/state_banks/mechanism_v1.jsonl",
+    "purpose": "MECHANISM v1 EVALUATION DATA - immutable once generated",
+    "tied_fraction": 0.0,
+    "wall_densities": [
+      0.1,
+      0.15,
+      0.2
+    ]
+  },
+  "distributions": {
+    "branching_factor": {
+      "2": 27,
+      "3": 21
+    },
+    "n_optimal_actions": {
+      "1": 48
+    },
+    "shortest_distance": {
+      "2": 10,
+      "3": 12,
+      "4": 11,
+      "5": 10,
+      "6": 5
+    }
+  },
+  "generation_stats": {
+    "attempts": 1467,
+    "difficulty_class_counts": {
+      "detour|tied": 0,
+      "detour|unique|E": 4,
+      "detour|unique|N": 4,
+      "detour|unique|S": 4,
+      "detour|unique|W": 4,
+      "direct|tied": 0,
+      "direct|unique|E": 8,
+      "direct|unique|N": 8,
+      "direct|unique|S": 8,
+      "direct|unique|W": 8
+    },
+    "rejections": {
+      "branching_too_high": 155,
+      "branching_too_low": 99,
+      "distance_out_of_range": 287,
+      "duplicate": 0,
+      "in_excluded_bank": 1,
+      "stratum_full": 822,
+      "too_few_open_cells": 0,
+      "unreachable": 55
+    }
+  },
+  "generator": "uniform_random_walls/v1",
+  "jsonl_sha256": "ed2f4a01b54b1b9567bf7cde7b4b84f83e51f7004b377a72d898e8162af67379",
+  "n_greedy_misleading_states": 11,
+  "n_states": 48,
+  "n_tied_optimal_states": 0,
+  "record_schema": "state_bank_record/v1",
+  "state_schema": "canonical_grid_state/v1"
+}

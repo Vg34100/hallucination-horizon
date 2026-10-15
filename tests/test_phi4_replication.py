@@ -55,7 +55,8 @@ def test_gate_bank_is_fresh_and_gate_criteria_unchanged():
     for other in sorted(Path("data/state_banks").glob("*.jsonl")):
         if other.name == "final_competence_v3.jsonl":
             continue
-        assert str(other) in cfg["state_bank"]["exclude_banks"], other
+        # banks that existed when final_competence_v3 was generated were excluded explicitly; later banks
+        # (e.g. mechanism_v1) were generated excluding it. Either way the state sets must be disjoint.
         theirs = {json.loads(l)["canonical_state_hash"] for l in other.read_text().splitlines() if l.strip()}
         assert not hashes & theirs, other
 

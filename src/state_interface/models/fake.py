@@ -28,6 +28,7 @@ from state_interface.optimal_actions import compute_ground_truth
 from state_interface.prompts import DEFAULT_TEMPLATE_ID, extract_state_block
 from state_interface.renderers import (
     CALIBRATION_SERIALIZERS,
+    MECHANISM_SERIALIZERS_V1,
     PRIMARY_SERIALIZERS_V2,
     DecodeError,
     all_renderers,
@@ -72,7 +73,7 @@ class FakeProvider(ModelProvider):
 
     def _decode_state(self, prompt: str):
         block = extract_state_block(prompt, self.template_id)
-        for r in all_renderers() + [get_renderer(s) for s in CALIBRATION_SERIALIZERS + PRIMARY_SERIALIZERS_V2]:
+        for r in all_renderers() + [get_renderer(s) for s in CALIBRATION_SERIALIZERS + PRIMARY_SERIALIZERS_V2 + MECHANISM_SERIALIZERS_V1]:
             try:
                 return r.serializer_id, facts_to_state(f for f in r.decode(block) if f[0] != "legal_action")
             except (DecodeError, InvalidStateError):
@@ -90,7 +91,7 @@ class FakeProvider(ModelProvider):
 
     def _oracle(self, prompt: str, rng: random.Random) -> str:
         block = extract_state_block(prompt, self.template_id)
-        for r in all_renderers() + [get_renderer(s) for s in CALIBRATION_SERIALIZERS + PRIMARY_SERIALIZERS_V2]:
+        for r in all_renderers() + [get_renderer(s) for s in CALIBRATION_SERIALIZERS + PRIMARY_SERIALIZERS_V2 + MECHANISM_SERIALIZERS_V1]:
             try:
                 state = facts_to_state(f for f in r.decode(block) if f[0] != "legal_action")
             except (DecodeError, InvalidStateError):
