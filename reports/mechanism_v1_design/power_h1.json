@@ -1,0 +1,21 @@
+{
+  "assumption": "Power of the frozen mechanism v1 H1 test (CPU only; no model; pre-data). docs/mechanism_v1/EXPERIMENT_SPEC.md \u00a77.\n\nH1 statistic: mean over the 24 vertical-optimal states of d_s = mean over the 2 conventions of\n[WA(pred, bare) - WA(pred, labelled)], 5 samples per cell, i.e. 10 samples per arm per state.\nTest: one-sided sign-flip permutation, alpha = 0.05 (as in analysis/mechanism.py).\n\nBehaviour model (an ASSUMPTION): each state has its own bare wrong-axis probability p_s ~ Beta(a, b), and the\nlabelled arm has max(p_s - delta, 0). Two base-rate scenarios:\n  high: mean 0.40 (Beta(1.2, 1.8)), near the POC v2 predicates vertical WA (0.51 of parsed choices);\n  low:  mean 0.20 (Beta(0.8, 3.2)), if fresh states show less wrong-axis behaviour.\n\n    python reports/mechanism_v1_design/power_h1.py --out reports/mechanism_v1_design/power_h1.json\n",
+  "reps": 400,
+  "permutations": 1000,
+  "results": {
+    "high_base_0.40": {
+      "0.0": 0.0475,
+      "0.05": 0.3,
+      "0.1": 0.7375,
+      "0.15": 0.95,
+      "0.2": 0.995
+    },
+    "low_base_0.20": {
+      "0.0": 0.045,
+      "0.05": 0.3525,
+      "0.1": 0.7975,
+      "0.15": 0.95,
+      "0.2": 0.99
+    }
+  }
+}

@@ -138,3 +138,60 @@ Phi-4 replication.
 
   If the second condition fails, the main experiment would mostly measure zeros. Report this and reconsider,
   rather than run it.
+
+## 7. Pre-data amendment (2026-10-14; no mechanism output from any real model exists)
+
+Trigger: findings M1 and M2 of the independent audit (`docs/reviews/2026-10-14_cross_session_audit.md`).
+**The hypotheses H1–H3, the banks (`mechanism_v1`, `mechanism_pilot_v1`), the serializers (`*@mech1`), the
+analysis (`mechanism_analysis/v1`) and the configs are unchanged.** This section adds documentation only.
+
+### 7.1 Wall ordering also differs between conventions (M1)
+
+§3 states that the convention changes "only the frame lines and the N/S delta lines" (plus the y coordinates).
+That is incomplete.
+* Walls are listed in canonical sorted order *within each frame*, so when y′ = H−1−y the **order of the wall list
+  changes too**.
+* In natural language this is the order inside `There are walls at …`. In predicates it is the order of the
+  `wall(x, y).` lines.
+* The physical wall set is identical, and certification checks this.
+
+**Consequence.** Any convention effect (H2) is the joint effect of the frame declaration, the delta signs, the y
+values and the wall-list order. These cannot be separated in this design.
+* H2 is therefore interpreted as an effect of the *whole convention rendering*, not of the sign word alone.
+* H1 (labelling) is unaffected: labelling is compared *within* each convention, where wall order is identical
+  across the bare and labelled cells.
+
+### 7.2 Statistical power (M2)
+
+There was no power analysis before this amendment.
+* Script: `reports/mechanism_v1_design/power_h1.py`. Output: `reports/mechanism_v1_design/power_h1.json`.
+* Simulation: 400 replicates × 1000 sign flips per setting, seed 20261014.
+* It uses the frozen H1 design: 24 vertical-optimal states and 10 samples per arm per state.
+* Per-state bare wrong-axis probabilities are drawn from a Beta distribution (an **assumption**). The labelled
+  arm is lower by δ.
+
+| true δ (bare − labelled WA) | power, base WA ≈ 0.40 | power, base WA ≈ 0.20 |
+|---|---|---|
+| 0 (type I) | 0.048 | 0.045 |
+| 0.05 | 0.30 | 0.35 |
+| 0.10 | 0.74 | 0.80 |
+| 0.15 | 0.95 | 0.95 |
+| 0.20 | ≥ 0.99 | ≥ 0.99 |
+
+**Interpretation fixed now.**
+* H1 is adequately powered for δ ≥ 0.15 and moderately for δ = 0.10. It is **underpowered for δ ≤ 0.05**.
+* A non-significant H1 result therefore rules out only large labelling effects. It must be reported as "no
+  evidence of an effect ≥ about 0.15", never as evidence that axis labelling has no effect.
+* H3 (a difference of differences) has lower power than H1. H2's power depends on the unknown wrong-sign base
+  rate; it is not simulated here and is secondary.
+* The pilot cannot estimate δ: it is not used to test H1–H3. The main design is **not** changed in response to
+  this analysis.
+
+### 7.3 Runtime estimates (unchanged design)
+
+| run | generations | batches of 5 | estimated runtime |
+|---|---|---|---|
+| pilot | 320 | 64 | about 25–45 min, at 23–41 s per batch (rollout v1 Qwen mean 22 s, p90 41.5 s; POC v2 mean 28.8 s) |
+| main | 1,920 | 384 | about 2.5–4.4 h |
+
+The main run still needs the pilot go-rule and explicit user approval.
