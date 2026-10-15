@@ -12,7 +12,10 @@ same local model repeatedly at that frozen state and compares
 resampling** variation. The scientific and engineering contract is in
 [`AGENTS.md`](AGENTS.md).
 
-> Status (2026-10-13): POC v2 (Qwen2.5-14B-Instruct, 4,000 generations) is complete. The results
+> Status (2026-10-14): POC v2 and rollout v1 are complete; Phase 3 (Phi-4 replication, workflow domain,
+> mechanism experiment) is in progress, see below.
+>
+> Earlier status (2026-10-13): POC v2 (Qwen2.5-14B-Instruct, 4,000 generations) is complete. The results
 > are in `reports/poc_v2/RESULTS_REPORT.md`: they support the hypothesis for this one model and
 > environment only. The closed-loop rollout experiment (rollout v1) is frozen and approved for launch
 > (2026-10-13; full 40-state run, no interim look); see `docs/rollout_v1/`.
@@ -252,6 +255,40 @@ python -m state_interface.cli rollout-analyze --run results/state_interface/roll
 
 > **Warning:** the rollout run occupies the GPU for most of a working day. `rollout-run` refuses a
 > real-model run without `--yes`.
+
+## Phase 3 (2026-10-14): independent model, non-gridworld domain, mechanism
+
+Session summary and status: `docs/research_phase3/SESSION_SUMMARY.md`.
+
+* **Phi-4 replication of POC v2.**
+  * Spec: `docs/phi4_replication/EXPERIMENT_SPEC.md`.
+  * Configs: `configs/phi4/`. They differ from the frozen Qwen configs only in the model entry
+    (`tests/test_phi4_replication.py`).
+  * Competence gate: the unchanged `final_competence_gate/v1`, on the fresh calibration bank
+    `final_competence_v3`.
+  ```bash
+  PYTHONPATH=src $HFPY -m state_interface.cli run --config configs/phi4/poc_v2_phi4.json --provider hf --yes   # 4,000 generations, ~6 h
+  python reports/phi4_replication/cross_model.py --qwen <qwen run> --phi4 <phi4 run> --out reports/phi4_replication/cross_model.json
+  ```
+* **Non-gridworld domain** (`workflow_env/v1`): a permission-aware task-dependency tool simulation.
+  * Code: `src/state_interface/workflow/`.
+  * Design: `docs/workflow_v1/DESIGN.md`.
+  * Calibration-only bank: `data/workflow_banks/`.
+  ```bash
+  python -m state_interface.workflow.cli validate --config configs/workflow_v1/workflow_fake_smoke.json
+  python -m state_interface.workflow.cli run --config configs/workflow_v1/workflow_fake_smoke.json --provider fake   # pipeline check
+  PYTHONPATH=src $HFPY -m state_interface.workflow.cli run --config configs/workflow_v1/workflow_pilot_qwen14b.json --provider hf --yes  # feasibility pilot
+  ```
+* **Mechanism v1** (axis labelling × sign convention × format; frozen before data).
+  * Spec: `docs/mechanism_v1/EXPERIMENT_SPEC.md`.
+  * Serializers: `*@mech1`.
+  * Analysis: `src/state_interface/analysis/mechanism.py`.
+  ```bash
+  PYTHONPATH=src $HFPY -m state_interface.cli run --config configs/mechanism_v1/mechanism_pilot_qwen14b.json --provider hf --yes  # 320 gens, pilot
+  PYTHONPATH=src $HFPY -m state_interface.cli run --config configs/mechanism_v1/mechanism_v1_qwen14b.json --provider hf --yes     # 1,920 gens, main
+  ```
+* **Exploratory offline analysis** (format ensembling): plan in `docs/research_phase3/OFFLINE_MITIGATION_PLAN.md`;
+  script in `reports/phase3_offline/mitigation.py`.
 
 ## Calibration protocol (competence diagnosis; NOT paper-evaluation data)
 

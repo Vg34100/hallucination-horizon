@@ -50,9 +50,19 @@ TMLR 2026 per the earlier verification (OpenReview sKoazMNH84). The arXiv page i
 1. **Wong et al.** have the same headline for closed-loop success and NL robustness, and use the same model
    family (Phi-4). Mitigation: never claim "format changes success". Claim the estimand and certification, and
    that the *matched-state* effect is beyond resampling.
-2. **"Notation Matters" (2605.29676)** for the tool domain. If its full text has repeated runs per format with
-   identical content, our workflow extension loses part of its novelty. **Action:** read its full text before
-   writing.
+2. **"Notation Matters" (2605.29676)** for the tool domain. **Full text read 2026-10-14.** It compares JSON,
+   TOON and TRON for tool schemas, results and calls on BFCL, MCPToolBenchPP, MCP-Universe and StableToolBench,
+   with Mistral-Small-24B, Qwen3-32B, R1-Distill-32B and Llama-4-Scout.
+   * Information equivalence is asserted ("lossless", citing the format's author), not round-trip verified by them.
+   * Repeated trials exist only for MCPToolBenchPP (5 trials, for pass@k).
+   * There are **no sampling-variance estimates or error bars**, so cross-format differences are not compared with
+     within-format noise.
+   * Evaluation is end-to-end, apart from a single-turn tool/parameter decomposition.
+   * Reported accuracy drops are large (e.g. Mistral BFCL 89% under JSON → 53% under TOON).
+
+   Conclusion: format effects in tool agents are established. Certified matched-state measurement against a
+   resampling null is **not** in this paper, so our workflow extension remains distinct, but only through the
+   protocol, not the existence of an effect.
 3. **UniACE (2605.27898)** for "evaluation scores depend on the configuration". It is large-scale, and a reviewer
    could see our work as a narrow case. Mitigation: our unit is a *matched decision state* with information held
    provably constant, which is a sharper causal claim than harness-level differences.
