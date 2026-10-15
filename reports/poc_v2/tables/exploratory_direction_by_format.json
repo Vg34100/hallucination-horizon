@@ -1,0 +1,125 @@
+{
+  "label": "EXPLORATORY: accuracy by unique optimal direction x serializer (state-clustered CIs) and wrong-axis choices",
+  "N": {
+    "natural_language": {
+      "estimate": 0.8702702702702704,
+      "ci_low": 0.7891891891891891,
+      "ci_high": 0.9405405405405405,
+      "n_states": 37
+    },
+    "json": {
+      "estimate": 0.7135135135135136,
+      "ci_low": 0.6324324324324325,
+      "ci_high": 0.8,
+      "n_states": 37
+    },
+    "key_value": {
+      "estimate": 0.5783783783783785,
+      "ci_low": 0.4810810810810811,
+      "ci_high": 0.6756756756756757,
+      "n_states": 37
+    },
+    "predicates": {
+      "estimate": 0.4486486486486487,
+      "ci_low": 0.34594594594594597,
+      "ci_high": 0.5405405405405406,
+      "n_states": 37
+    }
+  },
+  "S": {
+    "natural_language": {
+      "estimate": 0.7297297297297297,
+      "ci_low": 0.6216216216216216,
+      "ci_high": 0.827027027027027,
+      "n_states": 37
+    },
+    "json": {
+      "estimate": 0.41621621621621624,
+      "ci_low": 0.31891891891891894,
+      "ci_high": 0.5243243243243243,
+      "n_states": 37
+    },
+    "key_value": {
+      "estimate": 0.49729729729729727,
+      "ci_low": 0.3891891891891892,
+      "ci_high": 0.6054054054054053,
+      "n_states": 37
+    },
+    "predicates": {
+      "estimate": 0.33513513513513515,
+      "ci_low": 0.25405405405405407,
+      "ci_high": 0.4216216216216216,
+      "n_states": 37
+    }
+  },
+  "E": {
+    "natural_language": {
+      "estimate": 0.8157894736842105,
+      "ci_low": 0.7000000000000001,
+      "ci_high": 0.9105263157894737,
+      "n_states": 38
+    },
+    "json": {
+      "estimate": 0.7157894736842105,
+      "ci_low": 0.5947368421052632,
+      "ci_high": 0.8263157894736842,
+      "n_states": 38
+    },
+    "key_value": {
+      "estimate": 0.6947368421052631,
+      "ci_low": 0.5842105263157894,
+      "ci_high": 0.7999999999999999,
+      "n_states": 38
+    },
+    "predicates": {
+      "estimate": 0.6842105263157895,
+      "ci_low": 0.5631578947368421,
+      "ci_high": 0.7894736842105263,
+      "n_states": 38
+    }
+  },
+  "W": {
+    "natural_language": {
+      "estimate": 0.8,
+      "ci_low": 0.6972972972972973,
+      "ci_high": 0.8918918918918919,
+      "n_states": 37
+    },
+    "json": {
+      "estimate": 0.664864864864865,
+      "ci_low": 0.5459459459459459,
+      "ci_high": 0.772972972972973,
+      "n_states": 37
+    },
+    "key_value": {
+      "estimate": 0.7891891891891891,
+      "ci_low": 0.6918918918918919,
+      "ci_high": 0.8756756756756756,
+      "n_states": 37
+    },
+    "predicates": {
+      "estimate": 0.6918918918918919,
+      "ci_low": 0.5891891891891892,
+      "ci_high": 0.7891891891891891,
+      "n_states": 37
+    }
+  },
+  "wrong_axis_choices": {
+    "natural_language": {
+      "vertical_optimal_chose_horizontal": 0.10109289617486339,
+      "horizontal_optimal_chose_vertical": 0.09358288770053476
+    },
+    "json": {
+      "vertical_optimal_chose_horizontal": 0.3147632311977716,
+      "horizontal_optimal_chose_vertical": 0.1837837837837838
+    },
+    "key_value": {
+      "vertical_optimal_chose_horizontal": 0.3391304347826087,
+      "horizontal_optimal_chose_vertical": 0.14754098360655737
+    },
+    "predicates": {
+      "vertical_optimal_chose_horizontal": 0.5071225071225072,
+      "horizontal_optimal_chose_vertical": 0.1850828729281768
+    }
+  }
+}

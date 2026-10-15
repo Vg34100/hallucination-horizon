@@ -1,0 +1,7 @@
+{
+  "label": "EXPLORATORY",
+  "states": 200,
+  "states_where_majority_action_differs_between_some_formats": 77,
+  "of_which_majority_optimality_differs": 61,
+  "states_with_deterministic_within_format_but_different_across_formats": 1
+}

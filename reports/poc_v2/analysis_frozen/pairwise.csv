@@ -1,0 +1,11 @@
+model_id,serializer_a,serializer_b,exact_disagreement,quality_disagreement,n_states
+qwen2.5-14b-instruct,natural_language,natural_language,0.2345,0.1775,200
+qwen2.5-14b-instruct,json,json,0.33899999999999997,0.2615,200
+qwen2.5-14b-instruct,key_value,key_value,0.381,0.3005,200
+qwen2.5-14b-instruct,predicates,predicates,0.46950000000000003,0.3945,200
+qwen2.5-14b-instruct,natural_language,json,0.369,0.2918,200
+qwen2.5-14b-instruct,natural_language,key_value,0.3716,0.2976,200
+qwen2.5-14b-instruct,natural_language,predicates,0.44939999999999997,0.374,200
+qwen2.5-14b-instruct,json,key_value,0.39199999999999996,0.314,200
+qwen2.5-14b-instruct,json,predicates,0.4654,0.3908,200
+qwen2.5-14b-instruct,key_value,predicates,0.455,0.38079999999999997,200

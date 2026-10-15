@@ -11,3 +11,6 @@ __pycache__
 # state_interface run outputs (fake/smoke runs are disposable; archive real runs deliberately)
 results/
 *:Zone.Identifier
+
+# root-level run logs (kept on disk, not tracked)
+/poc_v2_run.log

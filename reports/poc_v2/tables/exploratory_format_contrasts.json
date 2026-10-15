@@ -1,0 +1,149 @@
+{
+  "label": "EXPLORATORY (not pre-specified); state-clustered paired bootstrap, B=2000, seed 20261008",
+  "paired_optimal_rate_differences": {
+    "natural_language - json": {
+      "estimate": 0.138,
+      "ci_low": 0.09797500000000003,
+      "ci_high": 0.183
+    },
+    "natural_language - key_value": {
+      "estimate": 0.135,
+      "ci_low": 0.09699999999999999,
+      "ci_high": 0.17302499999999987
+    },
+    "natural_language - predicates": {
+      "estimate": 0.23199999999999998,
+      "ci_low": 0.191,
+      "ci_high": 0.27399999999999997
+    },
+    "json - key_value": {
+      "estimate": -0.0029999999999999983,
+      "ci_low": -0.041999999999999996,
+      "ci_high": 0.036
+    },
+    "json - predicates": {
+      "estimate": 0.094,
+      "ci_low": 0.054000000000000006,
+      "ci_high": 0.13502499999999987
+    },
+    "key_value - predicates": {
+      "estimate": 0.09699999999999999,
+      "ci_low": 0.057999999999999996,
+      "ci_high": 0.135
+    }
+  },
+  "paired_invalid_rate_differences": {
+    "natural_language - json": {
+      "estimate": 2.7755575615628914e-19,
+      "ci_low": -0.013999999999999999,
+      "ci_high": 0.014000000000000002
+    },
+    "natural_language - key_value": {
+      "estimate": -0.025,
+      "ci_low": -0.044000000000000004,
+      "ci_high": -0.006999999999999999
+    },
+    "natural_language - predicates": {
+      "estimate": -0.129,
+      "ci_low": -0.159,
+      "ci_high": -0.10300000000000001
+    },
+    "json - key_value": {
+      "estimate": -0.025,
+      "ci_low": -0.04300000000000001,
+      "ci_high": -0.008
+    },
+    "json - predicates": {
+      "estimate": -0.129,
+      "ci_low": -0.15600000000000003,
+      "ci_high": -0.10200000000000001
+    },
+    "key_value - predicates": {
+      "estimate": -0.10400000000000001,
+      "ci_low": -0.13,
+      "ci_high": -0.07600000000000001
+    }
+  },
+  "excess_all_four": {
+    "exact": {
+      "estimate": 0.06106666666666666,
+      "ci_low": 0.04576249999999999,
+      "ci_high": 0.07681666666666664
+    },
+    "quality": {
+      "estimate": 0.05799999999999999,
+      "ci_low": 0.04283270833333332,
+      "ci_high": 0.07452583333333332
+    }
+  },
+  "leave_one_format_out_excess": {
+    "without natural_language": {
+      "exact": {
+        "estimate": 0.040966666666666665,
+        "ci_low": 0.026731666666666664,
+        "ci_high": 0.056237499999999975
+      },
+      "quality": {
+        "estimate": 0.043033333333333326,
+        "ci_low": 0.028863333333333335,
+        "ci_high": 0.058569999999999976
+      }
+    },
+    "without json": {
+      "exact": {
+        "estimate": 0.06366666666666668,
+        "ci_low": 0.04629666666666668,
+        "ci_high": 0.08270333333333331
+      },
+      "quality": {
+        "estimate": 0.05996666666666667,
+        "ci_low": 0.042431666666666666,
+        "ci_high": 0.0787408333333333
+      }
+    },
+    "without key_value": {
+      "exact": {
+        "estimate": 0.08026666666666667,
+        "ci_low": 0.060195833333333344,
+        "ci_high": 0.10236666666666666
+      },
+      "quality": {
+        "estimate": 0.07436666666666666,
+        "ci_low": 0.0545,
+        "ci_high": 0.09436916666666666
+      }
+    },
+    "without predicates": {
+      "exact": {
+        "estimate": 0.059366666666666665,
+        "ci_low": 0.03979833333333334,
+        "ci_high": 0.08260416666666663
+      },
+      "quality": {
+        "estimate": 0.05463333333333333,
+        "ci_low": 0.03566583333333333,
+        "ci_high": 0.07446666666666667
+      }
+    }
+  },
+  "structured_only_excess": {
+    "exact": {
+      "estimate": 0.040966666666666665,
+      "ci_low": 0.026731666666666664,
+      "ci_high": 0.056237499999999975
+    },
+    "quality": {
+      "estimate": 0.043033333333333326,
+      "ci_low": 0.028863333333333335,
+      "ci_high": 0.058569999999999976
+    }
+  },
+  "pairwise_two_format_excess": {
+    "natural_language vs json": 0.08224999999999998,
+    "natural_language vs key_value": 0.06384999999999999,
+    "natural_language vs predicates": 0.0974,
+    "json vs key_value": 0.03199999999999999,
+    "json vs predicates": 0.06114999999999998,
+    "key_value vs predicates": 0.029749999999999988
+  }
+}

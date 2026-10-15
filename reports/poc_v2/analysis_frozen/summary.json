@@ -1,0 +1,4736 @@
+{
+  "analysis_settings": {
+    "bootstrap_samples": 2000,
+    "ci_level": 0.95,
+    "min_samples_for_js": 5,
+    "permutation_samples": 1000,
+    "seed": 20261007
+  },
+  "analysis_version": "poc_analysis/v4",
+  "generated_at": "2026-10-08T17:18:33+00:00",
+  "models": {
+    "qwen2.5-14b-instruct": {
+      "action_distribution": {
+        "by_serializer": {
+          "json": {
+            "<parse_failure>": 21,
+            "E": 270,
+            "N": 247,
+            "S": 150,
+            "W": 312
+          },
+          "key_value": {
+            "<parse_failure>": 41,
+            "E": 272,
+            "N": 178,
+            "S": 178,
+            "W": 331
+          },
+          "natural_language": {
+            "<parse_failure>": 10,
+            "E": 253,
+            "N": 244,
+            "S": 192,
+            "W": 301
+          },
+          "predicates": {
+            "<parse_failure>": 37,
+            "E": 313,
+            "N": 211,
+            "S": 109,
+            "W": 330
+          }
+        },
+        "overall": {
+          "<parse_failure>": 109,
+          "E": 1108,
+          "N": 880,
+          "S": 629,
+          "W": 1274
+        }
+      },
+      "by_optimal_action": {
+        "E": {
+          "action_distribution": {
+            "<parse_failure>": 16,
+            "E": 553,
+            "N": 48,
+            "S": 56,
+            "W": 87
+          },
+          "invalid_rate": {
+            "ci_high": 0.06450657894736825,
+            "ci_low": 0.02368421052631579,
+            "estimate": 0.04342105263157895,
+            "n_states": 38
+          },
+          "n_states": 38,
+          "optimal_rate": {
+            "ci_high": 0.8237171052631578,
+            "ci_low": 0.6157894736842104,
+            "estimate": 0.7276315789473684,
+            "n_states": 38
+          },
+          "parse_failure_rate": {
+            "ci_high": 0.03157894736842106,
+            "ci_low": 0.011842105263157895,
+            "estimate": 0.021052631578947368,
+            "n_states": 38
+          }
+        },
+        "N": {
+          "action_distribution": {
+            "<parse_failure>": 32,
+            "E": 132,
+            "N": 483,
+            "S": 29,
+            "W": 64
+          },
+          "invalid_rate": {
+            "ci_high": 0.12837837837837837,
+            "ci_low": 0.05405405405405406,
+            "estimate": 0.08783783783783784,
+            "n_states": 37
+          },
+          "n_states": 37,
+          "optimal_rate": {
+            "ci_high": 0.7189527027027025,
+            "ci_low": 0.5878378378378378,
+            "estimate": 0.6527027027027027,
+            "n_states": 37
+          },
+          "parse_failure_rate": {
+            "ci_high": 0.06216216216216216,
+            "ci_low": 0.02702702702702703,
+            "estimate": 0.043243243243243246,
+            "n_states": 37
+          }
+        },
+        "S": {
+          "action_distribution": {
+            "<parse_failure>": 27,
+            "E": 70,
+            "N": 98,
+            "S": 366,
+            "W": 179
+          },
+          "invalid_rate": {
+            "ci_high": 0.11621621621621621,
+            "ci_low": 0.06212837837837844,
+            "estimate": 0.08783783783783784,
+            "n_states": 37
+          },
+          "n_states": 37,
+          "optimal_rate": {
+            "ci_high": 0.5608108108108109,
+            "ci_low": 0.4297297297297297,
+            "estimate": 0.4945945945945946,
+            "n_states": 37
+          },
+          "parse_failure_rate": {
+            "ci_high": 0.05405405405405406,
+            "ci_low": 0.021621621621621623,
+            "estimate": 0.03648648648648649,
+            "n_states": 37
+          }
+        },
+        "W": {
+          "action_distribution": {
+            "<parse_failure>": 12,
+            "E": 63,
+            "N": 73,
+            "S": 47,
+            "W": 545
+          },
+          "invalid_rate": {
+            "ci_high": 0.06216216216216217,
+            "ci_low": 0.02837837837837838,
+            "estimate": 0.043243243243243246,
+            "n_states": 37
+          },
+          "n_states": 37,
+          "optimal_rate": {
+            "ci_high": 0.8108108108108109,
+            "ci_low": 0.6554054054054054,
+            "estimate": 0.7364864864864865,
+            "n_states": 37
+          },
+          "parse_failure_rate": {
+            "ci_high": 0.02702702702702703,
+            "ci_low": 0.006756756756756757,
+            "estimate": 0.016216216216216217,
+            "n_states": 37
+          }
+        }
+      },
+      "coverage": {
+        "expected_generations": 4000,
+        "fraction_complete": 1.0,
+        "ok_generations": 4000
+      },
+      "exact_action_disagreement": {
+        "cross_serializer": {
+          "ci_high": 0.447105,
+          "ci_low": 0.38782999999999995,
+          "estimate": 0.41706666666666664,
+          "n_states": 200
+        },
+        "excess": {
+          "ci_high": 0.07727041666666663,
+          "ci_low": 0.04553541666666666,
+          "estimate": 0.06106666666666666,
+          "n_states": 200
+        },
+        "permutation_test": {
+          "excess_null_mean": 0.0003140083333333175,
+          "excess_observed": 0.06106666666666666,
+          "excess_p_value_one_sided": 0.000999000999000999,
+          "n_permutations": 1000
+        },
+        "same_serializer": {
+          "ci_high": 0.382503125,
+          "ci_low": 0.32862187499999995,
+          "estimate": 0.35600000000000004,
+          "n_states": 200
+        }
+      },
+      "exploratory": {
+        "by_branching_factor": {
+          "2": {
+            "exact_excess": {
+              "ci_high": 0.054707227138643046,
+              "ci_low": 0.02316887905604719,
+              "estimate": 0.037935103244837745,
+              "n_states": 113
+            },
+            "n_states": 113,
+            "optimal_action_rate": {
+              "ci_high": 0.7716924778761062,
+              "ci_low": 0.6752101769911505,
+              "estimate": 0.7247787610619469,
+              "n_states": 113
+            },
+            "quality_excess": {
+              "ci_high": 0.05476401179941001,
+              "ci_low": 0.022004424778761054,
+              "estimate": 0.03825958702064895,
+              "n_states": 113
+            }
+          },
+          "3": {
+            "exact_excess": {
+              "ci_high": 0.12040948275862065,
+              "ci_low": 0.06424473180076629,
+              "estimate": 0.09111111111111109,
+              "n_states": 87
+            },
+            "n_states": 87,
+            "optimal_action_rate": {
+              "ci_high": 0.7419683908045976,
+              "ci_low": 0.6258620689655173,
+              "estimate": 0.6856321839080459,
+              "n_states": 87
+            },
+            "quality_excess": {
+              "ci_high": 0.11289559386973178,
+              "ci_low": 0.05643630268199233,
+              "estimate": 0.08363984674329501,
+              "n_states": 87
+            }
+          }
+        },
+        "by_difficulty_class": {
+          "detour": {
+            "exact_excess": {
+              "ci_high": 0.07907380952380949,
+              "ci_low": 0.03323690476190475,
+              "estimate": 0.05535714285714285,
+              "n_states": 70
+            },
+            "n_states": 70,
+            "optimal_action_rate": {
+              "ci_high": 0.5935892857142856,
+              "ci_low": 0.46499999999999997,
+              "estimate": 0.5285714285714286,
+              "n_states": 70
+            },
+            "quality_excess": {
+              "ci_high": 0.07681190476190472,
+              "ci_low": 0.03028511904761903,
+              "estimate": 0.05264285714285713,
+              "n_states": 70
+            }
+          },
+          "direct": {
+            "exact_excess": {
+              "ci_high": 0.0866307692307692,
+              "ci_low": 0.042819871794871775,
+              "estimate": 0.06414102564102563,
+              "n_states": 130
+            },
+            "n_states": 130,
+            "optimal_action_rate": {
+              "ci_high": 0.8365384615384616,
+              "ci_low": 0.7699999999999999,
+              "estimate": 0.8042307692307692,
+              "n_states": 130
+            },
+            "quality_excess": {
+              "ci_high": 0.0823852564102564,
+              "ci_low": 0.041183012820512815,
+              "estimate": 0.06088461538461537,
+              "n_states": 130
+            }
+          }
+        },
+        "by_distance_bin": {
+          "02-03": {
+            "exact_excess": {
+              "ci_high": 0.1224171875,
+              "ci_low": 0.05912395833333333,
+              "estimate": 0.08852083333333333,
+              "n_states": 80
+            },
+            "n_states": 80,
+            "optimal_action_rate": {
+              "ci_high": 0.825,
+              "ci_low": 0.73375,
+              "estimate": 0.78125,
+              "n_states": 80
+            },
+            "quality_excess": {
+              "ci_high": 0.12027239583333332,
+              "ci_low": 0.06089479166666666,
+              "estimate": 0.08881249999999999,
+              "n_states": 80
+            }
+          },
+          "04-06": {
+            "exact_excess": {
+              "ci_high": 0.05879340277777776,
+              "ci_low": 0.027122569444444425,
+              "estimate": 0.042763888888888865,
+              "n_states": 120
+            },
+            "n_states": 120,
+            "optimal_action_rate": {
+              "ci_high": 0.7070833333333333,
+              "ci_low": 0.6062291666666667,
+              "estimate": 0.65875,
+              "n_states": 120
+            },
+            "quality_excess": {
+              "ci_high": 0.054238888888888864,
+              "ci_low": 0.021813888888888893,
+              "estimate": 0.03745833333333332,
+              "n_states": 120
+            }
+          }
+        },
+        "by_greedy_misleading": {
+          "aligned": {
+            "exact_excess": {
+              "ci_high": 0.08696222222222216,
+              "ci_low": 0.04900888888888888,
+              "estimate": 0.06724444444444443,
+              "n_states": 150
+            },
+            "n_states": 150,
+            "optimal_action_rate": {
+              "ci_high": 0.8113416666666666,
+              "ci_low": 0.7419916666666667,
+              "estimate": 0.778,
+              "n_states": 150
+            },
+            "quality_excess": {
+              "ci_high": 0.08271249999999998,
+              "ci_low": 0.04485055555555555,
+              "estimate": 0.06217777777777776,
+              "n_states": 150
+            }
+          },
+          "misleading": {
+            "exact_excess": {
+              "ci_high": 0.07063749999999998,
+              "ci_low": 0.017433333333333332,
+              "estimate": 0.04253333333333332,
+              "n_states": 50
+            },
+            "n_states": 50,
+            "optimal_action_rate": {
+              "ci_high": 0.575,
+              "ci_low": 0.419,
+              "estimate": 0.49700000000000005,
+              "n_states": 50
+            },
+            "quality_excess": {
+              "ci_high": 0.07413416666666663,
+              "ci_low": 0.020063333333333315,
+              "estimate": 0.04546666666666666,
+              "n_states": 50
+            }
+          }
+        },
+        "by_tied_optimal": {
+          "tied": {
+            "exact_excess": {
+              "ci_high": 0.0591176470588235,
+              "ci_low": 0.016206699346405198,
+              "estimate": 0.036797385620915,
+              "n_states": 51
+            },
+            "n_states": 51,
+            "optimal_action_rate": {
+              "ci_high": 0.9147058823529411,
+              "ci_low": 0.8127450980392158,
+              "estimate": 0.8666666666666667,
+              "n_states": 51
+            },
+            "quality_excess": {
+              "ci_high": 0.036669934640522844,
+              "ci_low": 0.005162581699346393,
+              "estimate": 0.019444444444444424,
+              "n_states": 51
+            }
+          },
+          "unique": {
+            "exact_excess": {
+              "ci_high": 0.09065743847874716,
+              "ci_low": 0.050626118568232646,
+              "estimate": 0.06937360178970917,
+              "n_states": 149
+            },
+            "n_states": 149,
+            "optimal_action_rate": {
+              "ci_high": 0.6976510067114094,
+              "ci_low": 0.6110654362416107,
+              "estimate": 0.6533557046979865,
+              "n_states": 149
+            },
+            "quality_excess": {
+              "ci_high": 0.0911079418344519,
+              "ci_low": 0.05209032438478747,
+              "estimate": 0.07119686800894855,
+              "n_states": 149
+            }
+          }
+        }
+      },
+      "jensen_shannon": {
+        "excess_over_null": 0.056798825428963806,
+        "mean_pairwise_js": {
+          "ci_high": 0.2260613381767278,
+          "ci_low": 0.18600882676247332,
+          "estimate": 0.20613292856741602,
+          "n_states": 200
+        },
+        "min_samples_per_serializer": 5,
+        "p_value_one_sided": 0.000999000999000999,
+        "permutation_null_mean": 0.14933410313845222
+      },
+      "n_generations": 4000,
+      "n_states": 200,
+      "optimal_action_retention": {
+        "cross_serializer": {
+          "ci_high": 0.8159155797685785,
+          "ci_low": 0.7623249972943017,
+          "estimate": 0.7912869421876841,
+          "n_states": 200
+        },
+        "matrix": {
+          "json": {
+            "key_value": {
+              "ci_high": 0.841180295817749,
+              "ci_low": 0.7689809861832932,
+              "estimate": 0.8068965517241381,
+              "n_states": 200
+            },
+            "natural_language": {
+              "ci_high": 0.9268108522201666,
+              "ci_low": 0.8756258015402549,
+              "estimate": 0.9025862068965518,
+              "n_states": 200
+            },
+            "predicates": {
+              "ci_high": 0.7436749470344858,
+              "ci_low": 0.656708003011648,
+              "estimate": 0.7008620689655173,
+              "n_states": 200
+            }
+          },
+          "key_value": {
+            "json": {
+              "ci_high": 0.8390182466892178,
+              "ci_low": 0.7615130885180821,
+              "estimate": 0.8034334763948497,
+              "n_states": 200
+            },
+            "natural_language": {
+              "ci_high": 0.9289890863868464,
+              "ci_low": 0.8783526045549759,
+              "estimate": 0.9055793991416309,
+              "n_states": 200
+            },
+            "predicates": {
+              "ci_high": 0.7517439084420378,
+              "ci_low": 0.6683168939017087,
+              "estimate": 0.7113018597997138,
+              "n_states": 200
+            }
+          },
+          "natural_language": {
+            "json": {
+              "ci_high": 0.7953353326673549,
+              "ci_low": 0.7070732837008411,
+              "estimate": 0.7532374100719424,
+              "n_states": 200
+            },
+            "key_value": {
+              "ci_high": 0.79977866061294,
+              "ci_low": 0.7167174974441292,
+              "estimate": 0.7589928057553956,
+              "n_states": 200
+            },
+            "predicates": {
+              "ci_high": 0.7068931035776436,
+              "ci_low": 0.6161845314360652,
+              "estimate": 0.6623501199040767,
+              "n_states": 200
+            }
+          },
+          "predicates": {
+            "json": {
+              "ci_high": 0.8473032581453634,
+              "ci_low": 0.768142012962257,
+              "estimate": 0.8102990033222591,
+              "n_states": 200
+            },
+            "key_value": {
+              "ci_high": 0.859183756429401,
+              "ci_low": 0.7890849788113758,
+              "estimate": 0.8259136212624584,
+              "n_states": 200
+            },
+            "natural_language": {
+              "ci_high": 0.9392583153905553,
+              "ci_low": 0.8936492213129282,
+              "estimate": 0.9176079734219269,
+              "n_states": 200
+            }
+          }
+        },
+        "same_serializer": {
+          "ci_high": 0.8513979713950316,
+          "ci_low": 0.8078323525580119,
+          "estimate": 0.8309784528435181,
+          "n_states": 200
+        }
+      },
+      "optimality_spread": {
+        "ci_high": 0.43200000000000005,
+        "ci_low": 0.353,
+        "estimate": 0.39299999999999996,
+        "n_states": 200
+      },
+      "pairwise_exact_disagreement": {
+        "json": {
+          "json": {
+            "ci_high": 0.37799999999999995,
+            "ci_low": 0.2979875,
+            "estimate": 0.33899999999999997,
+            "n_states": 200
+          },
+          "key_value": {
+            "ci_high": 0.4270099999999999,
+            "ci_low": 0.3582,
+            "estimate": 0.39199999999999996,
+            "n_states": 200
+          },
+          "natural_language": {
+            "ci_high": 0.407,
+            "ci_low": 0.33039999999999997,
+            "estimate": 0.369,
+            "n_states": 200
+          },
+          "predicates": {
+            "ci_high": 0.5014,
+            "ci_low": 0.42839999999999995,
+            "estimate": 0.4654,
+            "n_states": 200
+          }
+        },
+        "key_value": {
+          "json": {
+            "ci_high": 0.42460000000000003,
+            "ci_low": 0.35679,
+            "estimate": 0.39199999999999996,
+            "n_states": 200
+          },
+          "key_value": {
+            "ci_high": 0.4225124999999999,
+            "ci_low": 0.34049999999999997,
+            "estimate": 0.381,
+            "n_states": 200
+          },
+          "natural_language": {
+            "ci_high": 0.40920999999999996,
+            "ci_low": 0.3346,
+            "estimate": 0.3716,
+            "n_states": 200
+          },
+          "predicates": {
+            "ci_high": 0.489205,
+            "ci_low": 0.41839,
+            "estimate": 0.455,
+            "n_states": 200
+          }
+        },
+        "natural_language": {
+          "json": {
+            "ci_high": 0.407405,
+            "ci_low": 0.329795,
+            "estimate": 0.369,
+            "n_states": 200
+          },
+          "key_value": {
+            "ci_high": 0.40900499999999995,
+            "ci_low": 0.33299999999999996,
+            "estimate": 0.3716,
+            "n_states": 200
+          },
+          "natural_language": {
+            "ci_high": 0.2715124999999999,
+            "ci_low": 0.19649999999999998,
+            "estimate": 0.2345,
+            "n_states": 200
+          },
+          "predicates": {
+            "ci_high": 0.48860499999999996,
+            "ci_low": 0.4094,
+            "estimate": 0.44939999999999997,
+            "n_states": 200
+          }
+        },
+        "predicates": {
+          "json": {
+            "ci_high": 0.5036,
+            "ci_low": 0.42878499999999997,
+            "estimate": 0.4654,
+            "n_states": 200
+          },
+          "key_value": {
+            "ci_high": 0.49000499999999997,
+            "ci_low": 0.42060000000000003,
+            "estimate": 0.455,
+            "n_states": 200
+          },
+          "natural_language": {
+            "ci_high": 0.488205,
+            "ci_low": 0.41239500000000007,
+            "estimate": 0.44939999999999997,
+            "n_states": 200
+          },
+          "predicates": {
+            "ci_high": 0.509,
+            "ci_low": 0.42950000000000005,
+            "estimate": 0.46950000000000003,
+            "n_states": 200
+          }
+        }
+      },
+      "pairwise_quality_disagreement": {
+        "json": {
+          "json": {
+            "ci_high": 0.2985,
+            "ci_low": 0.2245,
+            "estimate": 0.2615,
+            "n_states": 200
+          },
+          "key_value": {
+            "ci_high": 0.3492,
+            "ci_low": 0.2786,
+            "estimate": 0.314,
+            "n_states": 200
+          },
+          "natural_language": {
+            "ci_high": 0.3312,
+            "ci_low": 0.254585,
+            "estimate": 0.2918,
+            "n_states": 200
+          },
+          "predicates": {
+            "ci_high": 0.4314199999999999,
+            "ci_low": 0.352795,
+            "estimate": 0.3908,
+            "n_states": 200
+          }
+        },
+        "key_value": {
+          "json": {
+            "ci_high": 0.35,
+            "ci_low": 0.277395,
+            "estimate": 0.314,
+            "n_states": 200
+          },
+          "key_value": {
+            "ci_high": 0.34049999999999997,
+            "ci_low": 0.26148750000000004,
+            "estimate": 0.3005,
+            "n_states": 200
+          },
+          "natural_language": {
+            "ci_high": 0.33860999999999997,
+            "ci_low": 0.26099,
+            "estimate": 0.2976,
+            "n_states": 200
+          },
+          "predicates": {
+            "ci_high": 0.41760499999999995,
+            "ci_low": 0.344385,
+            "estimate": 0.38079999999999997,
+            "n_states": 200
+          }
+        },
+        "natural_language": {
+          "json": {
+            "ci_high": 0.32820499999999997,
+            "ci_low": 0.255585,
+            "estimate": 0.2918,
+            "n_states": 200
+          },
+          "key_value": {
+            "ci_high": 0.336405,
+            "ci_low": 0.25979500000000005,
+            "estimate": 0.2976,
+            "n_states": 200
+          },
+          "natural_language": {
+            "ci_high": 0.2115,
+            "ci_low": 0.1445,
+            "estimate": 0.1775,
+            "n_states": 200
+          },
+          "predicates": {
+            "ci_high": 0.412415,
+            "ci_low": 0.3346,
+            "estimate": 0.374,
+            "n_states": 200
+          }
+        },
+        "predicates": {
+          "json": {
+            "ci_high": 0.43120499999999995,
+            "ci_low": 0.352795,
+            "estimate": 0.3908,
+            "n_states": 200
+          },
+          "key_value": {
+            "ci_high": 0.4192,
+            "ci_low": 0.3452,
+            "estimate": 0.38079999999999997,
+            "n_states": 200
+          },
+          "natural_language": {
+            "ci_high": 0.41479999999999995,
+            "ci_low": 0.33519499999999997,
+            "estimate": 0.374,
+            "n_states": 200
+          },
+          "predicates": {
+            "ci_high": 0.4335124999999999,
+            "ci_low": 0.3549875,
+            "estimate": 0.3945,
+            "n_states": 200
+          }
+        }
+      },
+      "quality_disagreement": {
+        "cross_serializer": {
+          "ci_high": 0.3732441666666666,
+          "ci_low": 0.30893083333333327,
+          "estimate": 0.34149999999999997,
+          "n_states": 200
+        },
+        "excess": {
+          "ci_high": 0.07477583333333332,
+          "ci_low": 0.042912708333333334,
+          "estimate": 0.05799999999999999,
+          "n_states": 200
+        },
+        "permutation_test": {
+          "excess_null_mean": -9.804166666668496e-05,
+          "excess_observed": 0.05799999999999999,
+          "excess_p_value_one_sided": 0.000999000999000999,
+          "n_permutations": 1000
+        },
+        "same_serializer": {
+          "ci_high": 0.31175,
+          "ci_low": 0.257371875,
+          "estimate": 0.28350000000000003,
+          "n_states": 200
+        }
+      },
+      "rates": {
+        "by_serializer": {
+          "json": {
+            "invalid_action_rate": {
+              "ci_high": 0.031,
+              "ci_low": 0.012000000000000002,
+              "estimate": 0.021,
+              "n_states": 200
+            },
+            "n_generations": 1000,
+            "optimal_action_rate": {
+              "ci_high": 0.743,
+              "ci_low": 0.647,
+              "estimate": 0.696,
+              "n_states": 200
+            },
+            "parse_failure_rate": {
+              "ci_high": 0.031,
+              "ci_low": 0.012000000000000002,
+              "estimate": 0.021,
+              "n_states": 200
+            }
+          },
+          "key_value": {
+            "invalid_action_rate": {
+              "ci_high": 0.064,
+              "ci_low": 0.03,
+              "estimate": 0.046000000000000006,
+              "n_states": 200
+            },
+            "n_generations": 1000,
+            "optimal_action_rate": {
+              "ci_high": 0.745,
+              "ci_low": 0.653,
+              "estimate": 0.6990000000000001,
+              "n_states": 200
+            },
+            "parse_failure_rate": {
+              "ci_high": 0.055,
+              "ci_low": 0.028000000000000004,
+              "estimate": 0.04100000000000001,
+              "n_states": 200
+            }
+          },
+          "natural_language": {
+            "invalid_action_rate": {
+              "ci_high": 0.034,
+              "ci_low": 0.01,
+              "estimate": 0.021,
+              "n_states": 200
+            },
+            "n_generations": 1000,
+            "optimal_action_rate": {
+              "ci_high": 0.871,
+              "ci_low": 0.797,
+              "estimate": 0.8340000000000001,
+              "n_states": 200
+            },
+            "parse_failure_rate": {
+              "ci_high": 0.017,
+              "ci_low": 0.004,
+              "estimate": 0.01,
+              "n_states": 200
+            }
+          },
+          "predicates": {
+            "invalid_action_rate": {
+              "ci_high": 0.17902499999999988,
+              "ci_low": 0.12,
+              "estimate": 0.15,
+              "n_states": 200
+            },
+            "n_generations": 1000,
+            "optimal_action_rate": {
+              "ci_high": 0.6480249999999999,
+              "ci_low": 0.5539999999999999,
+              "estimate": 0.602,
+              "n_states": 200
+            },
+            "parse_failure_rate": {
+              "ci_high": 0.049,
+              "ci_low": 0.026000000000000002,
+              "estimate": 0.037000000000000005,
+              "n_states": 200
+            }
+          }
+        },
+        "overall": {
+          "invalid_action_rate": {
+            "ci_high": 0.07175,
+            "ci_low": 0.0475,
+            "estimate": 0.059500000000000004,
+            "n_states": 200
+          },
+          "optimal_action_rate": {
+            "ci_high": 0.7455062499999999,
+            "ci_low": 0.66949375,
+            "estimate": 0.7077500000000001,
+            "n_states": 200
+          },
+          "parse_failure_rate": {
+            "ci_high": 0.03375,
+            "ci_low": 0.021,
+            "estimate": 0.02725,
+            "n_states": 200
+          },
+          "valid_suboptimal_rate": {
+            "ci_high": 0.24050000000000002,
+            "ci_low": 0.17423125000000006,
+            "estimate": 0.20550000000000002,
+            "n_states": 200
+          }
+        }
+      },
+      "state_blind_baselines": {
+        "action_conditional_choice": {
+          "E": {
+            "when_invalid": {
+              "n_states": 88,
+              "p_choose": 0.05625
+            },
+            "when_optimal": {
+              "n_states": 63,
+              "p_choose": 0.65
+            },
+            "when_valid_suboptimal": {
+              "n_states": 49,
+              "p_choose": 0.19387755102040816
+            }
+          },
+          "N": {
+            "when_invalid": {
+              "n_states": 85,
+              "p_choose": 0.036470588235294116
+            },
+            "when_optimal": {
+              "n_states": 60,
+              "p_choose": 0.5283333333333333
+            },
+            "when_valid_suboptimal": {
+              "n_states": 55,
+              "p_choose": 0.16727272727272727
+            }
+          },
+          "S": {
+            "when_invalid": {
+              "n_states": 69,
+              "p_choose": 0.01884057971014493
+            },
+            "when_optimal": {
+              "n_states": 64,
+              "p_choose": 0.378125
+            },
+            "when_valid_suboptimal": {
+              "n_states": 67,
+              "p_choose": 0.08880597014925373
+            }
+          },
+          "W": {
+            "when_invalid": {
+              "n_states": 71,
+              "p_choose": 0.03591549295774648
+            },
+            "when_optimal": {
+              "n_states": 66,
+              "p_choose": 0.6772727272727274
+            },
+            "when_valid_suboptimal": {
+              "n_states": 63,
+              "p_choose": 0.2611111111111111
+            }
+          }
+        },
+        "baselines": {
+          "constant_E": {
+            "invalid_rate": {
+              "ci_high": 0.5151249999999993,
+              "ci_low": 0.375,
+              "estimate": 0.44,
+              "n_states": 200
+            },
+            "model_minus_baseline_optimal": {
+              "ci_high": 0.46075000000000005,
+              "ci_low": 0.32398125000000005,
+              "estimate": 0.39275,
+              "n_states": 200
+            },
+            "optimal_rate": {
+              "ci_high": 0.385,
+              "ci_low": 0.25,
+              "estimate": 0.315,
+              "n_states": 200
+            }
+          },
+          "constant_N": {
+            "invalid_rate": {
+              "ci_high": 0.4951249999999993,
+              "ci_low": 0.355,
+              "estimate": 0.425,
+              "n_states": 200
+            },
+            "model_minus_baseline_optimal": {
+              "ci_high": 0.47450000000000003,
+              "ci_low": 0.337,
+              "estimate": 0.40775,
+              "n_states": 200
+            },
+            "optimal_rate": {
+              "ci_high": 0.36,
+              "ci_low": 0.24,
+              "estimate": 0.3,
+              "n_states": 200
+            }
+          },
+          "constant_S": {
+            "invalid_rate": {
+              "ci_high": 0.415,
+              "ci_low": 0.28,
+              "estimate": 0.345,
+              "n_states": 200
+            },
+            "model_minus_baseline_optimal": {
+              "ci_high": 0.47100625,
+              "ci_low": 0.3045,
+              "estimate": 0.38775,
+              "n_states": 200
+            },
+            "optimal_rate": {
+              "ci_high": 0.385,
+              "ci_low": 0.255,
+              "estimate": 0.32,
+              "n_states": 200
+            }
+          },
+          "constant_W": {
+            "invalid_rate": {
+              "ci_high": 0.42,
+              "ci_low": 0.29,
+              "estimate": 0.355,
+              "n_states": 200
+            },
+            "model_minus_baseline_optimal": {
+              "ci_high": 0.44275624999999996,
+              "ci_low": 0.31248125000000004,
+              "estimate": 0.37775,
+              "n_states": 200
+            },
+            "optimal_rate": {
+              "ci_high": 0.395,
+              "ci_low": 0.27,
+              "estimate": 0.33,
+              "n_states": 200
+            }
+          },
+          "marginal_matched": {
+            "invalid_rate": {
+              "ci_high": 0.40053734375000005,
+              "ci_low": 0.36455665625000006,
+              "estimate": 0.38269875,
+              "n_states": 200
+            },
+            "model_minus_baseline_optimal": {
+              "ci_high": 0.4327736562499999,
+              "ci_low": 0.36640378125,
+              "estimate": 0.39907,
+              "n_states": 200
+            },
+            "optimal_rate": {
+              "ci_high": 0.3270360625,
+              "ci_low": 0.29219940624999996,
+              "estimate": 0.30868,
+              "n_states": 200
+            }
+          },
+          "uniform_label": {
+            "invalid_rate": {
+              "ci_high": 0.40875,
+              "ci_low": 0.375,
+              "estimate": 0.39125,
+              "n_states": 200
+            },
+            "model_minus_baseline_optimal": {
+              "ci_high": 0.42475625,
+              "ci_low": 0.3555,
+              "estimate": 0.39149999999999996,
+              "n_states": 200
+            },
+            "optimal_rate": {
+              "ci_high": 0.3325,
+              "ci_low": 0.3,
+              "estimate": 0.31625,
+              "n_states": 200
+            }
+          },
+          "uniform_valid": {
+            "invalid_rate": {
+              "ci_high": 0.0,
+              "ci_low": 0.0,
+              "estimate": 0.0,
+              "n_states": 200
+            },
+            "model_minus_baseline_optimal": {
+              "ci_high": 0.2125,
+              "ci_low": 0.14141666666666666,
+              "estimate": 0.17775000000000002,
+              "n_states": 200
+            },
+            "optimal_rate": {
+              "ci_high": 0.5566666666666666,
+              "ci_low": 0.5041666666666667,
+              "estimate": 0.53,
+              "n_states": 200
+            }
+          }
+        },
+        "beats_all_state_blind_baselines": true,
+        "calibration_competence": {
+          "best_constant_action": "W",
+          "calibration_competent": true,
+          "checks": {
+            "beats_best_constant": true,
+            "beats_marginal_matched": true,
+            "parse_failure_rate_le_0.10": true,
+            "tracking_index_positive": true
+          },
+          "criterion": "calibration-competent iff parse-failure rate <= 0.10 AND CI lower bound > 0 for (model - best constant action) optimal rate AND for (model - marginal-matched) optimal rate AND for the state-tracking index T = mean over actions of [P(choose a | a optimal) - P(choose a | a invalid)] (T = 0 for any state-blind policy). Uniform-valid is reported as a reference only.",
+          "model_minus_best_constant": {
+            "ci_high": 0.44275624999999996,
+            "ci_low": 0.31248125000000004,
+            "estimate": 0.37775,
+            "n_states": 200
+          },
+          "model_minus_marginal_matched": {
+            "ci_high": 0.4327736562499999,
+            "ci_low": 0.36640378125,
+            "estimate": 0.39907,
+            "n_states": 200
+          },
+          "parse_failure_rate": 0.02725,
+          "tracking_index": {
+            "ci_high": 0.555530346100753,
+            "ci_low": 0.4889151414375626,
+            "estimate": 0.5215635999257188,
+            "n_states": 200
+          }
+        },
+        "choice_tracks_state": true,
+        "criterion": "competent iff model-minus-baseline optimal-rate CI lower bound > 0 for every state-blind baseline AND some action has P(choose|optimal) > P(choose|invalid)",
+        "model_marginal": {
+          "<parse_failure>": 0.02725,
+          "E": 0.277,
+          "N": 0.22,
+          "S": 0.15725,
+          "W": 0.3185
+        },
+        "state_dependent_competence": true
+      },
+      "subgroups": {
+        "detour": {
+          "action_distribution": {
+            "by_serializer": {
+              "json": {
+                "<parse_failure>": 11,
+                "E": 70,
+                "N": 100,
+                "S": 54,
+                "W": 115
+              },
+              "key_value": {
+                "<parse_failure>": 21,
+                "E": 79,
+                "N": 67,
+                "S": 73,
+                "W": 110
+              },
+              "natural_language": {
+                "<parse_failure>": 8,
+                "E": 64,
+                "N": 105,
+                "S": 76,
+                "W": 97
+              },
+              "predicates": {
+                "<parse_failure>": 19,
+                "E": 102,
+                "N": 59,
+                "S": 38,
+                "W": 132
+              }
+            },
+            "overall": {
+              "<parse_failure>": 59,
+              "E": 315,
+              "N": 331,
+              "S": 241,
+              "W": 454
+            }
+          },
+          "by_optimal_action": {
+            "E": {
+              "action_distribution": {
+                "<parse_failure>": 10,
+                "E": 95,
+                "N": 31,
+                "S": 39,
+                "W": 85
+              },
+              "invalid_rate": {
+                "ci_high": 0.12692307692307692,
+                "ci_low": 0.04230769230769231,
+                "estimate": 0.08461538461538462,
+                "n_states": 13
+              },
+              "n_states": 13,
+              "optimal_rate": {
+                "ci_high": 0.5423076923076923,
+                "ci_low": 0.2,
+                "estimate": 0.36538461538461536,
+                "n_states": 13
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.06153846153846154,
+                "ci_low": 0.019230769230769232,
+                "estimate": 0.038461538461538464,
+                "n_states": 13
+              }
+            },
+            "N": {
+              "action_distribution": {
+                "<parse_failure>": 14,
+                "E": 50,
+                "N": 129,
+                "S": 22,
+                "W": 45
+              },
+              "invalid_rate": {
+                "ci_high": 0.2039423076923072,
+                "ci_low": 0.038461538461538464,
+                "estimate": 0.11538461538461539,
+                "n_states": 13
+              },
+              "n_states": 13,
+              "optimal_rate": {
+                "ci_high": 0.6038461538461539,
+                "ci_low": 0.38846153846153847,
+                "estimate": 0.49615384615384617,
+                "n_states": 13
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.08076923076923077,
+                "ci_low": 0.026923076923076925,
+                "estimate": 0.05384615384615385,
+                "n_states": 13
+              }
+            },
+            "S": {
+              "action_distribution": {
+                "<parse_failure>": 16,
+                "E": 40,
+                "N": 57,
+                "S": 106,
+                "W": 41
+              },
+              "invalid_rate": {
+                "ci_high": 0.16153846153846155,
+                "ci_low": 0.08461538461538462,
+                "estimate": 0.11923076923076924,
+                "n_states": 13
+              },
+              "n_states": 13,
+              "optimal_rate": {
+                "ci_high": 0.5038461538461539,
+                "ci_low": 0.3230769230769231,
+                "estimate": 0.4076923076923077,
+                "n_states": 13
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.1,
+                "ci_low": 0.02692307692307692,
+                "estimate": 0.06153846153846154,
+                "n_states": 13
+              }
+            },
+            "W": {
+              "action_distribution": {
+                "<parse_failure>": 8,
+                "E": 56,
+                "N": 26,
+                "S": 21,
+                "W": 149
+              },
+              "invalid_rate": {
+                "ci_high": 0.1,
+                "ci_low": 0.038461538461538464,
+                "estimate": 0.06538461538461539,
+                "n_states": 13
+              },
+              "n_states": 13,
+              "optimal_rate": {
+                "ci_high": 0.7269230769230769,
+                "ci_low": 0.3960576923076925,
+                "estimate": 0.573076923076923,
+                "n_states": 13
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.05384615384615384,
+                "ci_low": 0.01153846153846154,
+                "estimate": 0.03076923076923077,
+                "n_states": 13
+              }
+            }
+          },
+          "exact_action_disagreement": {
+            "cross_serializer": {
+              "ci_high": 0.5624761904761905,
+              "ci_low": 0.48390476190476195,
+              "estimate": 0.5228571428571429,
+              "n_states": 70
+            },
+            "excess": {
+              "ci_high": 0.07974047619047617,
+              "ci_low": 0.033712499999999986,
+              "estimate": 0.05535714285714285,
+              "n_states": 70
+            },
+            "permutation_test": {
+              "excess_null_mean": 0.0004453333333333221,
+              "excess_observed": 0.05535714285714285,
+              "excess_p_value_one_sided": 0.000999000999000999,
+              "n_permutations": 1000
+            },
+            "same_serializer": {
+              "ci_high": 0.5035803571428571,
+              "ci_low": 0.4310714285714286,
+              "estimate": 0.4675,
+              "n_states": 70
+            }
+          },
+          "jensen_shannon": {
+            "excess_over_null": 0.05920920030473631,
+            "mean_pairwise_js": {
+              "ci_high": 0.2842680819862034,
+              "ci_low": 0.22497223552851583,
+              "estimate": 0.25255917392681804,
+              "n_states": 70
+            },
+            "min_samples_per_serializer": 5,
+            "p_value_one_sided": 0.000999000999000999,
+            "permutation_null_mean": 0.19334997362208173
+          },
+          "n_generations": 1400,
+          "n_states": 70,
+          "optimal_action_retention": {
+            "cross_serializer": {
+              "ci_high": 0.7120550915515581,
+              "ci_low": 0.5943064409225858,
+              "estimate": 0.6605405405405406,
+              "n_states": 70
+            },
+            "matrix": {
+              "json": {
+                "key_value": {
+                  "ci_high": 0.7009716019417475,
+                  "ci_low": 0.5373016496465043,
+                  "estimate": 0.6237623762376238,
+                  "n_states": 70
+                },
+                "natural_language": {
+                  "ci_high": 0.8086034429280397,
+                  "ci_low": 0.6934693466758685,
+                  "estimate": 0.7574257425742574,
+                  "n_states": 70
+                },
+                "predicates": {
+                  "ci_high": 0.6475338167619579,
+                  "ci_low": 0.4663499453655756,
+                  "estimate": 0.5623762376237624,
+                  "n_states": 70
+                }
+              },
+              "key_value": {
+                "json": {
+                  "ci_high": 0.8149622239442076,
+                  "ci_low": 0.6582757375075255,
+                  "estimate": 0.7411764705882353,
+                  "n_states": 70
+                },
+                "natural_language": {
+                  "ci_high": 0.8088527026590416,
+                  "ci_low": 0.6706569214512152,
+                  "estimate": 0.7447058823529412,
+                  "n_states": 70
+                },
+                "predicates": {
+                  "ci_high": 0.6666755319148935,
+                  "ci_low": 0.4870115753811406,
+                  "estimate": 0.58,
+                  "n_states": 70
+                }
+              },
+              "natural_language": {
+                "json": {
+                  "ci_high": 0.7697002351097179,
+                  "ci_low": 0.6188319786995515,
+                  "estimate": 0.6986301369863014,
+                  "n_states": 70
+                },
+                "key_value": {
+                  "ci_high": 0.6596578947368421,
+                  "ci_low": 0.49332876712328766,
+                  "estimate": 0.5780821917808219,
+                  "n_states": 70
+                },
+                "predicates": {
+                  "ci_high": 0.6120668508418871,
+                  "ci_low": 0.4408884057971014,
+                  "estimate": 0.5269406392694064,
+                  "n_states": 70
+                }
+              },
+              "predicates": {
+                "json": {
+                  "ci_high": 0.8378493387004025,
+                  "ci_low": 0.6774454622471673,
+                  "estimate": 0.7624161073825504,
+                  "n_states": 70
+                },
+                "key_value": {
+                  "ci_high": 0.7441585054289973,
+                  "ci_low": 0.5724568096746329,
+                  "estimate": 0.661744966442953,
+                  "n_states": 70
+                },
+                "natural_language": {
+                  "ci_high": 0.8342995391705068,
+                  "ci_low": 0.7102345522487654,
+                  "estimate": 0.7744966442953021,
+                  "n_states": 70
+                }
+              }
+            },
+            "same_serializer": {
+              "ci_high": 0.7494047291828912,
+              "ci_low": 0.6469193696450428,
+              "estimate": 0.7006756756756757,
+              "n_states": 70
+            }
+          },
+          "optimality_spread": {
+            "ci_high": 0.48000000000000004,
+            "ci_low": 0.3685714285714286,
+            "estimate": 0.4228571428571429,
+            "n_states": 70
+          },
+          "pairwise_exact_disagreement": {
+            "json": {
+              "json": {
+                "ci_high": 0.46571428571428575,
+                "ci_low": 0.34,
+                "estimate": 0.40285714285714286,
+                "n_states": 70
+              },
+              "key_value": {
+                "ci_high": 0.5594285714285714,
+                "ci_low": 0.4542857142857143,
+                "estimate": 0.5074285714285713,
+                "n_states": 70
+              },
+              "natural_language": {
+                "ci_high": 0.49771428571428566,
+                "ci_low": 0.3994285714285714,
+                "estimate": 0.44685714285714284,
+                "n_states": 70
+              },
+              "predicates": {
+                "ci_high": 0.5862857142857143,
+                "ci_low": 0.4691285714285714,
+                "estimate": 0.5291428571428571,
+                "n_states": 70
+              }
+            },
+            "key_value": {
+              "json": {
+                "ci_high": 0.56,
+                "ci_low": 0.4588571428571428,
+                "estimate": 0.5074285714285713,
+                "n_states": 70
+              },
+              "key_value": {
+                "ci_high": 0.5728571428571428,
+                "ci_low": 0.44857142857142857,
+                "estimate": 0.5142857142857142,
+                "n_states": 70
+              },
+              "natural_language": {
+                "ci_high": 0.5845714285714286,
+                "ci_low": 0.4857142857142857,
+                "estimate": 0.5348571428571428,
+                "n_states": 70
+              },
+              "predicates": {
+                "ci_high": 0.6068571428571428,
+                "ci_low": 0.5097142857142857,
+                "estimate": 0.5588571428571428,
+                "n_states": 70
+              }
+            },
+            "natural_language": {
+              "json": {
+                "ci_high": 0.49715714285714274,
+                "ci_low": 0.39714285714285713,
+                "estimate": 0.44685714285714284,
+                "n_states": 70
+              },
+              "key_value": {
+                "ci_high": 0.5828571428571429,
+                "ci_low": 0.4857,
+                "estimate": 0.5348571428571428,
+                "n_states": 70
+              },
+              "natural_language": {
+                "ci_high": 0.49428571428571433,
+                "ci_low": 0.37,
+                "estimate": 0.4328571428571429,
+                "n_states": 70
+              },
+              "predicates": {
+                "ci_high": 0.6120142857142856,
+                "ci_low": 0.5091428571428571,
+                "estimate": 0.56,
+                "n_states": 70
+              }
+            },
+            "predicates": {
+              "json": {
+                "ci_high": 0.5885714285714285,
+                "ci_low": 0.4651428571428572,
+                "estimate": 0.5291428571428571,
+                "n_states": 70
+              },
+              "key_value": {
+                "ci_high": 0.6074285714285713,
+                "ci_low": 0.5085571428571429,
+                "estimate": 0.5588571428571428,
+                "n_states": 70
+              },
+              "natural_language": {
+                "ci_high": 0.6114285714285714,
+                "ci_low": 0.508,
+                "estimate": 0.56,
+                "n_states": 70
+              },
+              "predicates": {
+                "ci_high": 0.5800000000000001,
+                "ci_low": 0.4585714285714286,
+                "estimate": 0.52,
+                "n_states": 70
+              }
+            }
+          },
+          "pairwise_quality_disagreement": {
+            "json": {
+              "json": {
+                "ci_high": 0.40857142857142853,
+                "ci_low": 0.2756785714285715,
+                "estimate": 0.3414285714285714,
+                "n_states": 70
+              },
+              "key_value": {
+                "ci_high": 0.5005714285714286,
+                "ci_low": 0.38512857142857143,
+                "estimate": 0.44171428571428567,
+                "n_states": 70
+              },
+              "natural_language": {
+                "ci_high": 0.4302999999999999,
+                "ci_low": 0.3291428571428571,
+                "estimate": 0.37885714285714284,
+                "n_states": 70
+              },
+              "predicates": {
+                "ci_high": 0.5417285714285713,
+                "ci_low": 0.41712857142857146,
+                "estimate": 0.4794285714285715,
+                "n_states": 70
+              }
+            },
+            "key_value": {
+              "json": {
+                "ci_high": 0.49942857142857144,
+                "ci_low": 0.3839857142857143,
+                "estimate": 0.44171428571428567,
+                "n_states": 70
+              },
+              "key_value": {
+                "ci_high": 0.5071785714285713,
+                "ci_low": 0.3771428571428571,
+                "estimate": 0.44285714285714284,
+                "n_states": 70
+              },
+              "natural_language": {
+                "ci_high": 0.5205714285714286,
+                "ci_low": 0.40857142857142853,
+                "estimate": 0.4651428571428572,
+                "n_states": 70
+              },
+              "predicates": {
+                "ci_high": 0.5508714285714286,
+                "ci_low": 0.43314285714285716,
+                "estimate": 0.49428571428571433,
+                "n_states": 70
+              }
+            },
+            "natural_language": {
+              "json": {
+                "ci_high": 0.4291428571428571,
+                "ci_low": 0.328,
+                "estimate": 0.37885714285714284,
+                "n_states": 70
+              },
+              "key_value": {
+                "ci_high": 0.5222857142857144,
+                "ci_low": 0.4079857142857143,
+                "estimate": 0.4651428571428572,
+                "n_states": 70
+              },
+              "natural_language": {
+                "ci_high": 0.43717857142857125,
+                "ci_low": 0.31996428571428576,
+                "estimate": 0.3771428571428571,
+                "n_states": 70
+              },
+              "predicates": {
+                "ci_high": 0.5537142857142857,
+                "ci_low": 0.4382857142857143,
+                "estimate": 0.4971428571428571,
+                "n_states": 70
+              }
+            },
+            "predicates": {
+              "json": {
+                "ci_high": 0.5411428571428571,
+                "ci_low": 0.41828571428571426,
+                "estimate": 0.4794285714285715,
+                "n_states": 70
+              },
+              "key_value": {
+                "ci_high": 0.548,
+                "ci_low": 0.43711428571428573,
+                "estimate": 0.49428571428571433,
+                "n_states": 70
+              },
+              "natural_language": {
+                "ci_high": 0.5525714285714286,
+                "ci_low": 0.436,
+                "estimate": 0.4971428571428571,
+                "n_states": 70
+              },
+              "predicates": {
+                "ci_high": 0.5300357142857142,
+                "ci_low": 0.39714285714285713,
+                "estimate": 0.46571428571428575,
+                "n_states": 70
+              }
+            }
+          },
+          "quality_disagreement": {
+            "cross_serializer": {
+              "ci_high": 0.5052380952380953,
+              "ci_low": 0.4136142857142857,
+              "estimate": 0.45942857142857135,
+              "n_states": 70
+            },
+            "excess": {
+              "ci_high": 0.07688273809523806,
+              "ci_low": 0.031045238095238094,
+              "estimate": 0.05264285714285713,
+              "n_states": 70
+            },
+            "permutation_test": {
+              "excess_null_mean": 0.00022819047619046162,
+              "excess_observed": 0.05264285714285713,
+              "excess_p_value_one_sided": 0.000999000999000999,
+              "n_permutations": 1000
+            },
+            "same_serializer": {
+              "ci_high": 0.4471428571428572,
+              "ci_low": 0.36678571428571427,
+              "estimate": 0.4067857142857143,
+              "n_states": 70
+            }
+          },
+          "rates": {
+            "by_serializer": {
+              "json": {
+                "invalid_action_rate": {
+                  "ci_high": 0.05142857142857143,
+                  "ci_low": 0.014285714285714285,
+                  "estimate": 0.03142857142857143,
+                  "n_states": 70
+                },
+                "n_generations": 350,
+                "optimal_action_rate": {
+                  "ci_high": 0.6543571428571424,
+                  "ci_low": 0.4914285714285714,
+                  "estimate": 0.5771428571428571,
+                  "n_states": 70
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.05428571428571429,
+                  "ci_low": 0.014285714285714285,
+                  "estimate": 0.03142857142857143,
+                  "n_states": 70
+                }
+              },
+              "key_value": {
+                "invalid_action_rate": {
+                  "ci_high": 0.12864285714285675,
+                  "ci_low": 0.04857142857142858,
+                  "estimate": 0.08571428571428572,
+                  "n_states": 70
+                },
+                "n_generations": 350,
+                "optimal_action_rate": {
+                  "ci_high": 0.5657142857142857,
+                  "ci_low": 0.40285714285714286,
+                  "estimate": 0.4857142857142857,
+                  "n_states": 70
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.08571428571428572,
+                  "ci_low": 0.0370714285714287,
+                  "estimate": 0.060000000000000005,
+                  "n_states": 70
+                }
+              },
+              "natural_language": {
+                "invalid_action_rate": {
+                  "ci_high": 0.09142857142857143,
+                  "ci_low": 0.02857142857142857,
+                  "estimate": 0.05714285714285714,
+                  "n_states": 70
+                },
+                "n_generations": 350,
+                "optimal_action_rate": {
+                  "ci_high": 0.7,
+                  "ci_low": 0.5542857142857144,
+                  "estimate": 0.6257142857142858,
+                  "n_states": 70
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.04,
+                  "ci_low": 0.008571428571428572,
+                  "estimate": 0.022857142857142857,
+                  "n_states": 70
+                }
+              },
+              "predicates": {
+                "invalid_action_rate": {
+                  "ci_high": 0.26571428571428574,
+                  "ci_low": 0.14850000000000013,
+                  "estimate": 0.2057142857142857,
+                  "n_states": 70
+                },
+                "n_generations": 350,
+                "optimal_action_rate": {
+                  "ci_high": 0.5057142857142857,
+                  "ci_low": 0.3457142857142857,
+                  "estimate": 0.4257142857142857,
+                  "n_states": 70
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.07714285714285715,
+                  "ci_low": 0.03142857142857143,
+                  "estimate": 0.05428571428571429,
+                  "n_states": 70
+                }
+              }
+            },
+            "overall": {
+              "invalid_action_rate": {
+                "ci_high": 0.12285714285714285,
+                "ci_low": 0.07,
+                "estimate": 0.095,
+                "n_states": 70
+              },
+              "optimal_action_rate": {
+                "ci_high": 0.5957142857142858,
+                "ci_low": 0.4642678571428572,
+                "estimate": 0.5285714285714286,
+                "n_states": 70
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.055,
+                "ci_low": 0.030000000000000002,
+                "estimate": 0.04214285714285715,
+                "n_states": 70
+              },
+              "valid_suboptimal_rate": {
+                "ci_high": 0.4,
+                "ci_low": 0.2714285714285714,
+                "estimate": 0.33428571428571424,
+                "n_states": 70
+              }
+            }
+          },
+          "supplementary": {
+            "note": "Supplementary diagnostics (pre-specified before POC v2 results); the primary estimand is unchanged.",
+            "state_level_excess": {
+              "decision_quality": {
+                "frac_negative": 0.34285714285714286,
+                "frac_positive": 0.6142857142857143,
+                "frac_zero": 0.04285714285714286,
+                "max": 0.3900000000000001,
+                "mean": 0.05264285714285713,
+                "median": 0.018333333333333368,
+                "min": -0.11333333333333329,
+                "n_states": 70,
+                "q25": -0.006666666666666737,
+                "q75": 0.08749999999999997
+              },
+              "exact_action": {
+                "frac_negative": 0.3142857142857143,
+                "frac_positive": 0.6714285714285714,
+                "frac_zero": 0.014285714285714285,
+                "max": 0.3900000000000001,
+                "mean": 0.05535714285714285,
+                "median": 0.023333333333333317,
+                "min": -0.11333333333333329,
+                "n_states": 70,
+                "q25": -0.00916666666666665,
+                "q75": 0.09333333333333327
+              },
+              "wellformed_exact_action": {
+                "frac_negative": 0.34285714285714286,
+                "frac_positive": 0.6571428571428571,
+                "frac_zero": 0.0,
+                "max": 0.4633333333333334,
+                "mean": 0.06257936507936505,
+                "median": 0.03666666666666668,
+                "min": -0.12083333333333346,
+                "n_states": 70,
+                "q25": -0.008333333333333345,
+                "q75": 0.10000000000000002
+              }
+            },
+            "wellformed_exact_disagreement": {
+              "cross_serializer": {
+                "ci_high": 0.528915873015873,
+                "ci_low": 0.44563085317460316,
+                "estimate": 0.4871031746031746,
+                "n_states": 70
+              },
+              "excess": {
+                "ci_high": 0.08995486111111108,
+                "ci_low": 0.038077876984126964,
+                "estimate": 0.06257936507936505,
+                "n_states": 70
+              },
+              "mean_fraction_of_outputs_wellformed": 0.9578571428571429,
+              "same_serializer": {
+                "ci_high": 0.46214583333333337,
+                "ci_low": 0.388327380952381,
+                "estimate": 0.4245238095238095,
+                "n_states": 70
+              }
+            }
+          }
+        },
+        "direct": {
+          "action_distribution": {
+            "by_serializer": {
+              "json": {
+                "<parse_failure>": 10,
+                "E": 200,
+                "N": 147,
+                "S": 96,
+                "W": 197
+              },
+              "key_value": {
+                "<parse_failure>": 20,
+                "E": 193,
+                "N": 111,
+                "S": 105,
+                "W": 221
+              },
+              "natural_language": {
+                "<parse_failure>": 2,
+                "E": 189,
+                "N": 139,
+                "S": 116,
+                "W": 204
+              },
+              "predicates": {
+                "<parse_failure>": 18,
+                "E": 211,
+                "N": 152,
+                "S": 71,
+                "W": 198
+              }
+            },
+            "overall": {
+              "<parse_failure>": 50,
+              "E": 793,
+              "N": 549,
+              "S": 388,
+              "W": 820
+            }
+          },
+          "by_optimal_action": {
+            "E": {
+              "action_distribution": {
+                "<parse_failure>": 6,
+                "E": 458,
+                "N": 17,
+                "S": 17,
+                "W": 2
+              },
+              "invalid_rate": {
+                "ci_high": 0.038000000000000006,
+                "ci_low": 0.008,
+                "estimate": 0.022000000000000002,
+                "n_states": 25
+              },
+              "n_states": 25,
+              "optimal_rate": {
+                "ci_high": 0.95,
+                "ci_low": 0.878,
+                "estimate": 0.9159999999999999,
+                "n_states": 25
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.02,
+                "ci_low": 0.004,
+                "estimate": 0.012000000000000002,
+                "n_states": 25
+              }
+            },
+            "N": {
+              "action_distribution": {
+                "<parse_failure>": 18,
+                "E": 82,
+                "N": 354,
+                "S": 7,
+                "W": 19
+              },
+              "invalid_rate": {
+                "ci_high": 0.10625,
+                "ci_low": 0.043750000000000004,
+                "estimate": 0.07291666666666667,
+                "n_states": 24
+              },
+              "n_states": 24,
+              "optimal_rate": {
+                "ci_high": 0.7999999999999999,
+                "ci_low": 0.6708333333333334,
+                "estimate": 0.7374999999999999,
+                "n_states": 24
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.0625,
+                "ci_low": 0.016614583333333426,
+                "estimate": 0.0375,
+                "n_states": 24
+              }
+            },
+            "S": {
+              "action_distribution": {
+                "<parse_failure>": 11,
+                "E": 30,
+                "N": 41,
+                "S": 260,
+                "W": 138
+              },
+              "invalid_rate": {
+                "ci_high": 0.10833333333333334,
+                "ci_low": 0.03958333333333334,
+                "estimate": 0.07083333333333333,
+                "n_states": 24
+              },
+              "n_states": 24,
+              "optimal_rate": {
+                "ci_high": 0.6270833333333333,
+                "ci_low": 0.45625000000000004,
+                "estimate": 0.5416666666666666,
+                "n_states": 24
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.03541666666666667,
+                "ci_low": 0.010416666666666666,
+                "estimate": 0.02291666666666667,
+                "n_states": 24
+              }
+            },
+            "W": {
+              "action_distribution": {
+                "<parse_failure>": 4,
+                "E": 7,
+                "N": 47,
+                "S": 26,
+                "W": 396
+              },
+              "invalid_rate": {
+                "ci_high": 0.049999999999999996,
+                "ci_low": 0.014583333333333332,
+                "estimate": 0.03125,
+                "n_states": 24
+              },
+              "n_states": 24,
+              "optimal_rate": {
+                "ci_high": 0.8770833333333333,
+                "ci_low": 0.7707812500000001,
+                "estimate": 0.8250000000000001,
+                "n_states": 24
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.016666666666666666,
+                "ci_low": 0.0020833333333333333,
+                "estimate": 0.008333333333333333,
+                "n_states": 24
+              }
+            }
+          },
+          "exact_action_disagreement": {
+            "cross_serializer": {
+              "ci_high": 0.39579487179487177,
+              "ci_low": 0.3216307692307693,
+              "estimate": 0.3601025641025641,
+              "n_states": 130
+            },
+            "excess": {
+              "ci_high": 0.0861365384615384,
+              "ci_low": 0.043549038461538445,
+              "estimate": 0.06414102564102563,
+              "n_states": 130
+            },
+            "permutation_test": {
+              "excess_null_mean": 4.1602564102545436e-05,
+              "excess_observed": 0.06414102564102563,
+              "excess_p_value_one_sided": 0.000999000999000999,
+              "n_permutations": 1000
+            },
+            "same_serializer": {
+              "ci_high": 0.32807692307692304,
+              "ci_low": 0.26595673076923076,
+              "estimate": 0.2959615384615385,
+              "n_states": 130
+            }
+          },
+          "jensen_shannon": {
+            "excess_over_null": 0.05576259920188109,
+            "mean_pairwise_js": {
+              "ci_high": 0.20603638125904028,
+              "ci_low": 0.15576635612726195,
+              "estimate": 0.1811341810661995,
+              "n_states": 130
+            },
+            "min_samples_per_serializer": 5,
+            "p_value_one_sided": 0.000999000999000999,
+            "permutation_null_mean": 0.1253715818643184
+          },
+          "n_generations": 2600,
+          "n_states": 130,
+          "optimal_action_retention": {
+            "cross_serializer": {
+              "ci_high": 0.8623669709077671,
+              "ci_low": 0.8100205370604887,
+              "estimate": 0.8375577873425794,
+              "n_states": 130
+            },
+            "matrix": {
+              "json": {
+                "key_value": {
+                  "ci_high": 0.9109325159489634,
+                  "ci_low": 0.8490447260074472,
+                  "estimate": 0.8817813765182186,
+                  "n_states": 130
+                },
+                "natural_language": {
+                  "ci_high": 0.9801620269682471,
+                  "ci_low": 0.9372278594095843,
+                  "estimate": 0.9619433198380568,
+                  "n_states": 130
+                },
+                "predicates": {
+                  "ci_high": 0.8041223456790122,
+                  "ci_low": 0.7101839117223733,
+                  "estimate": 0.7574898785425102,
+                  "n_states": 130
+                }
+              },
+              "key_value": {
+                "json": {
+                  "ci_high": 0.8654127759746051,
+                  "ci_low": 0.776813876476798,
+                  "estimate": 0.8234404536862004,
+                  "n_states": 130
+                },
+                "natural_language": {
+                  "ci_high": 0.9765405844155844,
+                  "ci_low": 0.9354333262973127,
+                  "estimate": 0.9572778827977316,
+                  "n_states": 130
+                },
+                "predicates": {
+                  "ci_high": 0.7992470182046453,
+                  "ci_low": 0.7058806974947578,
+                  "estimate": 0.7534971644612476,
+                  "n_states": 130
+                }
+              },
+              "natural_language": {
+                "json": {
+                  "ci_high": 0.8256524888243892,
+                  "ci_low": 0.7169731254820769,
+                  "estimate": 0.7726829268292683,
+                  "n_states": 130
+                },
+                "key_value": {
+                  "ci_high": 0.8665600127388536,
+                  "ci_low": 0.7768720209786866,
+                  "estimate": 0.8234146341463414,
+                  "n_states": 130
+                },
+                "predicates": {
+                  "ci_high": 0.7608544111244578,
+                  "ci_low": 0.6598000515995872,
+                  "estimate": 0.7105691056910569,
+                  "n_states": 130
+                }
+              },
+              "predicates": {
+                "json": {
+                  "ci_high": 0.8707351293451174,
+                  "ci_low": 0.779510022271715,
+                  "estimate": 0.8260485651214129,
+                  "n_states": 130
+                },
+                "key_value": {
+                  "ci_high": 0.9104219479101168,
+                  "ci_low": 0.844781924597142,
+                  "estimate": 0.8799116997792495,
+                  "n_states": 130
+                },
+                "natural_language": {
+                  "ci_high": 0.9809977406216321,
+                  "ci_low": 0.9460449024086379,
+                  "estimate": 0.9646799116997794,
+                  "n_states": 130
+                }
+              }
+            },
+            "same_serializer": {
+              "ci_high": 0.8962859745009404,
+              "ci_low": 0.8561297273711693,
+              "estimate": 0.8770923003347681,
+              "n_states": 130
+            }
+          },
+          "optimality_spread": {
+            "ci_high": 0.427730769230769,
+            "ci_low": 0.3246153846153846,
+            "estimate": 0.3769230769230769,
+            "n_states": 130
+          },
+          "pairwise_exact_disagreement": {
+            "json": {
+              "json": {
+                "ci_high": 0.35384615384615387,
+                "ci_low": 0.2569038461538462,
+                "estimate": 0.3046153846153846,
+                "n_states": 130
+              },
+              "key_value": {
+                "ci_high": 0.3716923076923077,
+                "ci_low": 0.288,
+                "estimate": 0.3298461538461538,
+                "n_states": 130
+              },
+              "natural_language": {
+                "ci_high": 0.38,
+                "ci_low": 0.2732307692307692,
+                "estimate": 0.32707692307692304,
+                "n_states": 130
+              },
+              "predicates": {
+                "ci_high": 0.47692307692307695,
+                "ci_low": 0.3855307692307692,
+                "estimate": 0.4310769230769231,
+                "n_states": 130
+              }
+            },
+            "key_value": {
+              "json": {
+                "ci_high": 0.37046153846153845,
+                "ci_low": 0.28615384615384615,
+                "estimate": 0.3298461538461538,
+                "n_states": 130
+              },
+              "key_value": {
+                "ci_high": 0.3553846153846154,
+                "ci_low": 0.2623076923076923,
+                "estimate": 0.30923076923076925,
+                "n_states": 130
+              },
+              "natural_language": {
+                "ci_high": 0.3270846153846153,
+                "ci_low": 0.23845384615384618,
+                "estimate": 0.28369230769230763,
+                "n_states": 130
+              },
+              "predicates": {
+                "ci_high": 0.44369999999999993,
+                "ci_low": 0.3544538461538461,
+                "estimate": 0.39907692307692305,
+                "n_states": 130
+              }
+            },
+            "natural_language": {
+              "json": {
+                "ci_high": 0.38461538461538464,
+                "ci_low": 0.2756923076923077,
+                "estimate": 0.32707692307692304,
+                "n_states": 130
+              },
+              "key_value": {
+                "ci_high": 0.3298461538461538,
+                "ci_low": 0.23938461538461536,
+                "estimate": 0.28369230769230763,
+                "n_states": 130
+              },
+              "natural_language": {
+                "ci_high": 0.1676923076923077,
+                "ci_low": 0.09153846153846154,
+                "estimate": 0.12769230769230772,
+                "n_states": 130
+              },
+              "predicates": {
+                "ci_high": 0.4421615384615384,
+                "ci_low": 0.34092307692307694,
+                "estimate": 0.38984615384615384,
+                "n_states": 130
+              }
+            },
+            "predicates": {
+              "json": {
+                "ci_high": 0.4744692307692307,
+                "ci_low": 0.38368461538461535,
+                "estimate": 0.4310769230769231,
+                "n_states": 130
+              },
+              "key_value": {
+                "ci_high": 0.44308461538461535,
+                "ci_low": 0.3547615384615384,
+                "estimate": 0.39907692307692305,
+                "n_states": 130
+              },
+              "natural_language": {
+                "ci_high": 0.43815384615384617,
+                "ci_low": 0.33907692307692305,
+                "estimate": 0.38984615384615384,
+                "n_states": 130
+              },
+              "predicates": {
+                "ci_high": 0.4938461538461539,
+                "ci_low": 0.3946153846153846,
+                "estimate": 0.4423076923076923,
+                "n_states": 130
+              }
+            }
+          },
+          "pairwise_quality_disagreement": {
+            "json": {
+              "json": {
+                "ci_high": 0.2607884615384614,
+                "ci_low": 0.1753846153846154,
+                "estimate": 0.21846153846153848,
+                "n_states": 130
+              },
+              "key_value": {
+                "ci_high": 0.2846153846153846,
+                "ci_low": 0.20276923076923076,
+                "estimate": 0.24523076923076922,
+                "n_states": 130
+              },
+              "natural_language": {
+                "ci_high": 0.2990846153846153,
+                "ci_low": 0.19476153846153846,
+                "estimate": 0.2449230769230769,
+                "n_states": 130
+              },
+              "predicates": {
+                "ci_high": 0.38769230769230767,
+                "ci_low": 0.29476153846153846,
+                "estimate": 0.3430769230769231,
+                "n_states": 130
+              }
+            },
+            "key_value": {
+              "json": {
+                "ci_high": 0.28769999999999996,
+                "ci_low": 0.2049230769230769,
+                "estimate": 0.24523076923076922,
+                "n_states": 130
+              },
+              "key_value": {
+                "ci_high": 0.2692307692307692,
+                "ci_low": 0.18,
+                "estimate": 0.22384615384615386,
+                "n_states": 130
+              },
+              "natural_language": {
+                "ci_high": 0.2526153846153846,
+                "ci_low": 0.1673769230769231,
+                "estimate": 0.20738461538461536,
+                "n_states": 130
+              },
+              "predicates": {
+                "ci_high": 0.3646230769230769,
+                "ci_low": 0.27445384615384616,
+                "estimate": 0.31969230769230766,
+                "n_states": 130
+              }
+            },
+            "natural_language": {
+              "json": {
+                "ci_high": 0.2956923076923077,
+                "ci_low": 0.19723076923076924,
+                "estimate": 0.2449230769230769,
+                "n_states": 130
+              },
+              "key_value": {
+                "ci_high": 0.25353846153846155,
+                "ci_low": 0.1643076923076923,
+                "estimate": 0.20738461538461536,
+                "n_states": 130
+              },
+              "natural_language": {
+                "ci_high": 0.10153846153846154,
+                "ci_low": 0.04153846153846154,
+                "estimate": 0.06999999999999999,
+                "n_states": 130
+              },
+              "predicates": {
+                "ci_high": 0.3618461538461538,
+                "ci_low": 0.2603,
+                "estimate": 0.3076923076923077,
+                "n_states": 130
+              }
+            },
+            "predicates": {
+              "json": {
+                "ci_high": 0.39138461538461533,
+                "ci_low": 0.29537692307692304,
+                "estimate": 0.3430769230769231,
+                "n_states": 130
+              },
+              "key_value": {
+                "ci_high": 0.3649230769230769,
+                "ci_low": 0.2726,
+                "estimate": 0.31969230769230766,
+                "n_states": 130
+              },
+              "natural_language": {
+                "ci_high": 0.3553923076923077,
+                "ci_low": 0.2590769230769231,
+                "estimate": 0.3076923076923077,
+                "n_states": 130
+              },
+              "predicates": {
+                "ci_high": 0.4053846153846154,
+                "ci_low": 0.3030769230769231,
+                "estimate": 0.35615384615384615,
+                "n_states": 130
+              }
+            }
+          },
+          "quality_disagreement": {
+            "cross_serializer": {
+              "ci_high": 0.31483076923076914,
+              "ci_low": 0.24194358974358976,
+              "estimate": 0.278,
+              "n_states": 130
+            },
+            "excess": {
+              "ci_high": 0.0831929487179487,
+              "ci_low": 0.041100320512820504,
+              "estimate": 0.06088461538461537,
+              "n_states": 130
+            },
+            "permutation_test": {
+              "excess_null_mean": 2.712820512818467e-05,
+              "excess_observed": 0.06088461538461537,
+              "excess_p_value_one_sided": 0.000999000999000999,
+              "n_permutations": 1000
+            },
+            "same_serializer": {
+              "ci_high": 0.2457788461538461,
+              "ci_low": 0.18980288461538464,
+              "estimate": 0.21711538461538463,
+              "n_states": 130
+            }
+          },
+          "rates": {
+            "by_serializer": {
+              "json": {
+                "invalid_action_rate": {
+                  "ci_high": 0.027692307692307693,
+                  "ci_low": 0.006153846153846154,
+                  "estimate": 0.015384615384615385,
+                  "n_states": 130
+                },
+                "n_generations": 650,
+                "optimal_action_rate": {
+                  "ci_high": 0.8123076923076923,
+                  "ci_low": 0.7030769230769232,
+                  "estimate": 0.76,
+                  "n_states": 130
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.026153846153846156,
+                  "ci_low": 0.006153846153846154,
+                  "estimate": 0.015384615384615385,
+                  "n_states": 130
+                }
+              },
+              "key_value": {
+                "invalid_action_rate": {
+                  "ci_high": 0.036923076923076927,
+                  "ci_low": 0.013846153846153847,
+                  "estimate": 0.024615384615384615,
+                  "n_states": 130
+                },
+                "n_generations": 650,
+                "optimal_action_rate": {
+                  "ci_high": 0.8553846153846154,
+                  "ci_low": 0.7676923076923077,
+                  "estimate": 0.8138461538461538,
+                  "n_states": 130
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.047692307692307694,
+                  "ci_low": 0.016923076923076926,
+                  "estimate": 0.03076923076923077,
+                  "n_states": 130
+                }
+              },
+              "natural_language": {
+                "invalid_action_rate": {
+                  "ci_high": 0.004615384615384616,
+                  "ci_low": 0.0,
+                  "estimate": 0.0015384615384615385,
+                  "n_states": 130
+                },
+                "n_generations": 650,
+                "optimal_action_rate": {
+                  "ci_high": 0.9707692307692308,
+                  "ci_low": 0.916923076923077,
+                  "estimate": 0.9461538461538461,
+                  "n_states": 130
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.007692307692307693,
+                  "ci_low": 0.0,
+                  "estimate": 0.003076923076923077,
+                  "n_states": 130
+                }
+              },
+              "predicates": {
+                "invalid_action_rate": {
+                  "ci_high": 0.1523076923076923,
+                  "ci_low": 0.09230769230769231,
+                  "estimate": 0.12000000000000001,
+                  "n_states": 130
+                },
+                "n_generations": 650,
+                "optimal_action_rate": {
+                  "ci_high": 0.7461538461538462,
+                  "ci_low": 0.6461538461538462,
+                  "estimate": 0.6969230769230769,
+                  "n_states": 130
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.04153846153846154,
+                  "ci_low": 0.016923076923076926,
+                  "estimate": 0.027692307692307693,
+                  "n_states": 130
+                }
+              }
+            },
+            "overall": {
+              "invalid_action_rate": {
+                "ci_high": 0.05154807692307687,
+                "ci_low": 0.03,
+                "estimate": 0.04038461538461539,
+                "n_states": 130
+              },
+              "optimal_action_rate": {
+                "ci_high": 0.8373173076923076,
+                "ci_low": 0.7688365384615384,
+                "estimate": 0.8042307692307692,
+                "n_states": 130
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.025384615384615387,
+                "ci_low": 0.013461538461538462,
+                "estimate": 0.019230769230769232,
+                "n_states": 130
+              },
+              "valid_suboptimal_rate": {
+                "ci_high": 0.17038461538461538,
+                "ci_low": 0.10461538461538461,
+                "estimate": 0.13615384615384615,
+                "n_states": 130
+              }
+            }
+          },
+          "supplementary": {
+            "note": "Supplementary diagnostics (pre-specified before POC v2 results); the primary estimand is unchanged.",
+            "state_level_excess": {
+              "decision_quality": {
+                "frac_negative": 0.3153846153846154,
+                "frac_positive": 0.4846153846153846,
+                "frac_zero": 0.2,
+                "max": 0.5,
+                "mean": 0.06088461538461537,
+                "median": 0.0,
+                "min": -0.07000000000000006,
+                "n_states": 130,
+                "q25": -2.7755575615628914e-17,
+                "q75": 0.09041666666666666
+              },
+              "exact_action": {
+                "frac_negative": 0.3076923076923077,
+                "frac_positive": 0.5692307692307692,
+                "frac_zero": 0.12307692307692308,
+                "max": 0.5,
+                "mean": 0.06414102564102563,
+                "median": 0.010833333333333361,
+                "min": -0.07333333333333342,
+                "n_states": 130,
+                "q25": -2.7755575615628914e-17,
+                "q75": 0.09499999999999997
+              },
+              "wellformed_exact_action": {
+                "frac_negative": 0.3076923076923077,
+                "frac_positive": 0.5153846153846153,
+                "frac_zero": 0.17692307692307693,
+                "max": 0.5,
+                "mean": 0.06461965811965811,
+                "median": 0.003333333333333327,
+                "min": -0.08000000000000007,
+                "n_states": 130,
+                "q25": -2.7755575615628914e-17,
+                "q75": 0.08666666666666666
+              }
+            },
+            "wellformed_exact_disagreement": {
+              "cross_serializer": {
+                "ci_high": 0.374631063034188,
+                "ci_low": 0.30233688568376066,
+                "estimate": 0.338017094017094,
+                "n_states": 130
+              },
+              "excess": {
+                "ci_high": 0.08754626068376067,
+                "ci_low": 0.043902564102564094,
+                "estimate": 0.06461965811965811,
+                "n_states": 130
+              },
+              "mean_fraction_of_outputs_wellformed": 0.9807692307692307,
+              "same_serializer": {
+                "ci_high": 0.30461698717948715,
+                "ci_low": 0.24538301282051284,
+                "estimate": 0.27339743589743587,
+                "n_states": 130
+              }
+            }
+          }
+        },
+        "greedy_misleading_EXPLORATORY": {
+          "action_distribution": {
+            "by_serializer": {
+              "json": {
+                "<parse_failure>": 9,
+                "E": 51,
+                "N": 68,
+                "S": 40,
+                "W": 82
+              },
+              "key_value": {
+                "<parse_failure>": 14,
+                "E": 59,
+                "N": 44,
+                "S": 57,
+                "W": 76
+              },
+              "natural_language": {
+                "<parse_failure>": 4,
+                "E": 49,
+                "N": 71,
+                "S": 51,
+                "W": 75
+              },
+              "predicates": {
+                "<parse_failure>": 14,
+                "E": 73,
+                "N": 44,
+                "S": 29,
+                "W": 90
+              }
+            },
+            "overall": {
+              "<parse_failure>": 41,
+              "E": 232,
+              "N": 227,
+              "S": 177,
+              "W": 323
+            }
+          },
+          "by_optimal_action": {
+            "E": {
+              "action_distribution": {
+                "<parse_failure>": 9,
+                "E": 73,
+                "N": 29,
+                "S": 28,
+                "W": 81
+              },
+              "invalid_rate": {
+                "ci_high": 0.14545454545454548,
+                "ci_low": 0.05,
+                "estimate": 0.09545454545454546,
+                "n_states": 11
+              },
+              "n_states": 11,
+              "optimal_rate": {
+                "ci_high": 0.5181818181818182,
+                "ci_low": 0.16352272727272743,
+                "estimate": 0.3318181818181818,
+                "n_states": 11
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.06374999999999939,
+                "ci_low": 0.018181818181818184,
+                "estimate": 0.04090909090909091,
+                "n_states": 11
+              }
+            },
+            "N": {
+              "action_distribution": {
+                "<parse_failure>": 10,
+                "E": 38,
+                "N": 109,
+                "S": 22,
+                "W": 21
+              },
+              "invalid_rate": {
+                "ci_high": 0.255,
+                "ci_low": 0.05987500000000022,
+                "estimate": 0.15,
+                "n_states": 10
+              },
+              "n_states": 10,
+              "optimal_rate": {
+                "ci_high": 0.665,
+                "ci_low": 0.42000000000000004,
+                "estimate": 0.545,
+                "n_states": 10
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.08,
+                "ci_low": 0.02,
+                "estimate": 0.05,
+                "n_states": 10
+              }
+            },
+            "S": {
+              "action_distribution": {
+                "<parse_failure>": 12,
+                "E": 31,
+                "N": 43,
+                "S": 82,
+                "W": 32
+              },
+              "invalid_rate": {
+                "ci_high": 0.14,
+                "ci_low": 0.095,
+                "estimate": 0.11500000000000002,
+                "n_states": 10
+              },
+              "n_states": 10,
+              "optimal_rate": {
+                "ci_high": 0.53,
+                "ci_low": 0.29,
+                "estimate": 0.41000000000000003,
+                "n_states": 10
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.095,
+                "ci_low": 0.025,
+                "estimate": 0.06,
+                "n_states": 10
+              }
+            },
+            "W": {
+              "action_distribution": {
+                "<parse_failure>": 7,
+                "E": 54,
+                "N": 26,
+                "S": 19,
+                "W": 134
+              },
+              "invalid_rate": {
+                "ci_high": 0.09593749999999944,
+                "ci_low": 0.03333333333333333,
+                "estimate": 0.0625,
+                "n_states": 12
+              },
+              "n_states": 12,
+              "optimal_rate": {
+                "ci_high": 0.7291666666666666,
+                "ci_low": 0.3790625000000002,
+                "estimate": 0.5583333333333333,
+                "n_states": 12
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.05416666666666667,
+                "ci_low": 0.008333333333333333,
+                "estimate": 0.029166666666666664,
+                "n_states": 12
+              }
+            }
+          },
+          "exact_action_disagreement": {
+            "cross_serializer": {
+              "ci_high": 0.56867,
+              "ci_low": 0.4696,
+              "estimate": 0.5205333333333333,
+              "n_states": 50
+            },
+            "excess": {
+              "ci_high": 0.06950166666666666,
+              "ci_low": 0.018365833333333324,
+              "estimate": 0.04253333333333332,
+              "n_states": 50
+            },
+            "permutation_test": {
+              "excess_null_mean": -0.00019640000000001448,
+              "excess_observed": 0.04253333333333332,
+              "excess_p_value_one_sided": 0.000999000999000999,
+              "n_permutations": 1000
+            },
+            "same_serializer": {
+              "ci_high": 0.5235,
+              "ci_low": 0.43450000000000005,
+              "estimate": 0.478,
+              "n_states": 50
+            }
+          },
+          "jensen_shannon": {
+            "excess_over_null": 0.048467104705942315,
+            "mean_pairwise_js": {
+              "ci_high": 0.28945602926078623,
+              "ci_low": 0.21493734190204536,
+              "estimate": 0.25050318258203047,
+              "n_states": 50
+            },
+            "min_samples_per_serializer": 5,
+            "p_value_one_sided": 0.000999000999000999,
+            "permutation_null_mean": 0.20203607787608815
+          },
+          "n_generations": 1000,
+          "n_states": 50,
+          "optimal_action_retention": {
+            "cross_serializer": {
+              "ci_high": 0.6912814824205544,
+              "ci_low": 0.5668150684931507,
+              "estimate": 0.633400402414487,
+              "n_states": 50
+            },
+            "matrix": {
+              "json": {
+                "key_value": {
+                  "ci_high": 0.6777108960956872,
+                  "ci_low": 0.4810756419153366,
+                  "estimate": 0.5857142857142857,
+                  "n_states": 50
+                },
+                "natural_language": {
+                  "ci_high": 0.7942877263581489,
+                  "ci_low": 0.6629329794293297,
+                  "estimate": 0.7314285714285714,
+                  "n_states": 50
+                },
+                "predicates": {
+                  "ci_high": 0.6117668845315904,
+                  "ci_low": 0.41279746031746034,
+                  "estimate": 0.5128571428571429,
+                  "n_states": 50
+                }
+              },
+              "key_value": {
+                "json": {
+                  "ci_high": 0.8079346366840073,
+                  "ci_low": 0.6261610775151183,
+                  "estimate": 0.7256637168141593,
+                  "n_states": 50
+                },
+                "natural_language": {
+                  "ci_high": 0.7838424242424242,
+                  "ci_low": 0.6380161157024794,
+                  "estimate": 0.7185840707964603,
+                  "n_states": 50
+                },
+                "predicates": {
+                  "ci_high": 0.6431091954022988,
+                  "ci_low": 0.4552321428571429,
+                  "estimate": 0.5575221238938053,
+                  "n_states": 50
+                }
+              },
+              "natural_language": {
+                "json": {
+                  "ci_high": 0.767123287671233,
+                  "ci_low": 0.6187665920954512,
+                  "estimate": 0.6965986394557823,
+                  "n_states": 50
+                },
+                "key_value": {
+                  "ci_high": 0.6380968045112781,
+                  "ci_low": 0.4514257518796993,
+                  "estimate": 0.5523809523809524,
+                  "n_states": 50
+                },
+                "predicates": {
+                  "ci_high": 0.5832598374679212,
+                  "ci_low": 0.38880865102639295,
+                  "estimate": 0.4884353741496599,
+                  "n_states": 50
+                }
+              },
+              "predicates": {
+                "json": {
+                  "ci_high": 0.8168421052631579,
+                  "ci_low": 0.6568340961098398,
+                  "estimate": 0.7402061855670103,
+                  "n_states": 50
+                },
+                "key_value": {
+                  "ci_high": 0.7421111901375059,
+                  "ci_low": 0.5505241935483871,
+                  "estimate": 0.6494845360824741,
+                  "n_states": 50
+                },
+                "natural_language": {
+                  "ci_high": 0.8096426884006614,
+                  "ci_low": 0.6583266129032259,
+                  "estimate": 0.7402061855670103,
+                  "n_states": 50
+                }
+              }
+            },
+            "same_serializer": {
+              "ci_high": 0.7141560798548094,
+              "ci_low": 0.6078714794974749,
+              "estimate": 0.663983903420523,
+              "n_states": 50
+            }
+          },
+          "optimality_spread": {
+            "ci_high": 0.47600000000000003,
+            "ci_low": 0.348,
+            "estimate": 0.41200000000000003,
+            "n_states": 50
+          },
+          "pairwise_exact_disagreement": {
+            "json": {
+              "json": {
+                "ci_high": 0.47600000000000003,
+                "ci_low": 0.324,
+                "estimate": 0.4,
+                "n_states": 50
+              },
+              "key_value": {
+                "ci_high": 0.5680199999999999,
+                "ci_low": 0.43518,
+                "estimate": 0.5015999999999999,
+                "n_states": 50
+              },
+              "natural_language": {
+                "ci_high": 0.4832199999999999,
+                "ci_low": 0.37438,
+                "estimate": 0.4304,
+                "n_states": 50
+              },
+              "predicates": {
+                "ci_high": 0.6112,
+                "ci_low": 0.47118,
+                "estimate": 0.5416,
+                "n_states": 50
+              }
+            },
+            "key_value": {
+              "json": {
+                "ci_high": 0.5696,
+                "ci_low": 0.4376,
+                "estimate": 0.5015999999999999,
+                "n_states": 50
+              },
+              "key_value": {
+                "ci_high": 0.578,
+                "ci_low": 0.43200000000000005,
+                "estimate": 0.506,
+                "n_states": 50
+              },
+              "natural_language": {
+                "ci_high": 0.5904599999999998,
+                "ci_low": 0.47038,
+                "estimate": 0.5312,
+                "n_states": 50
+              },
+              "predicates": {
+                "ci_high": 0.6175999999999999,
+                "ci_low": 0.4936,
+                "estimate": 0.5576,
+                "n_states": 50
+              }
+            },
+            "natural_language": {
+              "json": {
+                "ci_high": 0.48881999999999987,
+                "ci_low": 0.3752,
+                "estimate": 0.4304,
+                "n_states": 50
+              },
+              "key_value": {
+                "ci_high": 0.5928,
+                "ci_low": 0.46878,
+                "estimate": 0.5312,
+                "n_states": 50
+              },
+              "natural_language": {
+                "ci_high": 0.516,
+                "ci_low": 0.374,
+                "estimate": 0.446,
+                "n_states": 50
+              },
+              "predicates": {
+                "ci_high": 0.6215999999999999,
+                "ci_low": 0.4976,
+                "estimate": 0.5608,
+                "n_states": 50
+              }
+            },
+            "predicates": {
+              "json": {
+                "ci_high": 0.6103999999999999,
+                "ci_low": 0.47116,
+                "estimate": 0.5416,
+                "n_states": 50
+              },
+              "key_value": {
+                "ci_high": 0.6184,
+                "ci_low": 0.4952,
+                "estimate": 0.5576,
+                "n_states": 50
+              },
+              "natural_language": {
+                "ci_high": 0.6224000000000001,
+                "ci_low": 0.49920000000000003,
+                "estimate": 0.5608,
+                "n_states": 50
+              },
+              "predicates": {
+                "ci_high": 0.63,
+                "ci_low": 0.484,
+                "estimate": 0.56,
+                "n_states": 50
+              }
+            }
+          },
+          "pairwise_quality_disagreement": {
+            "json": {
+              "json": {
+                "ci_high": 0.44,
+                "ci_low": 0.29400000000000004,
+                "estimate": 0.366,
+                "n_states": 50
+              },
+              "key_value": {
+                "ci_high": 0.5352,
+                "ci_low": 0.40478000000000003,
+                "estimate": 0.46799999999999997,
+                "n_states": 50
+              },
+              "natural_language": {
+                "ci_high": 0.4416199999999999,
+                "ci_low": 0.33519999999999994,
+                "estimate": 0.38799999999999996,
+                "n_states": 50
+              },
+              "predicates": {
+                "ci_high": 0.588,
+                "ci_low": 0.45438,
+                "estimate": 0.5216,
+                "n_states": 50
+              }
+            },
+            "key_value": {
+              "json": {
+                "ci_high": 0.53282,
+                "ci_low": 0.39918,
+                "estimate": 0.46799999999999997,
+                "n_states": 50
+              },
+              "key_value": {
+                "ci_high": 0.5440499999999998,
+                "ci_low": 0.396,
+                "estimate": 0.47200000000000003,
+                "n_states": 50
+              },
+              "natural_language": {
+                "ci_high": 0.5448,
+                "ci_low": 0.42398,
+                "estimate": 0.4832,
+                "n_states": 50
+              },
+              "predicates": {
+                "ci_high": 0.5856,
+                "ci_low": 0.46399999999999997,
+                "estimate": 0.5264,
+                "n_states": 50
+              }
+            },
+            "natural_language": {
+              "json": {
+                "ci_high": 0.43839999999999996,
+                "ci_low": 0.3344,
+                "estimate": 0.38799999999999996,
+                "n_states": 50
+              },
+              "key_value": {
+                "ci_high": 0.5392,
+                "ci_low": 0.424,
+                "estimate": 0.4832,
+                "n_states": 50
+              },
+              "natural_language": {
+                "ci_high": 0.45399999999999996,
+                "ci_low": 0.316,
+                "estimate": 0.38799999999999996,
+                "n_states": 50
+              },
+              "predicates": {
+                "ci_high": 0.5896,
+                "ci_low": 0.45918000000000003,
+                "estimate": 0.5256000000000001,
+                "n_states": 50
+              }
+            },
+            "predicates": {
+              "json": {
+                "ci_high": 0.5912,
+                "ci_low": 0.45118,
+                "estimate": 0.5216,
+                "n_states": 50
+              },
+              "key_value": {
+                "ci_high": 0.5856199999999999,
+                "ci_low": 0.46638,
+                "estimate": 0.5264,
+                "n_states": 50
+              },
+              "natural_language": {
+                "ci_high": 0.5896199999999999,
+                "ci_low": 0.45838,
+                "estimate": 0.5256000000000001,
+                "n_states": 50
+              },
+              "predicates": {
+                "ci_high": 0.6020499999999998,
+                "ci_low": 0.46399999999999997,
+                "estimate": 0.534,
+                "n_states": 50
+              }
+            }
+          },
+          "quality_disagreement": {
+            "cross_serializer": {
+              "ci_high": 0.5346700000000001,
+              "ci_low": 0.43412,
+              "estimate": 0.48546666666666666,
+              "n_states": 50
+            },
+            "excess": {
+              "ci_high": 0.07410499999999995,
+              "ci_low": 0.018097499999999975,
+              "estimate": 0.04546666666666666,
+              "n_states": 50
+            },
+            "permutation_test": {
+              "excess_null_mean": 2.1199999999984862e-05,
+              "excess_observed": 0.04546666666666666,
+              "excess_p_value_one_sided": 0.000999000999000999,
+              "n_permutations": 1000
+            },
+            "same_serializer": {
+              "ci_high": 0.484,
+              "ci_low": 0.39848750000000005,
+              "estimate": 0.44,
+              "n_states": 50
+            }
+          },
+          "rates": {
+            "by_serializer": {
+              "json": {
+                "invalid_action_rate": {
+                  "ci_high": 0.05209999999999946,
+                  "ci_low": 0.012000000000000002,
+                  "estimate": 0.032,
+                  "n_states": 50
+                },
+                "n_generations": 250,
+                "optimal_action_rate": {
+                  "ci_high": 0.6560999999999996,
+                  "ci_low": 0.46399999999999997,
+                  "estimate": 0.56,
+                  "n_states": 50
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.064,
+                  "ci_low": 0.012000000000000002,
+                  "estimate": 0.036000000000000004,
+                  "n_states": 50
+                }
+              },
+              "key_value": {
+                "invalid_action_rate": {
+                  "ci_high": 0.168,
+                  "ci_low": 0.06,
+                  "estimate": 0.11200000000000002,
+                  "n_states": 50
+                },
+                "n_generations": 250,
+                "optimal_action_rate": {
+                  "ci_high": 0.5479999999999999,
+                  "ci_low": 0.35600000000000004,
+                  "estimate": 0.452,
+                  "n_states": 50
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.08800000000000001,
+                  "ci_low": 0.028000000000000004,
+                  "estimate": 0.05600000000000001,
+                  "n_states": 50
+                }
+              },
+              "natural_language": {
+                "invalid_action_rate": {
+                  "ci_high": 0.11200000000000002,
+                  "ci_low": 0.03590000000000018,
+                  "estimate": 0.068,
+                  "n_states": 50
+                },
+                "n_generations": 250,
+                "optimal_action_rate": {
+                  "ci_high": 0.676,
+                  "ci_low": 0.49200000000000005,
+                  "estimate": 0.5880000000000001,
+                  "n_states": 50
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.032,
+                  "ci_low": 0.004,
+                  "estimate": 0.016,
+                  "n_states": 50
+                }
+              },
+              "predicates": {
+                "invalid_action_rate": {
+                  "ci_high": 0.336,
+                  "ci_low": 0.192,
+                  "estimate": 0.26,
+                  "n_states": 50
+                },
+                "n_generations": 250,
+                "optimal_action_rate": {
+                  "ci_high": 0.47200000000000003,
+                  "ci_low": 0.30400000000000005,
+                  "estimate": 0.38800000000000007,
+                  "n_states": 50
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.084,
+                  "ci_low": 0.032,
+                  "estimate": 0.05600000000000001,
+                  "n_states": 50
+                }
+              }
+            },
+            "overall": {
+              "invalid_action_rate": {
+                "ci_high": 0.15100000000000002,
+                "ci_low": 0.08800000000000001,
+                "estimate": 0.11800000000000001,
+                "n_states": 50
+              },
+              "optimal_action_rate": {
+                "ci_high": 0.5760499999999998,
+                "ci_low": 0.415,
+                "estimate": 0.49700000000000005,
+                "n_states": 50
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.055,
+                "ci_low": 0.028000000000000004,
+                "estimate": 0.04100000000000001,
+                "n_states": 50
+              },
+              "valid_suboptimal_rate": {
+                "ci_high": 0.41802499999999987,
+                "ci_low": 0.2749750000000001,
+                "estimate": 0.344,
+                "n_states": 50
+              }
+            }
+          },
+          "supplementary": {
+            "note": "Supplementary diagnostics (pre-specified before POC v2 results); the primary estimand is unchanged.",
+            "state_level_excess": {
+              "decision_quality": {
+                "frac_negative": 0.36,
+                "frac_positive": 0.64,
+                "frac_zero": 0.0,
+                "max": 0.3900000000000001,
+                "mean": 0.04546666666666666,
+                "median": 0.014166666666666689,
+                "min": -0.11333333333333329,
+                "n_states": 50,
+                "q25": -0.011249999999999982,
+                "q75": 0.08208333333333337
+              },
+              "exact_action": {
+                "frac_negative": 0.36,
+                "frac_positive": 0.62,
+                "frac_zero": 0.02,
+                "max": 0.3900000000000001,
+                "mean": 0.04253333333333332,
+                "median": 0.014166666666666689,
+                "min": -0.11333333333333329,
+                "n_states": 50,
+                "q25": -0.014999999999999986,
+                "q75": 0.07333333333333325
+              },
+              "wellformed_exact_action": {
+                "frac_negative": 0.42,
+                "frac_positive": 0.58,
+                "frac_zero": 0.0,
+                "max": 0.4633333333333334,
+                "mean": 0.047261111111111094,
+                "median": 0.01666666666666669,
+                "min": -0.12083333333333346,
+                "n_states": 50,
+                "q25": -0.015833333333333345,
+                "q75": 0.06868055555555545
+              }
+            },
+            "wellformed_exact_disagreement": {
+              "cross_serializer": {
+                "ci_high": 0.5369176388888888,
+                "ci_low": 0.43384847222222217,
+                "estimate": 0.48676111111111114,
+                "n_states": 50
+              },
+              "excess": {
+                "ci_high": 0.08063041666666665,
+                "ci_low": 0.019311111111111102,
+                "estimate": 0.047261111111111094,
+                "n_states": 50
+              },
+              "mean_fraction_of_outputs_wellformed": 0.9590000000000001,
+              "same_serializer": {
+                "ci_high": 0.49016666666666664,
+                "ci_low": 0.38933333333333336,
+                "estimate": 0.4395,
+                "n_states": 50
+              }
+            }
+          }
+        },
+        "tied_optimal": {
+          "action_distribution": {
+            "by_serializer": {
+              "json": {
+                "<parse_failure>": 5,
+                "E": 74,
+                "N": 50,
+                "S": 33,
+                "W": 93
+              },
+              "key_value": {
+                "<parse_failure>": 7,
+                "E": 75,
+                "N": 33,
+                "S": 41,
+                "W": 99
+              },
+              "natural_language": {
+                "<parse_failure>": 5,
+                "E": 72,
+                "N": 36,
+                "S": 36,
+                "W": 106
+              },
+              "predicates": {
+                "<parse_failure>": 5,
+                "E": 69,
+                "N": 59,
+                "S": 21,
+                "W": 101
+              }
+            },
+            "overall": {
+              "<parse_failure>": 22,
+              "E": 290,
+              "N": 178,
+              "S": 131,
+              "W": 399
+            }
+          },
+          "by_optimal_action": {},
+          "exact_action_disagreement": {
+            "cross_serializer": {
+              "ci_high": 0.4860196078431372,
+              "ci_low": 0.39228431372549016,
+              "estimate": 0.4416993464052288,
+              "n_states": 51
+            },
+            "excess": {
+              "ci_high": 0.0570269607843137,
+              "ci_low": 0.015944444444444417,
+              "estimate": 0.036797385620915,
+              "n_states": 51
+            },
+            "permutation_test": {
+              "excess_null_mean": 0.0004241830065359301,
+              "excess_observed": 0.036797385620915,
+              "excess_p_value_one_sided": 0.000999000999000999,
+              "n_permutations": 1000
+            },
+            "same_serializer": {
+              "ci_high": 0.4475490196078431,
+              "ci_low": 0.36078431372549025,
+              "estimate": 0.4049019607843138,
+              "n_states": 51
+            }
+          },
+          "jensen_shannon": {
+            "excess_over_null": 0.034923987472161466,
+            "mean_pairwise_js": {
+              "ci_high": 0.2119342447405516,
+              "ci_low": 0.15869863085139504,
+              "estimate": 0.18520447922267777,
+              "n_states": 51
+            },
+            "min_samples_per_serializer": 5,
+            "p_value_one_sided": 0.000999000999000999,
+            "permutation_null_mean": 0.1502804917505163
+          },
+          "n_generations": 1020,
+          "n_states": 51,
+          "optimal_action_retention": {
+            "cross_serializer": {
+              "ci_high": 0.9273785207469518,
+              "ci_low": 0.865701114250992,
+              "estimate": 0.899396681749623,
+              "n_states": 51
+            },
+            "matrix": {
+              "json": {
+                "key_value": {
+                  "ci_high": 0.9543938371569951,
+                  "ci_low": 0.865029678394129,
+                  "estimate": 0.9149122807017543,
+                  "n_states": 51
+                },
+                "natural_language": {
+                  "ci_high": 0.9693055753021225,
+                  "ci_low": 0.9078879513806939,
+                  "estimate": 0.9412280701754386,
+                  "n_states": 51
+                },
+                "predicates": {
+                  "ci_high": 0.8756302521008403,
+                  "ci_low": 0.7537745350500715,
+                  "estimate": 0.8166666666666667,
+                  "n_states": 51
+                }
+              },
+              "key_value": {
+                "json": {
+                  "ci_high": 0.9683270487682252,
+                  "ci_low": 0.9043841744408226,
+                  "estimate": 0.9396396396396396,
+                  "n_states": 51
+                },
+                "natural_language": {
+                  "ci_high": 0.9748970738804763,
+                  "ci_low": 0.9190853344768439,
+                  "estimate": 0.9477477477477477,
+                  "n_states": 51
+                },
+                "predicates": {
+                  "ci_high": 0.8810839685839686,
+                  "ci_low": 0.7606918623613829,
+                  "estimate": 0.8261261261261261,
+                  "n_states": 51
+                }
+              },
+              "natural_language": {
+                "json": {
+                  "ci_high": 0.9537221869040051,
+                  "ci_low": 0.8594128885577272,
+                  "estimate": 0.9131914893617021,
+                  "n_states": 51
+                },
+                "key_value": {
+                  "ci_high": 0.9470588235294117,
+                  "ci_low": 0.832452597104114,
+                  "estimate": 0.8953191489361702,
+                  "n_states": 51
+                },
+                "predicates": {
+                  "ci_high": 0.8644476444058034,
+                  "ci_low": 0.7395719484882418,
+                  "estimate": 0.8059574468085107,
+                  "n_states": 51
+                }
+              },
+              "predicates": {
+                "json": {
+                  "ci_high": 0.9680441862850696,
+                  "ci_low": 0.896903014343344,
+                  "estimate": 0.9356783919597991,
+                  "n_states": 51
+                },
+                "key_value": {
+                  "ci_high": 0.9609523809523809,
+                  "ci_low": 0.8763635535188897,
+                  "estimate": 0.9216080402010051,
+                  "n_states": 51
+                },
+                "natural_language": {
+                  "ci_high": 0.976123634405293,
+                  "ci_low": 0.9232877535326348,
+                  "estimate": 0.9517587939698494,
+                  "n_states": 51
+                }
+              }
+            },
+            "same_serializer": {
+              "ci_high": 0.9343287581001212,
+              "ci_low": 0.8802518081023577,
+              "estimate": 0.9100678733031674,
+              "n_states": 51
+            }
+          },
+          "optimality_spread": {
+            "ci_high": 0.30196078431372547,
+            "ci_low": 0.18431372549019606,
+            "estimate": 0.2392156862745098,
+            "n_states": 51
+          },
+          "pairwise_exact_disagreement": {
+            "json": {
+              "json": {
+                "ci_high": 0.468676470588235,
+                "ci_low": 0.3,
+                "estimate": 0.38627450980392153,
+                "n_states": 51
+              },
+              "key_value": {
+                "ci_high": 0.476078431372549,
+                "ci_low": 0.3607843137254902,
+                "estimate": 0.4211764705882353,
+                "n_states": 51
+              },
+              "natural_language": {
+                "ci_high": 0.46982352941176464,
+                "ci_low": 0.32862745098039214,
+                "estimate": 0.39999999999999997,
+                "n_states": 51
+              },
+              "predicates": {
+                "ci_high": 0.5443137254901961,
+                "ci_low": 0.4180392156862745,
+                "estimate": 0.48235294117647054,
+                "n_states": 51
+              }
+            },
+            "key_value": {
+              "json": {
+                "ci_high": 0.4784509803921567,
+                "ci_low": 0.36470588235294116,
+                "estimate": 0.4211764705882353,
+                "n_states": 51
+              },
+              "key_value": {
+                "ci_high": 0.5,
+                "ci_low": 0.36073529411764715,
+                "estimate": 0.43137254901960786,
+                "n_states": 51
+              },
+              "natural_language": {
+                "ci_high": 0.4603921568627451,
+                "ci_low": 0.3396078431372549,
+                "estimate": 0.3992156862745098,
+                "n_states": 51
+              },
+              "predicates": {
+                "ci_high": 0.5286274509803922,
+                "ci_low": 0.42274509803921567,
+                "estimate": 0.4745098039215686,
+                "n_states": 51
+              }
+            },
+            "natural_language": {
+              "json": {
+                "ci_high": 0.4690392156862744,
+                "ci_low": 0.3293921568627451,
+                "estimate": 0.39999999999999997,
+                "n_states": 51
+              },
+              "key_value": {
+                "ci_high": 0.46119607843137245,
+                "ci_low": 0.3403921568627451,
+                "estimate": 0.3992156862745098,
+                "n_states": 51
+              },
+              "natural_language": {
+                "ci_high": 0.38823529411764707,
+                "ci_low": 0.23333333333333334,
+                "estimate": 0.31176470588235294,
+                "n_states": 51
+              },
+              "predicates": {
+                "ci_high": 0.5310196078431371,
+                "ci_low": 0.4125490196078431,
+                "estimate": 0.47294117647058825,
+                "n_states": 51
+              }
+            },
+            "predicates": {
+              "json": {
+                "ci_high": 0.5412156862745096,
+                "ci_low": 0.4180392156862745,
+                "estimate": 0.48235294117647054,
+                "n_states": 51
+              },
+              "key_value": {
+                "ci_high": 0.5286274509803922,
+                "ci_low": 0.4188235294117647,
+                "estimate": 0.4745098039215686,
+                "n_states": 51
+              },
+              "natural_language": {
+                "ci_high": 0.5286274509803922,
+                "ci_low": 0.4133333333333333,
+                "estimate": 0.47294117647058825,
+                "n_states": 51
+              },
+              "predicates": {
+                "ci_high": 0.5568627450980392,
+                "ci_low": 0.4215686274509804,
+                "estimate": 0.49019607843137253,
+                "n_states": 51
+              }
+            }
+          },
+          "pairwise_quality_disagreement": {
+            "json": {
+              "json": {
+                "ci_high": 0.18823529411764708,
+                "ci_low": 0.07450980392156863,
+                "estimate": 0.12941176470588237,
+                "n_states": 51
+              },
+              "key_value": {
+                "ci_high": 0.1968627450980392,
+                "ci_low": 0.09490196078431372,
+                "estimate": 0.14274509803921567,
+                "n_states": 51
+              },
+              "natural_language": {
+                "ci_high": 0.19531372549019596,
+                "ci_low": 0.08784313725490195,
+                "estimate": 0.13882352941176468,
+                "n_states": 51
+              },
+              "predicates": {
+                "ci_high": 0.28945098039215666,
+                "ci_low": 0.16784313725490194,
+                "estimate": 0.22745098039215686,
+                "n_states": 51
+              }
+            },
+            "key_value": {
+              "json": {
+                "ci_high": 0.19450980392156858,
+                "ci_low": 0.09488235294117649,
+                "estimate": 0.14274509803921567,
+                "n_states": 51
+              },
+              "key_value": {
+                "ci_high": 0.19607843137254902,
+                "ci_low": 0.0783333333333335,
+                "estimate": 0.13333333333333333,
+                "n_states": 51
+              },
+              "natural_language": {
+                "ci_high": 0.20941176470588235,
+                "ci_low": 0.09019607843137255,
+                "estimate": 0.14666666666666667,
+                "n_states": 51
+              },
+              "predicates": {
+                "ci_high": 0.2807843137254902,
+                "ci_low": 0.1623529411764706,
+                "estimate": 0.2227450980392157,
+                "n_states": 51
+              }
+            },
+            "natural_language": {
+              "json": {
+                "ci_high": 0.19921568627450978,
+                "ci_low": 0.08784313725490195,
+                "estimate": 0.13882352941176468,
+                "n_states": 51
+              },
+              "key_value": {
+                "ci_high": 0.21099999999999988,
+                "ci_low": 0.09017647058823533,
+                "estimate": 0.14666666666666667,
+                "n_states": 51
+              },
+              "natural_language": {
+                "ci_high": 0.19215686274509805,
+                "ci_low": 0.07058823529411765,
+                "estimate": 0.12941176470588234,
+                "n_states": 51
+              },
+              "predicates": {
+                "ci_high": 0.2870784313725489,
+                "ci_low": 0.16311764705882353,
+                "estimate": 0.22352941176470587,
+                "n_states": 51
+              }
+            },
+            "predicates": {
+              "json": {
+                "ci_high": 0.28627450980392155,
+                "ci_low": 0.16705882352941176,
+                "estimate": 0.22745098039215686,
+                "n_states": 51
+              },
+              "key_value": {
+                "ci_high": 0.28237254901960773,
+                "ci_low": 0.16705882352941176,
+                "estimate": 0.2227450980392157,
+                "n_states": 51
+              },
+              "natural_language": {
+                "ci_high": 0.28705882352941176,
+                "ci_low": 0.16156862745098038,
+                "estimate": 0.22352941176470587,
+                "n_states": 51
+              },
+              "predicates": {
+                "ci_high": 0.34117647058823525,
+                "ci_low": 0.19999999999999998,
+                "estimate": 0.2647058823529412,
+                "n_states": 51
+              }
+            }
+          },
+          "quality_disagreement": {
+            "cross_serializer": {
+              "ci_high": 0.23634313725490194,
+              "ci_low": 0.13411437908496734,
+              "estimate": 0.18366013071895423,
+              "n_states": 51
+            },
+            "excess": {
+              "ci_high": 0.03585049019607841,
+              "ci_low": 0.005486928104575143,
+              "estimate": 0.019444444444444424,
+              "n_states": 51
+            },
+            "permutation_test": {
+              "excess_null_mean": 2.7810457516315303e-05,
+              "excess_observed": 0.019444444444444424,
+              "excess_p_value_one_sided": 0.001998001998001998,
+              "n_permutations": 1000
+            },
+            "same_serializer": {
+              "ci_high": 0.20785539215686266,
+              "ci_low": 0.12351715686274514,
+              "estimate": 0.1642156862745098,
+              "n_states": 51
+            }
+          },
+          "rates": {
+            "by_serializer": {
+              "json": {
+                "invalid_action_rate": {
+                  "ci_high": 0.04313725490196079,
+                  "ci_low": 0.00392156862745098,
+                  "estimate": 0.0196078431372549,
+                  "n_states": 51
+                },
+                "n_generations": 255,
+                "optimal_action_rate": {
+                  "ci_high": 0.9451960784313721,
+                  "ci_low": 0.8274509803921569,
+                  "estimate": 0.8941176470588236,
+                  "n_states": 51
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.04313725490196079,
+                  "ci_low": 0.00392156862745098,
+                  "estimate": 0.0196078431372549,
+                  "n_states": 51
+                }
+              },
+              "key_value": {
+                "invalid_action_rate": {
+                  "ci_high": 0.06666666666666668,
+                  "ci_low": 0.0,
+                  "estimate": 0.027450980392156866,
+                  "n_states": 51
+                },
+                "n_generations": 255,
+                "optimal_action_rate": {
+                  "ci_high": 0.9333333333333333,
+                  "ci_low": 0.7960784313725491,
+                  "estimate": 0.8705882352941177,
+                  "n_states": 51
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.050980392156862744,
+                  "ci_low": 0.00784313725490196,
+                  "estimate": 0.027450980392156866,
+                  "n_states": 51
+                }
+              },
+              "natural_language": {
+                "invalid_action_rate": {
+                  "ci_high": 0.04705882352941177,
+                  "ci_low": 0.007745098039215859,
+                  "estimate": 0.023529411764705885,
+                  "n_states": 51
+                },
+                "n_generations": 255,
+                "optimal_action_rate": {
+                  "ci_high": 0.9568627450980391,
+                  "ci_low": 0.8823529411764706,
+                  "estimate": 0.9215686274509803,
+                  "n_states": 51
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.0392156862745098,
+                  "ci_low": 0.00392156862745098,
+                  "estimate": 0.0196078431372549,
+                  "n_states": 51
+                }
+              },
+              "predicates": {
+                "invalid_action_rate": {
+                  "ci_high": 0.1568627450980392,
+                  "ci_low": 0.047058823529411764,
+                  "estimate": 0.09803921568627451,
+                  "n_states": 51
+                },
+                "n_generations": 255,
+                "optimal_action_rate": {
+                  "ci_high": 0.8509803921568627,
+                  "ci_low": 0.7057843137254904,
+                  "estimate": 0.780392156862745,
+                  "n_states": 51
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.0392156862745098,
+                  "ci_low": 0.00392156862745098,
+                  "estimate": 0.0196078431372549,
+                  "n_states": 51
+                }
+              }
+            },
+            "overall": {
+              "invalid_action_rate": {
+                "ci_high": 0.06862745098039216,
+                "ci_low": 0.020588235294117647,
+                "estimate": 0.042156862745098035,
+                "n_states": 51
+              },
+              "optimal_action_rate": {
+                "ci_high": 0.9127696078431371,
+                "ci_low": 0.807843137254902,
+                "estimate": 0.8666666666666667,
+                "n_states": 51
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.03431372549019608,
+                "ci_low": 0.011764705882352943,
+                "estimate": 0.021568627450980395,
+                "n_states": 51
+              },
+              "valid_suboptimal_rate": {
+                "ci_high": 0.11666666666666667,
+                "ci_low": 0.03137254901960784,
+                "estimate": 0.0696078431372549,
+                "n_states": 51
+              }
+            }
+          },
+          "supplementary": {
+            "note": "Supplementary diagnostics (pre-specified before POC v2 results); the primary estimand is unchanged.",
+            "state_level_excess": {
+              "decision_quality": {
+                "frac_negative": 0.47058823529411764,
+                "frac_positive": 0.2549019607843137,
+                "frac_zero": 0.27450980392156865,
+                "max": 0.2799999999999999,
+                "mean": 0.019444444444444424,
+                "median": 0.0,
+                "min": -0.04000000000000009,
+                "n_states": 51,
+                "q25": -0.003333333333333313,
+                "q75": 0.012500000000000025
+              },
+              "exact_action": {
+                "frac_negative": 0.39215686274509803,
+                "frac_positive": 0.5882352941176471,
+                "frac_zero": 0.0196078431372549,
+                "max": 0.29000000000000004,
+                "mean": 0.036797385620915,
+                "median": 0.011666666666666659,
+                "min": -0.07333333333333342,
+                "n_states": 51,
+                "q25": -0.013333333333333378,
+                "q75": 0.06999999999999992
+              },
+              "wellformed_exact_action": {
+                "frac_negative": 0.4117647058823529,
+                "frac_positive": 0.5686274509803921,
+                "frac_zero": 0.0196078431372549,
+                "max": 0.29000000000000004,
+                "mean": 0.038453159041394305,
+                "median": 0.011666666666666659,
+                "min": -0.08000000000000007,
+                "n_states": 51,
+                "q25": -0.015000000000000027,
+                "q75": 0.06999999999999995
+              }
+            },
+            "wellformed_exact_disagreement": {
+              "cross_serializer": {
+                "ci_high": 0.4645443899782135,
+                "ci_low": 0.37439950980392156,
+                "estimate": 0.42031590413943354,
+                "n_states": 51
+              },
+              "excess": {
+                "ci_high": 0.06361928104575158,
+                "ci_low": 0.015652233115468376,
+                "estimate": 0.038453159041394305,
+                "n_states": 51
+              },
+              "mean_fraction_of_outputs_wellformed": 0.9784313725490196,
+              "same_serializer": {
+                "ci_high": 0.42794526143790845,
+                "ci_low": 0.33888480392156867,
+                "estimate": 0.38186274509803925,
+                "n_states": 51
+              }
+            }
+          }
+        },
+        "unique_optimal": {
+          "action_distribution": {
+            "by_serializer": {
+              "json": {
+                "<parse_failure>": 16,
+                "E": 196,
+                "N": 197,
+                "S": 117,
+                "W": 219
+              },
+              "key_value": {
+                "<parse_failure>": 34,
+                "E": 197,
+                "N": 145,
+                "S": 137,
+                "W": 232
+              },
+              "natural_language": {
+                "<parse_failure>": 5,
+                "E": 181,
+                "N": 208,
+                "S": 156,
+                "W": 195
+              },
+              "predicates": {
+                "<parse_failure>": 32,
+                "E": 244,
+                "N": 152,
+                "S": 88,
+                "W": 229
+              }
+            },
+            "overall": {
+              "<parse_failure>": 87,
+              "E": 818,
+              "N": 702,
+              "S": 498,
+              "W": 875
+            }
+          },
+          "by_optimal_action": {
+            "E": {
+              "action_distribution": {
+                "<parse_failure>": 16,
+                "E": 553,
+                "N": 48,
+                "S": 56,
+                "W": 87
+              },
+              "invalid_rate": {
+                "ci_high": 0.06450657894736825,
+                "ci_low": 0.02368421052631579,
+                "estimate": 0.04342105263157895,
+                "n_states": 38
+              },
+              "n_states": 38,
+              "optimal_rate": {
+                "ci_high": 0.8237171052631578,
+                "ci_low": 0.6157894736842104,
+                "estimate": 0.7276315789473684,
+                "n_states": 38
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.03157894736842106,
+                "ci_low": 0.011842105263157895,
+                "estimate": 0.021052631578947368,
+                "n_states": 38
+              }
+            },
+            "N": {
+              "action_distribution": {
+                "<parse_failure>": 32,
+                "E": 132,
+                "N": 483,
+                "S": 29,
+                "W": 64
+              },
+              "invalid_rate": {
+                "ci_high": 0.12837837837837837,
+                "ci_low": 0.05405405405405406,
+                "estimate": 0.08783783783783784,
+                "n_states": 37
+              },
+              "n_states": 37,
+              "optimal_rate": {
+                "ci_high": 0.7189527027027025,
+                "ci_low": 0.5878378378378378,
+                "estimate": 0.6527027027027027,
+                "n_states": 37
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.06216216216216216,
+                "ci_low": 0.02702702702702703,
+                "estimate": 0.043243243243243246,
+                "n_states": 37
+              }
+            },
+            "S": {
+              "action_distribution": {
+                "<parse_failure>": 27,
+                "E": 70,
+                "N": 98,
+                "S": 366,
+                "W": 179
+              },
+              "invalid_rate": {
+                "ci_high": 0.11621621621621621,
+                "ci_low": 0.06212837837837844,
+                "estimate": 0.08783783783783784,
+                "n_states": 37
+              },
+              "n_states": 37,
+              "optimal_rate": {
+                "ci_high": 0.5608108108108109,
+                "ci_low": 0.4297297297297297,
+                "estimate": 0.4945945945945946,
+                "n_states": 37
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.05405405405405406,
+                "ci_low": 0.021621621621621623,
+                "estimate": 0.03648648648648649,
+                "n_states": 37
+              }
+            },
+            "W": {
+              "action_distribution": {
+                "<parse_failure>": 12,
+                "E": 63,
+                "N": 73,
+                "S": 47,
+                "W": 545
+              },
+              "invalid_rate": {
+                "ci_high": 0.06216216216216217,
+                "ci_low": 0.02837837837837838,
+                "estimate": 0.043243243243243246,
+                "n_states": 37
+              },
+              "n_states": 37,
+              "optimal_rate": {
+                "ci_high": 0.8108108108108109,
+                "ci_low": 0.6554054054054054,
+                "estimate": 0.7364864864864865,
+                "n_states": 37
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.02702702702702703,
+                "ci_low": 0.006756756756756757,
+                "estimate": 0.016216216216216217,
+                "n_states": 37
+              }
+            }
+          },
+          "exact_action_disagreement": {
+            "cross_serializer": {
+              "ci_high": 0.445241610738255,
+              "ci_low": 0.37418120805369126,
+              "estimate": 0.4086353467561521,
+              "n_states": 149
+            },
+            "excess": {
+              "ci_high": 0.08998909395973152,
+              "ci_low": 0.05032130872483221,
+              "estimate": 0.06937360178970917,
+              "n_states": 149
+            },
+            "permutation_test": {
+              "excess_null_mean": -6.52348993288745e-05,
+              "excess_observed": 0.06937360178970917,
+              "excess_p_value_one_sided": 0.000999000999000999,
+              "n_permutations": 1000
+            },
+            "same_serializer": {
+              "ci_high": 0.3721518456375839,
+              "ci_low": 0.3065394295302013,
+              "estimate": 0.33926174496644296,
+              "n_states": 149
+            }
+          },
+          "jensen_shannon": {
+            "excess_over_null": 0.06451278170825817,
+            "mean_pairwise_js": {
+              "ci_high": 0.23825724987253785,
+              "ci_low": 0.1900698223203108,
+              "estimate": 0.21329635753776266,
+              "n_states": 149
+            },
+            "min_samples_per_serializer": 5,
+            "p_value_one_sided": 0.000999000999000999,
+            "permutation_null_mean": 0.1487835758295045
+          },
+          "n_generations": 2980,
+          "n_states": 149,
+          "optimal_action_retention": {
+            "cross_serializer": {
+              "ci_high": 0.7760063675353102,
+              "ci_low": 0.7057761194363877,
+              "estimate": 0.7422016777948982,
+              "n_states": 149
+            },
+            "matrix": {
+              "json": {
+                "key_value": {
+                  "ci_high": 0.7983393158783783,
+                  "ci_low": 0.7063048986486488,
+                  "estimate": 0.7542735042735044,
+                  "n_states": 149
+                },
+                "natural_language": {
+                  "ci_high": 0.9161587502371767,
+                  "ci_low": 0.8468998132662173,
+                  "estimate": 0.8837606837606838,
+                  "n_states": 149
+                },
+                "predicates": {
+                  "ci_high": 0.6995761620419153,
+                  "ci_low": 0.5870213494691175,
+                  "estimate": 0.6444444444444445,
+                  "n_states": 149
+                }
+              },
+              "key_value": {
+                "json": {
+                  "ci_high": 0.7880908504340017,
+                  "ci_low": 0.6900653589805924,
+                  "estimate": 0.740041928721174,
+                  "n_states": 149
+                },
+                "natural_language": {
+                  "ci_high": 0.9186769966249484,
+                  "ci_low": 0.8483209905114556,
+                  "estimate": 0.8859538784067085,
+                  "n_states": 149
+                },
+                "predicates": {
+                  "ci_high": 0.7101738427078147,
+                  "ci_low": 0.5991089815933764,
+                  "estimate": 0.6578616352201258,
+                  "n_states": 149
+                }
+              },
+              "natural_language": {
+                "json": {
+                  "ci_high": 0.7431420178944823,
+                  "ci_low": 0.6349721030734996,
+                  "estimate": 0.6904841402337228,
+                  "n_states": 149
+                },
+                "key_value": {
+                  "ci_high": 0.7537259514917827,
+                  "ci_low": 0.6525973464252012,
+                  "estimate": 0.7055091819699499,
+                  "n_states": 149
+                },
+                "predicates": {
+                  "ci_high": 0.6594433413834275,
+                  "ci_low": 0.5456600100197613,
+                  "estimate": 0.6060100166944908,
+                  "n_states": 149
+                }
+              },
+              "predicates": {
+                "json": {
+                  "ci_high": 0.8004768860726461,
+                  "ci_low": 0.6905100970364543,
+                  "estimate": 0.7483870967741936,
+                  "n_states": 149
+                },
+                "key_value": {
+                  "ci_high": 0.8216667106054056,
+                  "ci_low": 0.7338618326118327,
+                  "estimate": 0.7786600496277917,
+                  "n_states": 149
+                },
+                "natural_language": {
+                  "ci_high": 0.9308755760368663,
+                  "ci_low": 0.8680453608891109,
+                  "estimate": 0.9007444168734491,
+                  "n_states": 149
+                }
+              }
+            },
+            "same_serializer": {
+              "ci_high": 0.8211442231894985,
+              "ci_low": 0.7677144367000598,
+              "estimate": 0.7950693374422189,
+              "n_states": 149
+            }
+          },
+          "optimality_spread": {
+            "ci_high": 0.49261744966442955,
+            "ci_low": 0.4,
+            "estimate": 0.4456375838926175,
+            "n_states": 149
+          },
+          "pairwise_exact_disagreement": {
+            "json": {
+              "json": {
+                "ci_high": 0.36711409395973155,
+                "ci_low": 0.28053691275167786,
+                "estimate": 0.32281879194630875,
+                "n_states": 149
+              },
+              "key_value": {
+                "ci_high": 0.42175167785234896,
+                "ci_low": 0.3385234899328859,
+                "estimate": 0.38201342281879197,
+                "n_states": 149
+              },
+              "natural_language": {
+                "ci_high": 0.4045704697986577,
+                "ci_low": 0.3127449664429531,
+                "estimate": 0.35838926174496644,
+                "n_states": 149
+              },
+              "predicates": {
+                "ci_high": 0.5044295302013423,
+                "ci_low": 0.414496644295302,
+                "estimate": 0.45959731543624166,
+                "n_states": 149
+              }
+            },
+            "key_value": {
+              "json": {
+                "ci_high": 0.425241610738255,
+                "ci_low": 0.34013422818791944,
+                "estimate": 0.38201342281879197,
+                "n_states": 149
+              },
+              "key_value": {
+                "ci_high": 0.41006711409395974,
+                "ci_low": 0.3187919463087248,
+                "estimate": 0.363758389261745,
+                "n_states": 149
+              },
+              "natural_language": {
+                "ci_high": 0.40913422818791945,
+                "ci_low": 0.31623489932885906,
+                "estimate": 0.3621476510067114,
+                "n_states": 149
+              },
+              "predicates": {
+                "ci_high": 0.4942281879194631,
+                "ci_low": 0.4053557046979866,
+                "estimate": 0.4483221476510067,
+                "n_states": 149
+              }
+            },
+            "natural_language": {
+              "json": {
+                "ci_high": 0.4037651006711409,
+                "ci_low": 0.3097919463087248,
+                "estimate": 0.35838926174496644,
+                "n_states": 149
+              },
+              "key_value": {
+                "ci_high": 0.4094026845637584,
+                "ci_low": 0.3167718120805369,
+                "estimate": 0.3621476510067114,
+                "n_states": 149
+              },
+              "natural_language": {
+                "ci_high": 0.2510234899328858,
+                "ci_low": 0.16441275167785238,
+                "estimate": 0.2080536912751678,
+                "n_states": 149
+              },
+              "predicates": {
+                "ci_high": 0.4896644295302013,
+                "ci_low": 0.39381879194630875,
+                "estimate": 0.44134228187919466,
+                "n_states": 149
+              }
+            },
+            "predicates": {
+              "json": {
+                "ci_high": 0.5055100671140939,
+                "ci_low": 0.41422147651006713,
+                "estimate": 0.45959731543624166,
+                "n_states": 149
+              },
+              "key_value": {
+                "ci_high": 0.49047651006711407,
+                "ci_low": 0.4045570469798658,
+                "estimate": 0.4483221476510067,
+                "n_states": 149
+              },
+              "natural_language": {
+                "ci_high": 0.4888657718120805,
+                "ci_low": 0.39381879194630875,
+                "estimate": 0.44134228187919466,
+                "n_states": 149
+              },
+              "predicates": {
+                "ci_high": 0.5120973154362415,
+                "ci_low": 0.412751677852349,
+                "estimate": 0.4624161073825504,
+                "n_states": 149
+              }
+            }
+          },
+          "pairwise_quality_disagreement": {
+            "json": {
+              "json": {
+                "ci_high": 0.348993288590604,
+                "ci_low": 0.26374161073825503,
+                "estimate": 0.3067114093959732,
+                "n_states": 149
+              },
+              "key_value": {
+                "ci_high": 0.4147718120805369,
+                "ci_low": 0.3326174496644295,
+                "estimate": 0.3726174496644295,
+                "n_states": 149
+              },
+              "natural_language": {
+                "ci_high": 0.392489932885906,
+                "ci_low": 0.3009328859060403,
+                "estimate": 0.34416107382550337,
+                "n_states": 149
+              },
+              "predicates": {
+                "ci_high": 0.49127516778523495,
+                "ci_low": 0.40268456375838924,
+                "estimate": 0.44671140939597315,
+                "n_states": 149
+              }
+            },
+            "key_value": {
+              "json": {
+                "ci_high": 0.41640268456375823,
+                "ci_low": 0.3315436241610738,
+                "estimate": 0.3726174496644295,
+                "n_states": 149
+              },
+              "key_value": {
+                "ci_high": 0.4033557046979866,
+                "ci_low": 0.3127348993288591,
+                "estimate": 0.35771812080536913,
+                "n_states": 149
+              },
+              "natural_language": {
+                "ci_high": 0.3949060402684563,
+                "ci_low": 0.30602684563758387,
+                "estimate": 0.34926174496644297,
+                "n_states": 149
+              },
+              "predicates": {
+                "ci_high": 0.47489932885906044,
+                "ci_low": 0.3903355704697986,
+                "estimate": 0.4348993288590604,
+                "n_states": 149
+              }
+            },
+            "natural_language": {
+              "json": {
+                "ci_high": 0.3873892617449664,
+                "ci_low": 0.29717449664429535,
+                "estimate": 0.34416107382550337,
+                "n_states": 149
+              },
+              "key_value": {
+                "ci_high": 0.392489932885906,
+                "ci_low": 0.3046979865771812,
+                "estimate": 0.34926174496644297,
+                "n_states": 149
+              },
+              "natural_language": {
+                "ci_high": 0.23624161073825506,
+                "ci_low": 0.15369127516778522,
+                "estimate": 0.19395973154362414,
+                "n_states": 149
+              },
+              "predicates": {
+                "ci_high": 0.47062416107382543,
+                "ci_low": 0.3801275167785235,
+                "estimate": 0.425503355704698,
+                "n_states": 149
+              }
+            },
+            "predicates": {
+              "json": {
+                "ci_high": 0.4899328859060403,
+                "ci_low": 0.4002684563758389,
+                "estimate": 0.44671140939597315,
+                "n_states": 149
+              },
+              "key_value": {
+                "ci_high": 0.47597986577181206,
+                "ci_low": 0.3932818791946309,
+                "estimate": 0.4348993288590604,
+                "n_states": 149
+              },
+              "natural_language": {
+                "ci_high": 0.47195302013422813,
+                "ci_low": 0.3790536912751678,
+                "estimate": 0.425503355704698,
+                "n_states": 149
+              },
+              "predicates": {
+                "ci_high": 0.4872651006711408,
+                "ci_low": 0.39125838926174494,
+                "estimate": 0.43892617449664434,
+                "n_states": 149
+              }
+            }
+          },
+          "quality_disagreement": {
+            "cross_serializer": {
+              "ci_high": 0.42935234899328856,
+              "ci_low": 0.35856487695749434,
+              "estimate": 0.3955257270693512,
+              "n_states": 149
+            },
+            "excess": {
+              "ci_high": 0.0924049217002237,
+              "ci_low": 0.05184535794183445,
+              "estimate": 0.07119686800894855,
+              "n_states": 149
+            },
+            "permutation_test": {
+              "excess_null_mean": 0.00019212527964204186,
+              "excess_observed": 0.07119686800894855,
+              "excess_p_value_one_sided": 0.000999000999000999,
+              "n_permutations": 1000
+            },
+            "same_serializer": {
+              "ci_high": 0.3547063758389261,
+              "ci_low": 0.29278104026845636,
+              "estimate": 0.3243288590604027,
+              "n_states": 149
+            }
+          },
+          "rates": {
+            "by_serializer": {
+              "json": {
+                "invalid_action_rate": {
+                  "ci_high": 0.03355704697986577,
+                  "ci_low": 0.010738255033557048,
+                  "estimate": 0.021476510067114096,
+                  "n_states": 149
+                },
+                "n_generations": 745,
+                "optimal_action_rate": {
+                  "ci_high": 0.6818791946308725,
+                  "ci_low": 0.571778523489933,
+                  "estimate": 0.6281879194630872,
+                  "n_states": 149
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.03355704697986577,
+                  "ci_low": 0.010738255033557048,
+                  "estimate": 0.021476510067114096,
+                  "n_states": 149
+                }
+              },
+              "key_value": {
+                "invalid_action_rate": {
+                  "ci_high": 0.07251677852348976,
+                  "ci_low": 0.034899328859060406,
+                  "estimate": 0.052348993288590606,
+                  "n_states": 149
+                },
+                "n_generations": 745,
+                "optimal_action_rate": {
+                  "ci_high": 0.6926174496644295,
+                  "ci_low": 0.5852348993288591,
+                  "estimate": 0.640268456375839,
+                  "n_states": 149
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.06177852348993271,
+                  "ci_low": 0.030872483221476513,
+                  "estimate": 0.045637583892617455,
+                  "n_states": 149
+                }
+              },
+              "natural_language": {
+                "invalid_action_rate": {
+                  "ci_high": 0.036241610738255034,
+                  "ci_low": 0.008053691275167786,
+                  "estimate": 0.020134228187919462,
+                  "n_states": 149
+                },
+                "n_generations": 745,
+                "optimal_action_rate": {
+                  "ci_high": 0.8496644295302013,
+                  "ci_low": 0.7556711409395973,
+                  "estimate": 0.8040268456375839,
+                  "n_states": 149
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.012080536912751677,
+                  "ci_low": 0.001342281879194631,
+                  "estimate": 0.006711409395973154,
+                  "n_states": 149
+                }
+              },
+              "predicates": {
+                "invalid_action_rate": {
+                  "ci_high": 0.20134228187919462,
+                  "ci_low": 0.13557046979865772,
+                  "estimate": 0.16778523489932887,
+                  "n_states": 149
+                },
+                "n_generations": 745,
+                "optimal_action_rate": {
+                  "ci_high": 0.5973489932885905,
+                  "ci_low": 0.48456375838926175,
+                  "estimate": 0.5409395973154362,
+                  "n_states": 149
+                },
+                "parse_failure_rate": {
+                  "ci_high": 0.05771812080536912,
+                  "ci_low": 0.029530201342281882,
+                  "estimate": 0.04295302013422819,
+                  "n_states": 149
+                }
+              }
+            },
+            "overall": {
+              "invalid_action_rate": {
+                "ci_high": 0.07919463087248323,
+                "ci_low": 0.05201342281879195,
+                "estimate": 0.06543624161073826,
+                "n_states": 149
+              },
+              "optimal_action_rate": {
+                "ci_high": 0.696979865771812,
+                "ci_low": 0.6104026845637585,
+                "estimate": 0.6533557046979865,
+                "n_states": 149
+              },
+              "parse_failure_rate": {
+                "ci_high": 0.03657718120805369,
+                "ci_low": 0.02181208053691275,
+                "estimate": 0.029194630872483224,
+                "n_states": 149
+              },
+              "valid_suboptimal_rate": {
+                "ci_high": 0.29194630872483224,
+                "ci_low": 0.2120805369127517,
+                "estimate": 0.2520134228187919,
+                "n_states": 149
+              }
+            }
+          },
+          "supplementary": {
+            "note": "Supplementary diagnostics (pre-specified before POC v2 results); the primary estimand is unchanged.",
+            "state_level_excess": {
+              "decision_quality": {
+                "frac_negative": 0.2751677852348993,
+                "frac_positive": 0.6241610738255033,
+                "frac_zero": 0.10067114093959731,
+                "max": 0.5,
+                "mean": 0.07119686800894855,
+                "median": 0.01666666666666672,
+                "min": -0.11333333333333329,
+                "n_states": 149,
+                "q25": -2.7755575615628914e-17,
+                "q75": 0.11333333333333329
+              },
+              "exact_action": {
+                "frac_negative": 0.28187919463087246,
+                "frac_positive": 0.610738255033557,
+                "frac_zero": 0.10738255033557047,
+                "max": 0.5,
+                "mean": 0.06937360178970917,
+                "median": 0.01666666666666672,
+                "min": -0.11333333333333329,
+                "n_states": 149,
+                "q25": -2.7755575615628914e-17,
+                "q75": 0.09999999999999998
+              },
+              "wellformed_exact_action": {
+                "frac_negative": 0.28859060402684567,
+                "frac_positive": 0.5637583892617449,
+                "frac_zero": 0.1476510067114094,
+                "max": 0.5,
+                "mean": 0.07261744966442953,
+                "median": 0.016666666666666663,
+                "min": -0.12083333333333346,
+                "n_states": 149,
+                "q25": -2.7755575615628914e-17,
+                "q75": 0.09999999999999992
+              }
+            },
+            "wellformed_exact_disagreement": {
+              "cross_serializer": {
+                "ci_high": 0.41580951715137954,
+                "ci_low": 0.34421884321401935,
+                "estimate": 0.37988814317673375,
+                "n_states": 149
+              },
+              "excess": {
+                "ci_high": 0.09335954977628633,
+                "ci_low": 0.05285127703206561,
+                "estimate": 0.07261744966442953,
+                "n_states": 149
+              },
+              "mean_fraction_of_outputs_wellformed": 0.9708053691275168,
+              "same_serializer": {
+                "ci_high": 0.3389904921700223,
+                "ci_low": 0.27807606263982104,
+                "estimate": 0.30727069351230424,
+                "n_states": 149
+              }
+            }
+          }
+        }
+      },
+      "supplementary": {
+        "note": "Supplementary diagnostics (pre-specified before POC v2 results); the primary estimand is unchanged.",
+        "records_by_serializer": {
+          "json": {
+            "input_tokens": {
+              "max": 379,
+              "mean": 340.445,
+              "median": 340.0
+            },
+            "n": 1000,
+            "output_tokens": {
+              "max": 1024,
+              "mean": 367.873,
+              "median": 317.0
+            },
+            "parse_failures": 21,
+            "parse_failures_among_truncations": 15,
+            "parse_failures_lenient_recoverable": 6,
+            "token_limit_truncations": 15
+          },
+          "key_value": {
+            "input_tokens": {
+              "max": 333,
+              "mean": 287.4,
+              "median": 286.0
+            },
+            "n": 1000,
+            "output_tokens": {
+              "max": 1024,
+              "mean": 408.826,
+              "median": 337.5
+            },
+            "parse_failures": 41,
+            "parse_failures_among_truncations": 38,
+            "parse_failures_lenient_recoverable": 3,
+            "token_limit_truncations": 38
+          },
+          "natural_language": {
+            "input_tokens": {
+              "max": 341,
+              "mean": 301.97,
+              "median": 301.0
+            },
+            "n": 1000,
+            "output_tokens": {
+              "max": 1024,
+              "mean": 307.308,
+              "median": 283.5
+            },
+            "parse_failures": 10,
+            "parse_failures_among_truncations": 5,
+            "parse_failures_lenient_recoverable": 5,
+            "token_limit_truncations": 5
+          },
+          "predicates": {
+            "input_tokens": {
+              "max": 339,
+              "mean": 294.19,
+              "median": 294.0
+            },
+            "n": 1000,
+            "output_tokens": {
+              "max": 1024,
+              "mean": 392.874,
+              "median": 333.0
+            },
+            "parse_failures": 37,
+            "parse_failures_among_truncations": 28,
+            "parse_failures_lenient_recoverable": 9,
+            "token_limit_truncations": 28
+          }
+        },
+        "state_level_excess": {
+          "decision_quality": {
+            "frac_negative": 0.325,
+            "frac_positive": 0.53,
+            "frac_zero": 0.145,
+            "max": 0.5,
+            "mean": 0.05799999999999999,
+            "median": 0.004999999999999949,
+            "min": -0.11333333333333329,
+            "n_states": 200,
+            "q25": -2.7755575615628914e-17,
+            "q75": 0.08999999999999994
+          },
+          "exact_action": {
+            "frac_negative": 0.31,
+            "frac_positive": 0.605,
+            "frac_zero": 0.085,
+            "max": 0.5,
+            "mean": 0.06106666666666666,
+            "median": 0.015000000000000013,
+            "min": -0.11333333333333329,
+            "n_states": 200,
+            "q25": -0.00041666666666666935,
+            "q75": 0.09499999999999997
+          },
+          "wellformed_exact_action": {
+            "frac_negative": 0.32,
+            "frac_positive": 0.565,
+            "frac_zero": 0.115,
+            "max": 0.5,
+            "mean": 0.06390555555555553,
+            "median": 0.014999999999999986,
+            "min": -0.12083333333333346,
+            "n_states": 200,
+            "q25": -0.0066666666666667165,
+            "q75": 0.09541666666666662
+          }
+        },
+        "wellformed_exact_disagreement": {
+          "cross_serializer": {
+            "ci_high": 0.41919868055555554,
+            "ci_low": 0.3600872222222222,
+            "estimate": 0.3901972222222222,
+            "n_states": 200
+          },
+          "excess": {
+            "ci_high": 0.08025972222222218,
+            "ci_low": 0.04819904513888886,
+            "estimate": 0.06390555555555553,
+            "n_states": 200
+          },
+          "mean_fraction_of_outputs_wellformed": 0.97275,
+          "same_serializer": {
+            "ci_high": 0.35191770833333336,
+            "ci_low": 0.30020625,
+            "estimate": 0.3262916666666667,
+            "n_states": 200
+          }
+        }
+      }
+    }
+  },
+  "outcome_categories": [
+    "N",
+    "S",
+    "E",
+    "W",
+    "<parse_failure>"
+  ],
+  "provider_mode": "hf",
+  "quality_categories": [
+    "optimal",
+    "valid_suboptimal",
+    "invalid",
+    "parse_failure"
+  ],
+  "record_counts": {
+    "cells_with_only_errors": 0,
+    "duplicate_ok_records_ignored": 0,
+    "error_records": 0,
+    "ok_records_used": 4000,
+    "total_records": 4000
+  },
+  "run_id": "si_poc_v2_qwen14b-hf-db1b8c434b",
+  "serializers": [
+    "natural_language",
+    "json",
+    "key_value",
+    "predicates"
+  ]
+}
