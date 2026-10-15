@@ -1,0 +1,88 @@
+{
+  "bank": {
+    "name": "workflow_calib_v2",
+    "path": "data/workflow_banks/workflow_calib_v2.jsonl",
+    "purpose": "CALIBRATION / FEASIBILITY ONLY (wf2) - never paper-evaluation data. Future evaluation banks must exclude it.",
+    "n_states": 24,
+    "base_seed": 20261019,
+    "min_distance": 3,
+    "max_distance": 7,
+    "dead_end_fraction": 0.75,
+    "generator": {
+      "n_tasks": [
+        7,
+        9
+      ],
+      "min_legal": 3,
+      "max_optimal_fraction": 0.34,
+      "credits": [
+        1,
+        4
+      ],
+      "revoke_prob": 0.4
+    },
+    "_generator_note": "setting J_tasks7-9_scarce_revoke0.4_dead0.75: first setting passing F1-F5 on the design-only bank (reports/workflow_v2_design/tuning_log.json)",
+    "exclude_banks": [
+      "data/workflow_banks/workflow_calib_v1.jsonl"
+    ]
+  },
+  "jsonl_sha256": "d94a8ee3defba035e44ceba88e042f10b34301d225e130112f6d919becd59aea",
+  "generation": {
+    "env_version": "workflow_env/v1",
+    "config": {
+      "name": "workflow_calib_v2",
+      "base_seed": 20261019,
+      "n_states": 24,
+      "n_tasks": [
+        7,
+        9
+      ],
+      "n_perms": [
+        2,
+        3
+      ],
+      "min_distance": 3,
+      "max_distance": 7,
+      "min_legal": 3,
+      "dead_end_fraction": 0.75,
+      "max_attempts": 200000,
+      "exclude_hashes": 24,
+      "dep_choices": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "perm_prob": 0.55,
+      "revoke_prob": 0.4,
+      "goal_choices": [
+        1,
+        1,
+        2
+      ],
+      "held_prob": 0.25,
+      "credits": [
+        1,
+        4
+      ],
+      "max_optimal_fraction": 0.34
+    },
+    "rejections": {
+      "too_few_legal": 43,
+      "distance_out_of_range": 108,
+      "unsolvable": 142,
+      "optimal_fraction_too_high": 77,
+      "no_wrong_choice": 5,
+      "stratum_full": 26
+    }
+  },
+  "n_dead_end_states": 18,
+  "n_tied_optimal_states": 2,
+  "distance_counts": {
+    "3": 6,
+    "4": 3,
+    "5": 7,
+    "6": 3,
+    "7": 5
+  }
+}

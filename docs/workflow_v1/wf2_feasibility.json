@@ -1,0 +1,315 @@
+{
+  "version": "wf_feasibility/v1",
+  "interface": "wf2",
+  "n_states": 24,
+  "all_pass": true,
+  "criteria": {
+    "F1": {
+      "value": 0.285515873015873,
+      "threshold": 0.35,
+      "pass": true
+    },
+    "F2": {
+      "value": 0.37359144510808817,
+      "threshold": 0.4,
+      "pass": true
+    },
+    "F3": {
+      "min_legal": 3,
+      "distinct_d0": 5,
+      "dead_end_share": 0.75,
+      "pass": true
+    },
+    "F4": {
+      "ground_truth_matches_independent_solver": true,
+      "all_renderings_certify": true,
+      "wrapper_byte_identical": true,
+      "legal_labels_verbatim_in_every_format": true,
+      "pass": true
+    },
+    "F5": {
+      "max_prompt_chars": 2678,
+      "threshold": 4000,
+      "pass": true
+    }
+  },
+  "descriptive": {
+    "uniform_catalogue_optimal": 0.1019570707070707,
+    "random_catalogue_success": 0.022210546546231325,
+    "mean_legal": 3.875,
+    "d0_counts": {
+      "3": 6,
+      "4": 3,
+      "5": 7,
+      "6": 3,
+      "7": 5
+    },
+    "tied_optimal_share": 0.08333333333333333
+  },
+  "per_state": [
+    {
+      "state_id": "wf_d817c33681f0",
+      "d0": 3,
+      "n_legal": 3,
+      "n_optimal": 1,
+      "has_dead_end": false,
+      "uniform_legal_optimal": 0.3333333333333333,
+      "uniform_catalogue_optimal": 0.1111111111111111,
+      "random_legal_success": 0.9166666666666666,
+      "random_catalogue_success": 0.0903964976755097
+    },
+    {
+      "state_id": "wf_19d227bd130c",
+      "d0": 4,
+      "n_legal": 3,
+      "n_optimal": 1,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.3333333333333333,
+      "uniform_catalogue_optimal": 0.09090909090909091,
+      "random_legal_success": 0.07407407407407407,
+      "random_catalogue_success": 0.015748202498933033
+    },
+    {
+      "state_id": "wf_2343e8bf09b0",
+      "d0": 7,
+      "n_legal": 5,
+      "n_optimal": 1,
+      "has_dead_end": false,
+      "uniform_legal_optimal": 0.2,
+      "uniform_catalogue_optimal": 0.09090909090909091,
+      "random_legal_success": 0.6527777777777778,
+      "random_catalogue_success": 0.002253767194997434
+    },
+    {
+      "state_id": "wf_5343c945c68b",
+      "d0": 5,
+      "n_legal": 4,
+      "n_optimal": 1,
+      "has_dead_end": false,
+      "uniform_legal_optimal": 0.25,
+      "uniform_catalogue_optimal": 0.09090909090909091,
+      "random_legal_success": 1.0,
+      "random_catalogue_success": 0.006161513123423422
+    },
+    {
+      "state_id": "wf_2cc7102be433",
+      "d0": 3,
+      "n_legal": 7,
+      "n_optimal": 2,
+      "has_dead_end": false,
+      "uniform_legal_optimal": 0.2857142857142857,
+      "uniform_catalogue_optimal": 0.18181818181818182,
+      "random_legal_success": 1.0,
+      "random_catalogue_success": 0.09448278839162456
+    },
+    {
+      "state_id": "wf_4a8bf37c6b55",
+      "d0": 5,
+      "n_legal": 3,
+      "n_optimal": 1,
+      "has_dead_end": false,
+      "uniform_legal_optimal": 0.3333333333333333,
+      "uniform_catalogue_optimal": 0.1111111111111111,
+      "random_legal_success": 0.38966049382716045,
+      "random_catalogue_success": 0.01344184413870114
+    },
+    {
+      "state_id": "wf_045645f85c20",
+      "d0": 3,
+      "n_legal": 3,
+      "n_optimal": 1,
+      "has_dead_end": false,
+      "uniform_legal_optimal": 0.3333333333333333,
+      "uniform_catalogue_optimal": 0.09090909090909091,
+      "random_legal_success": 0.9322631172839506,
+      "random_catalogue_success": 0.05541894089764721
+    },
+    {
+      "state_id": "wf_7b7348988d49",
+      "d0": 7,
+      "n_legal": 4,
+      "n_optimal": 1,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.25,
+      "uniform_catalogue_optimal": 0.1111111111111111,
+      "random_legal_success": 0.009259259259259259,
+      "random_catalogue_success": 0.0009548255619165977
+    },
+    {
+      "state_id": "wf_eb37c46c7b82",
+      "d0": 3,
+      "n_legal": 4,
+      "n_optimal": 1,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.25,
+      "uniform_catalogue_optimal": 0.09090909090909091,
+      "random_legal_success": 0.6666666666666666,
+      "random_catalogue_success": 0.0480725121009866
+    },
+    {
+      "state_id": "wf_f086a056e552",
+      "d0": 5,
+      "n_legal": 4,
+      "n_optimal": 1,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.25,
+      "uniform_catalogue_optimal": 0.09090909090909091,
+      "random_legal_success": 0.16666666666666666,
+      "random_catalogue_success": 0.006600274055344877
+    },
+    {
+      "state_id": "wf_a261441bce4b",
+      "d0": 3,
+      "n_legal": 3,
+      "n_optimal": 1,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.3333333333333333,
+      "uniform_catalogue_optimal": 0.09090909090909091,
+      "random_legal_success": 0.25,
+      "random_catalogue_success": 0.03996336999318107
+    },
+    {
+      "state_id": "wf_facfb106e22b",
+      "d0": 5,
+      "n_legal": 5,
+      "n_optimal": 1,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.2,
+      "uniform_catalogue_optimal": 0.1,
+      "random_legal_success": 0.006944444444444444,
+      "random_catalogue_success": 0.0018528317582500002
+    },
+    {
+      "state_id": "wf_7ca9f278a9c8",
+      "d0": 5,
+      "n_legal": 4,
+      "n_optimal": 1,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.25,
+      "uniform_catalogue_optimal": 0.1,
+      "random_legal_success": 0.265625,
+      "random_catalogue_success": 0.01003458442329
+    },
+    {
+      "state_id": "wf_68280bfad1ce",
+      "d0": 6,
+      "n_legal": 4,
+      "n_optimal": 1,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.25,
+      "uniform_catalogue_optimal": 0.1,
+      "random_legal_success": 0.3333333333333333,
+      "random_catalogue_success": 0.0019975808727471
+    },
+    {
+      "state_id": "wf_9c8c31ea16aa",
+      "d0": 4,
+      "n_legal": 4,
+      "n_optimal": 1,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.25,
+      "uniform_catalogue_optimal": 0.09090909090909091,
+      "random_legal_success": 0.3333333333333333,
+      "random_catalogue_success": 0.01560793334407026
+    },
+    {
+      "state_id": "wf_a973fc713ec9",
+      "d0": 4,
+      "n_legal": 3,
+      "n_optimal": 1,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.3333333333333333,
+      "uniform_catalogue_optimal": 0.1,
+      "random_legal_success": 0.3333333333333333,
+      "random_catalogue_success": 0.018791913393
+    },
+    {
+      "state_id": "wf_253e2f2e18ba",
+      "d0": 7,
+      "n_legal": 4,
+      "n_optimal": 1,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.25,
+      "uniform_catalogue_optimal": 0.09090909090909091,
+      "random_legal_success": 0.02029987806736778,
+      "random_catalogue_success": 0.0010993143520748611
+    },
+    {
+      "state_id": "wf_68ceaebe068f",
+      "d0": 6,
+      "n_legal": 4,
+      "n_optimal": 1,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.25,
+      "uniform_catalogue_optimal": 0.08333333333333333,
+      "random_legal_success": 0.07118055555555555,
+      "random_catalogue_success": 0.0010356371172337618
+    },
+    {
+      "state_id": "wf_f4b6f12bfdd1",
+      "d0": 6,
+      "n_legal": 4,
+      "n_optimal": 1,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.25,
+      "uniform_catalogue_optimal": 0.09090909090909091,
+      "random_legal_success": 0.46694958847736623,
+      "random_catalogue_success": 0.0015599292296012573
+    },
+    {
+      "state_id": "wf_9f94249a036d",
+      "d0": 7,
+      "n_legal": 3,
+      "n_optimal": 1,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.3333333333333333,
+      "uniform_catalogue_optimal": 0.09090909090909091,
+      "random_legal_success": 0.16666666666666666,
+      "random_catalogue_success": 0.0035624668019303314
+    },
+    {
+      "state_id": "wf_8c8f5933ee47",
+      "d0": 5,
+      "n_legal": 3,
+      "n_optimal": 1,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.3333333333333333,
+      "uniform_catalogue_optimal": 0.09090909090909091,
+      "random_legal_success": 0.16666666666666666,
+      "random_catalogue_success": 0.008421148284814233
+    },
+    {
+      "state_id": "wf_5dfeacfa5bf0",
+      "d0": 7,
+      "n_legal": 3,
+      "n_optimal": 1,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.3333333333333333,
+      "uniform_catalogue_optimal": 0.1,
+      "random_legal_success": 0.09104938271604938,
+      "random_catalogue_success": 0.003407259866463934
+    },
+    {
+      "state_id": "wf_e6a425aa6096",
+      "d0": 3,
+      "n_legal": 6,
+      "n_optimal": 2,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.3333333333333333,
+      "uniform_catalogue_optimal": 0.16666666666666666,
+      "random_legal_success": 0.4861111111111111,
+      "random_catalogue_success": 0.08558770797846552
+    },
+    {
+      "state_id": "wf_af6206e72d40",
+      "d0": 5,
+      "n_legal": 3,
+      "n_optimal": 1,
+      "has_dead_end": true,
+      "uniform_legal_optimal": 0.3333333333333333,
+      "uniform_catalogue_optimal": 0.09090909090909091,
+      "random_legal_success": 0.16666666666666666,
+      "random_catalogue_success": 0.006600274055344877
+    }
+  ]
+}

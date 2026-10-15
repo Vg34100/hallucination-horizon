@@ -80,8 +80,60 @@ small to test them. They may not be used to choose formats, wording or states.
 
 ## 4. Generator tuning log (calibration only)
 
-Filled in by `docs/workflow_v1/wf2_feasibility.json`; see §5.
+* **Script:** `reports/workflow_v2_design/tune_generator.py`; full log `reports/workflow_v2_design/tuning_log.json`.
+* **Bank:** a design-only bank (seed 7001, 24 states, never used again), checked against F1–F5.
 
-## 5. Outcome
+**Round 1** (fixed list A–F, written before running). F2 was binding in every setting:
 
-See `docs/workflow_v1/wf2_feasibility.json` and the summary appended below once computed.
+| setting | F1 | F2 |
+|---|---|---|
+| A: wf1 + min 3 legal | 0.529 | 0.681 |
+| B: 6–8 tasks, optimal fraction ≤ 0.5 | 0.419 | 0.631 |
+| C: 7–9 tasks, optimal fraction ≤ 0.34 | 0.309 | 0.590 |
+| D: C + more goals | 0.303 | 0.609 |
+| E: C + scarcer credits, revoke 0.35 | 0.297 | 0.495 |
+| F: 7–9 tasks, min 4 legal, optimal fraction ≤ 0.5 | 0.401 | 0.631 |
+
+**Round 2** (added after round 1; same thresholds):
+
+| setting | F1 | F2 |
+|---|---|---|
+| G: 8–10 tasks, single goal | 0.275 | 0.557 |
+| H: G + credits 1–4, revoke 0.4 | 0.276 | 0.556 |
+| I: H + 75% dead-end states | 0.290 | 0.430 |
+| **J: 7–9 tasks, credits 1–4, revoke 0.4, 75% dead-end states, optimal fraction ≤ 0.34, min 3 legal** | 0.292 | **0.396** (first pass) |
+
+**Rule applied.** The calibration bank was generated **once**, with setting J and a fresh seed (20261019). It
+excludes `workflow_calib_v1`. There was no seed shopping.
+
+## 5. Outcome (2026-10-14): design criteria PASS on `workflow_calib_v2`
+
+Bank `data/workflow_banks/workflow_calib_v2.jsonl`: 24 states, SHA-256 `d94a8ee3…`, read-only. Report:
+`docs/workflow_v1/wf2_feasibility.json`.
+
+| id | value | pass |
+|---|---|---|
+| F1 uniform-legal optimal | 0.286 (wf1 bank: 0.506) | ✔ |
+| F2 random-legal success within the cap | 0.374 (wf1 bank: 0.610) | ✔ (narrow margin) |
+| F3 min legal / distinct d0 / dead-end share | 3 / 5 / 0.75 | ✔ |
+| F4 independent solver, certification, wrapper, verbatim labels | all 100% | ✔ |
+| F5 max prompt length | 2,678 characters (Qwen tokens: 505–689 by format) | ✔ |
+
+**Descriptive.**
+* Uniform-catalogue single-step optimal rate: 0.102.
+* Uniform-catalogue random-policy success: 0.022.
+* d0 counts: 3 → 6, 4 → 3, 5 → 7, 6 → 3, 7 → 5.
+
+**Known trade-off.** The optimal-fraction cap removes most ties: only 8% of states have tied optima, against 58%
+in wf1. The tied-vs-unique distinction will be weakly represented in this domain. Decision quality still has
+five categories: optimal, suboptimal, dead end, illegal, parse failure.
+
+**Pilot scope change (made before any pilot output).** The pilot is now **single-step only**: all 24 states × 4
+formats × 5 samples = 480 generations, 96 batches.
+* Reason: P1–P4 use only single-step samples.
+* Correction found while estimating cost: in closed-loop episodes every newly reached state needs its own batch
+  of 5. The wf1 pilot's "35–50 min" estimate understated the episode cost by about 2–3×.
+* Estimated runtime: about 55–80 min. Hard upper bound about 90 min, if every batch's longest output hits 1,024
+  tokens.
+
+**Status: the design passes; the pilot is NOT run and awaits user approval.**

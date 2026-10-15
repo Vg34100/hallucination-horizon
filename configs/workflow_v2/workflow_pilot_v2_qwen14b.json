@@ -35,10 +35,10 @@
   ],
   "seed": 20261019,
   "name": "wf2_pilot_qwen14b",
-  "_comment": "FEASIBILITY PILOT (calibration-only bank; NOT paper evidence). Requires F1-F5 PASS on this bank and user approval. Criteria P1-P4: docs/workflow_v1/DESIGN_v2_AMENDMENT.md. Frozen POC v2 model/decoding: Qwen2.5-14B-Instruct NF4/bf16, T 0.7, top-p 0.95, 1024 tokens, per_row_seeded_batch/v2 batch 5. First 12 calibration states x 4 formats x 5 single-step samples + 1 closed-loop episode per cell. Never concurrently with another GPU job.",
+  "_comment": "FEASIBILITY PILOT (calibration-only bank; NOT paper evidence). Requires F1-F5 PASS on this bank (done: docs/workflow_v1/wf2_feasibility.json) and user approval. Criteria P1-P4: docs/workflow_v1/DESIGN_v2_AMENDMENT.md. Frozen POC v2 model/decoding: Qwen2.5-14B-Instruct NF4/bf16, T 0.7, top-p 0.95, 1024 tokens, per_row_seeded_batch/v2 batch 5. All 24 calibration states x 4 formats x 5 single-step samples = 480 generations (96 batches); no episodes (P1-P4 use single-step samples only). Never concurrently with another GPU job.",
   "samples_per_cell": 5,
-  "episodes_per_cell": 1,
-  "n_states": 12,
+  "episodes_per_cell": 0,
+  "n_states": null,
   "output_dir": "results/workflow_v2/pilot",
   "generation": {
     "temperature": 0.7,
