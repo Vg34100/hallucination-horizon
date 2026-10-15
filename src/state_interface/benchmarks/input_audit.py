@@ -27,6 +27,16 @@ from state_interface.renderers import get_renderer
 from state_interface.renderers.base import legal_observation_facts
 from state_interface.state_bank import load_state_bank
 
+# Chat-format marker tables (tooling only; no effect on prompts or generation). "qwen_chatml" is the
+# original Qwen2.5 table: its template inserts a default system turn. "phi4_chatml" is Phi-4's
+# ChatML variant: "<|im_start|>{role}<|im_sep|>{content}<|im_end|>", no default system turn.
+CHAT_FORMATS = {
+    "qwen_chatml": {"start": "<|im_start|>", "end": "<|im_end|>", "header": "<|im_start|>{role}\n", "footer": "<|im_end|>\n",
+                    "turns": {"system": 1, "user": 1, "assistant": 1}},
+    "phi4_chatml": {"start": "<|im_start|>", "end": "<|im_end|>", "header": "<|im_start|>{role}<|im_sep|>", "footer": "<|im_end|>",
+                    "turns": {"system": 0, "user": 1, "assistant": 1}},
+}
+
 LEAK_PATTERNS = [r"\boptimal\b", r"\bshortest\b", r"\bdistance\b", r"\bbest (action|move)\b", r"\bhint\b",
                  r"\bsuccessor\b", r"\broute\b", r"\bpath\b", r"\bsteps? away\b"]
 
@@ -37,12 +47,15 @@ def main() -> None:
     ap.add_argument("--n-states", type=int, default=10)
     ap.add_argument("--smoke-run", default=None)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--chat-format", choices=sorted(CHAT_FORMATS), default="qwen_chatml")
     args = ap.parse_args()
+    cf = CHAT_FORMATS[args.chat_format]
     cfg = load_config(args.config)
     prov = HuggingFaceProvider(cfg.models[0])
     pre = prov.preflight()
     tok = prov.tokenizer
-    special = {t: tok.convert_tokens_to_ids(t) for t in ("<|im_start|>", "<|im_end|>")}
+    special = {t: tok.convert_tokens_to_ids(t) for t in (cf["start"], cf["end"])}
+    hdr = {role: cf["header"].format(role=role) for role in ("system", "user", "assistant")}
     prefix, suffix = TEMPLATES[cfg.prompt_template]
     recs, _ = load_state_bank(cfg.state_bank.path)
     problems: list[str] = []
@@ -56,12 +69,12 @@ def main() -> None:
             ids = tok(text, add_special_tokens=False)["input_ids"]
             chk = {
                 "format": fmt,
-                "im_start_text": text.count("<|im_start|>"), "im_end_text": text.count("<|im_end|>"),
-                "im_start_tokens": ids.count(special["<|im_start|>"]), "im_end_tokens": ids.count(special["<|im_end|>"]),
-                "system_turns": text.count("<|im_start|>system\n"), "user_turns": text.count("<|im_start|>user\n"),
-                "assistant_turns": text.count("<|im_start|>assistant\n"),
-                "ends_with_assistant_header": text.endswith("<|im_start|>assistant\n"),
-                "user_content_is_exact_prompt": f"<|im_start|>user\n{obs.prompt_text}<|im_end|>\n" in text,
+                "im_start_text": text.count(cf["start"]), "im_end_text": text.count(cf["end"]),
+                "im_start_tokens": ids.count(special[cf["start"]]), "im_end_tokens": ids.count(special[cf["end"]]),
+                "system_turns": text.count(hdr["system"]), "user_turns": text.count(hdr["user"]),
+                "assistant_turns": text.count(hdr["assistant"]),
+                "ends_with_assistant_header": text.endswith(hdr["assistant"]),
+                "user_content_is_exact_prompt": f"{hdr['user']}{obs.prompt_text}{cf['footer']}" in text,
                 "prompt_wrapper_is_template": obs.prompt_text.startswith(prefix) and obs.prompt_text.endswith(suffix),
                 "state_block_recovered": extract_state_block(obs.prompt_text, cfg.prompt_template) == obs.state_text,
                 "role_words_in_state_block": bool(re.search(r"<\|im_|\b(system|assistant)\b", obs.state_text)),
@@ -83,8 +96,10 @@ def main() -> None:
             chk["decoded_equals_canonical_plus_legal"] = facts == legal_observation_facts(rec.state)
             deltas = sorted(f for f in r.decode(obs.state_text) if f[0] == "action_delta")
             chk["canonical_deltas_after_decoding"] = deltas  # decoders map y-up back to canonical
-            expected = {"im_start_text": 3, "im_end_text": 2, "im_start_tokens": 3, "im_end_tokens": 2,
-                        "system_turns": 1, "user_turns": 1, "assistant_turns": 1, "ends_with_assistant_header": True,
+            n_closed = cf["turns"]["system"] + cf["turns"]["user"]
+            expected = {"im_start_text": n_closed + 1, "im_end_text": n_closed, "im_start_tokens": n_closed + 1,
+                        "im_end_tokens": n_closed, "system_turns": cf["turns"]["system"], "user_turns": 1,
+                        "assistant_turns": 1, "ends_with_assistant_header": True,
                         "user_content_is_exact_prompt": True, "prompt_wrapper_is_template": True,
                         "state_block_recovered": True, "role_words_in_state_block": False,
                         "tokenisation_lossless": True, "decoded_equals_canonical_plus_legal": True, "leaks": []}
@@ -119,7 +134,7 @@ def main() -> None:
         if hash_ok != len(matched) or parse_consistent != len(gens):
             problems.append(f"smoke cross-check failed: {smoke}")
 
-    out = {"config": args.config, "tokenizer": pre["tokenizer"], "n_states": args.n_states,
+    out = {"config": args.config, "chat_format": args.chat_format, "tokenizer": pre["tokenizer"], "n_states": args.n_states,
            "n_prompts_audited": len(rows), "problems": problems, "passed": not problems, "smoke_cross_check": smoke,
            "input_tokens_by_serializer": {s: [r["input_tokens"] for r in rows if r["serializer"] == s]
                                           for s in sorted({r["serializer"] for r in rows})},
