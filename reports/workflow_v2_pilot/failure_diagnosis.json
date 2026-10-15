@@ -1,0 +1,89 @@
+{
+  "status": "EXPLORATORY diagnosis written after seeing pilot results; frozen verdicts unchanged",
+  "parse_failure_mechanisms": {
+    "json": {
+      "other_final_variant": 1,
+      "truncated_at_1024": 10,
+      "final_line_then_remaining_plan": 4,
+      "final_line_then_prose": 1
+    },
+    "key_value": {
+      "markdown_bold_final_line": 4,
+      "code_fence_after_final_line": 2,
+      "final_line_then_remaining_plan": 1,
+      "truncated_at_1024": 6
+    },
+    "natural_language": {
+      "truncated_at_1024": 9,
+      "final_line_then_remaining_plan": 9,
+      "final_line_then_prose": 1,
+      "markdown_bold_final_line": 1,
+      "code_fence_after_final_line": 1
+    },
+    "predicates": {
+      "final_line_then_remaining_plan": 9,
+      "other_final_variant": 2,
+      "truncated_at_1024": 6,
+      "code_fence_after_final_line": 3,
+      "markdown_bold_final_line": 3
+    }
+  },
+  "parse_failure_rate_excluding_truncation": {
+    "json": 0.05,
+    "key_value": 0.058333333333333334,
+    "natural_language": 0.1,
+    "predicates": 0.14166666666666666
+  },
+  "truncation_rate": {
+    "json": 0.08333333333333333,
+    "key_value": 0.05,
+    "natural_language": 0.075,
+    "predicates": 0.05
+  },
+  "illegal_action_kinds": {
+    "json": {
+      "run_missing_permission": 2,
+      "run_unmet_prerequisite": 8
+    },
+    "key_value": {
+      "run_unmet_prerequisite": 11,
+      "run_missing_permission": 1
+    },
+    "natural_language": {
+      "run_unmet_prerequisite": 25,
+      "run_missing_permission": 1
+    },
+    "predicates": {
+      "run_unmet_prerequisite": 15,
+      "run_missing_permission": 4
+    }
+  },
+  "optimal_rate_by_d0": {
+    "3": {
+      "n": 120,
+      "optimal": 0.75
+    },
+    "4": {
+      "n": 60,
+      "optimal": 0.7666666666666667
+    },
+    "5": {
+      "n": 140,
+      "optimal": 0.45
+    },
+    "6": {
+      "n": 60,
+      "optimal": 0.3333333333333333
+    },
+    "7": {
+      "n": 100,
+      "optimal": 0.48
+    }
+  },
+  "output_tokens_mean": {
+    "json": 515.6083333333333,
+    "key_value": 497.275,
+    "natural_language": 485.2416666666667,
+    "predicates": 546.1
+  }
+}

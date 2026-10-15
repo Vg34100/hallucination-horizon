@@ -1,0 +1,27 @@
+{
+  "run": "results/workflow_v2/pilot/wf2_pilot_qwen14b-2b78db5048",
+  "n_samples": 480,
+  "expected": 480,
+  "uniform": {
+    "load_fingerprint": {
+      "cb0f3a0f482636fb": 480
+    },
+    "sampler": {
+      "per_row_seeded_batch/v2": 480
+    },
+    "batch_size": {
+      "5": 480
+    }
+  },
+  "state_mismatches": 0,
+  "prompt_hash_mismatches": 0,
+  "seed_mismatches": 0,
+  "reparse_mismatches": 0,
+  "rescore_mismatches": 0,
+  "prompts_missing_verbatim_label": 0,
+  "distinct_prompts_per_state": {
+    "4": 24
+  },
+  "problems": [],
+  "pass": true
+}

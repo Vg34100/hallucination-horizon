@@ -1,0 +1,57 @@
+{
+  "n_states": 24,
+  "samples_per_cell": 5,
+  "exact": {
+    "same": 0.578125,
+    "cross": 0.59,
+    "excess": 0.011874999999999998,
+    "excess_ci95": [
+      -0.013888888888888876,
+      0.043125
+    ],
+    "p_one_sided": 0.2097902097902098,
+    "n_states": 24
+  },
+  "quality": {
+    "same": 0.5614583333333334,
+    "cross": 0.5661111111111111,
+    "excess": 0.004652777777777767,
+    "excess_ci95": [
+      -0.022361111111111137,
+      0.03687499999999998
+    ],
+    "p_one_sided": 0.3866133866133866,
+    "n_states": 24
+  },
+  "rates_by_serializer": {
+    "json": {
+      "optimal": 0.6083333333333334,
+      "suboptimal": 0.08333333333333334,
+      "dead_end": 0.09166666666666667,
+      "illegal": 0.08333333333333334,
+      "parse_failure": 0.13333333333333333
+    },
+    "key_value": {
+      "optimal": 0.6083333333333334,
+      "suboptimal": 0.09166666666666667,
+      "dead_end": 0.09166666666666667,
+      "illegal": 0.1,
+      "parse_failure": 0.10833333333333334
+    },
+    "natural_language": {
+      "optimal": 0.525,
+      "suboptimal": 0.05,
+      "dead_end": 0.03333333333333333,
+      "illegal": 0.21666666666666667,
+      "parse_failure": 0.17500000000000002
+    },
+    "predicates": {
+      "optimal": 0.48333333333333334,
+      "suboptimal": 0.1,
+      "dead_end": 0.06666666666666667,
+      "illegal": 0.15833333333333333,
+      "parse_failure": 0.19166666666666668
+    }
+  },
+  "episodes": {}
+}

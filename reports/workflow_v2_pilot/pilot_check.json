@@ -1,0 +1,35 @@
+{
+  "version": "wf_feasibility/v1",
+  "n_states": 24,
+  "samples_per_cell": 5,
+  "all_pass": false,
+  "criteria": {
+    "P1": {
+      "parse_failure_by_format": {
+        "json": 0.13333333333333333,
+        "key_value": 0.10833333333333334,
+        "natural_language": 0.17500000000000002,
+        "predicates": 0.19166666666666668
+      },
+      "pass": false
+    },
+    "P2": {
+      "pooled_optimal": 0.55625,
+      "uniform_legal_baseline": 0.285515873015873,
+      "difference": 0.27073412698412697,
+      "ci95": [
+        0.18174603174603174,
+        0.35138888888888886
+      ],
+      "pass": true
+    },
+    "P3": {
+      "pooled_optimal": 0.55625,
+      "pass": true
+    },
+    "P4": {
+      "truncation_rate": 0.06458333333333334,
+      "pass": false
+    }
+  }
+}
