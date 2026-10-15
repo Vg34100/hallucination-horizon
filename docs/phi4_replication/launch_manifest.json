@@ -1,0 +1,80 @@
+{
+  "purpose": "Launch manifest for the Phi-4 independent-model replication of POC v2. Written BEFORE any Phi-4 output on the poc_v2 bank.",
+  "written_at_utc": "2026-10-15T05:25:40+00:00",
+  "code_commit": "0b712ad0145fb4a3dda6e297d6cfc086bfca9156",
+  "branch": "phase3-replication",
+  "spec": "docs/phi4_replication/EXPERIMENT_SPEC.md",
+  "gate_record": "docs/phi4_replication/COMPATIBILITY_AND_GATE.md",
+  "hashes_sha256": {
+    "configs/phi4/poc_v2_phi4.json": "dcbc6f35a5839af57e20a9e6281af3afc847dcf285dd768c987994b7bbc69a6e",
+    "configs/poc_v2/poc_v2_qwen14b.json": "6678f7b0589865bd058310bdc3824d816ace1d6b83592bdc1cdd8cd9e3e2f89b",
+    "data/state_banks/poc_v2.jsonl": "2ad1bf0176b3eb75f4c56b1dd44515529a94e2cd7f6a94122ce3f701c09a7b93",
+    "data/state_banks/poc_v2.manifest.json": "f5adab152c3b6431cb25eaaca73c22d3307ea59796fdeef7980355108641cdd4",
+    "src/state_interface/models/huggingface.py": "e4a70e3277991ea786477bca42f229bce81c3fe58480a4f53d88595743856067",
+    "src/state_interface/evaluators/matched_state.py": "60ff7265d1fc3ea968c38fde42c2a629945dc3bde8f18b227a8918b590d5b667",
+    "src/state_interface/renderers/frozen_v2.py": "567c03999b27467cf85b53c0cee85b10e455da819c994adbf6b32aec848195b9",
+    "src/state_interface/prompts.py": "f8ec1a2d1ebf7dbdcd3d135d7afad99da5a782fd5233f9ef1af919855a335a74",
+    "src/state_interface/parsing.py": "29ef0609d7e8e53250cc7eae1a9a63aefcc22c13edc8e5aecb2c15ca2c90ba83",
+    "src/state_interface/analysis/run_analysis.py": "f62ad76014dfb9b6bafbddebbd564f3ecf1ee8e7b2826859c4d277670e030109",
+    "src/state_interface/analysis/metrics.py": "72fdf3dce5c8b9fda205c9d3ef748ea6a92f463d79f0d1e5affd8bd9b6e59310",
+    "src/state_interface/cli.py": "6f82dcde62805108a014289e8dd8f74bf81e93c3ffc93a43caee8983d43121f2",
+    "configs/final_competence/gate_v1.json": "84612f3a3a1f9c97d5949735370957b6e6ecc9eac11698fe00a9c79d0a228a31",
+    "data/state_banks/final_competence_v3.jsonl": "7e4df95013b0b4d971900deffdf4099921e4e9dfc0849c2ffd191b5121f7fe6e",
+    "reports/phi4_replication/cross_model.py": "2b191a6ce9f561af634785044885e94961d05bfbdaf45d054aa7ab6b6917fad9",
+    "docs/phi4_replication/EXPERIMENT_SPEC.md": "91553cd0286e321af1c0f4b4013a7cf8e3f02269428677af66843fd0d26531ba"
+  },
+  "experiment_identity_hash": "7361c5581751d18981b2b6505b8c82275fdabbd5fca67004bcb121b4f94d38c1",
+  "expected_run_id": "si_poc_v2_phi4-hf-7361c55817",
+  "expected_run_dir": "results/state_interface/phi4_replication/si_poc_v2_phi4-hf-7361c55817",
+  "design": {
+    "bank": "poc_v2 (200 frozen states, seed 20261007)",
+    "serializers": [
+      "natural_language@v2",
+      "json@v2",
+      "key_value@v2",
+      "predicates@v2"
+    ],
+    "samples_per_cell": 5,
+    "generations": 4000,
+    "prompt_template": "brief_reasoning_final/v1",
+    "parser": "final_line/v1",
+    "seed_formula": "sha256('{seed}|{model_id}|{state}|{serializer}|{sample}')[:8] & 0x7FFFFFFF, seed 20261007, model_id phi-4"
+  },
+  "model": {
+    "repo": "microsoft/phi-4",
+    "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+    "chat_template_sha256": "fe4120415a3858b873955c92ce3a103a95bc97c2cb00b72e62659aaf0f891ee5",
+    "quantization": "bnb_4bit nf4, bf16 compute, double quant",
+    "sampler": "per_row_seeded_batch/v2",
+    "batch_size": 5
+  },
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "top_k": null,
+    "max_new_tokens": 1024
+  },
+  "gates": {
+    "sequential": "si_final_competence_phi4-hf-7e1a4f316a PASSED",
+    "batched": "si_final_competence_phi4_batched-hf-806723955f PASSED"
+  },
+  "analysis": {
+    "primary": "poc_analysis/v4 exact-action excess, state-clustered bootstrap B=2000, one-sided stratified permutation 1000",
+    "replication_criterion": "one-sided p < 0.05 AND 95% CI lower bound > 0",
+    "cross_model": "reports/phi4_replication/cross_model.py (pre-specified; H-axis test)"
+  },
+  "expected_resources": {
+    "gpu_hours": "about 5.8-7 (batched gate: 25.9 s/batch x 800 batches)",
+    "peak_cuda_allocated_gb": "about 9.8-10.5",
+    "approval_threshold_hours": 9.6
+  },
+  "no_interim_look": "only progress counts, errors and memory are checked during the run; no outcome fields",
+  "launch_command": "tmux new-session -d -s phi4_poc 'cd ~/dev/spatial_failure && PYTHONPATH=src ~/dev/vidi/multi-modality/.venv/bin/python -u -m state_interface.cli run --config configs/phi4/poc_v2_phi4.json --provider hf --yes 2>&1 | tee ~/phi4_logs/phi4_poc_<timestamp>.log'",
+  "after_completion": [
+    "chmod -R a-w run dir",
+    "sha256sum run files > docs/phi4_replication/raw_results.SHA256SUMS",
+    "tar archive to ~/phi4_archive/",
+    "analyze into results/state_interface/phi4_replication_analysis/",
+    "run cross_model.py"
+  ]
+}
