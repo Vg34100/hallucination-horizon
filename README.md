@@ -279,6 +279,13 @@ Session summary and status: `docs/research_phase3/SESSION_SUMMARY.md`.
   python -m state_interface.workflow.cli run --config configs/workflow_v1/workflow_fake_smoke.json --provider fake   # pipeline check
   PYTHONPATH=src $HFPY -m state_interface.workflow.cli run --config configs/workflow_v1/workflow_pilot_qwen14b.json --provider hf --yes  # feasibility pilot
   ```
+* **Workflow interface `wf2`** (audit fix: exact action labels in every format; headroom criteria). Design:
+  `docs/workflow_v1/DESIGN_v2_AMENDMENT.md`. Calibration bank: `data/workflow_banks/workflow_calib_v2.jsonl`.
+  ```bash
+  python -m state_interface.workflow.cli feasibility --config configs/workflow_v2/workflow_calib_v2_fake_smoke.json   # F1-F5
+  PYTHONPATH=src $HFPY -m state_interface.workflow.cli run --config configs/workflow_v2/workflow_pilot_v2_qwen14b.json --provider hf --yes  # pilot, ~1 h, needs approval
+  python -m state_interface.workflow.cli pilot-check --run <run> --bank data/workflow_banks/workflow_calib_v2.jsonl                   # P1-P4
+  ```
 * **Mechanism v1** (axis labelling × sign convention × format; frozen before data).
   * Spec: `docs/mechanism_v1/EXPERIMENT_SPEC.md`.
   * Serializers: `*@mech1`.

@@ -125,3 +125,18 @@ tests cover Phi-4 config identity, mechanism serializers and analysis, and the w
 | 3 | mechanism pilot | 0.5 h |
 | 4 | (decision) mechanism main | 3–3.5 h |
 | 5 | workflow gate + main experiment, after a frozen gate | ≈ 2–4 h |
+
+## 8. Update (2026-10-14, 22:45–23:10 PDT): audit and fixes
+
+* **Independent audit:** `docs/reviews/2026-10-14_cross_session_audit.md`. No blockers.
+* **Resolutions:** `docs/reviews/2026-10-14_audit_resolutions.md`.
+* **Workflow:** interface **`wf2`** (exact action labels), with a calibration bank `workflow_calib_v2` that passes
+  the pre-specified design criteria F1–F5 (`docs/workflow_v1/DESIGN_v2_AMENDMENT.md`). The pilot is single-step
+  only and not run.
+* **Mechanism:** pre-data amendment §7 covers wall ordering, power and runtime. Hypotheses, banks and analysis
+  are unchanged; nothing was run.
+* **Phi-4:** still running at 22:59 (390/4000). After it exits, run `bash reports/phi4_replication/finalize.sh`.
+  The script refuses while the run is active. It verifies the run, makes it read-only, checksums and archives it,
+  then runs the frozen analysis, `cross_model.py` and the exploratory mitigation.
+* **Next GPU job (after Phi-4 is finalised; needs approval):** the workflow feasibility pilot, about 55–80 min.
+  See the resolutions doc.
