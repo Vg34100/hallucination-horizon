@@ -12,8 +12,14 @@ same local model repeatedly at that frozen state and compares
 resampling** variation. The scientific and engineering contract is in
 [`AGENTS.md`](AGENTS.md).
 
-> Status (2026-10-14): POC v2 and rollout v1 are complete; Phase 3 (Phi-4 replication, workflow domain,
-> mechanism experiment) is in progress, see below.
+> Status (2026-10-15): POC v2 and rollout v1 are complete.
+> * **Phi-4 replication: NOT replicated.** Excess +0.004 [−0.002, 0.011], against Qwen +0.061.
+> * **Workflow `wf2` pilot: FAIL** (parse failures and truncation; competence fine).
+> * **Mechanism pilot: NO-GO** (one cell over the parse-failure limit).
+> * No main follow-up experiment has been run.
+> * See `docs/research_phase3/PROGRESS_REPORT_2026-10-15.md`.
+>
+> Earlier status (2026-10-14): Phase 3 (Phi-4 replication, workflow domain, mechanism experiment) in progress.
 >
 > Earlier status (2026-10-13): POC v2 (Qwen2.5-14B-Instruct, 4,000 generations) is complete. The results
 > are in `reports/poc_v2/RESULTS_REPORT.md`: they support the hypothesis for this one model and
@@ -283,7 +289,7 @@ Session summary and status: `docs/research_phase3/SESSION_SUMMARY.md`.
   `docs/workflow_v1/DESIGN_v2_AMENDMENT.md`. Calibration bank: `data/workflow_banks/workflow_calib_v2.jsonl`.
   ```bash
   python -m state_interface.workflow.cli feasibility --config configs/workflow_v2/workflow_calib_v2_fake_smoke.json   # F1-F5
-  PYTHONPATH=src $HFPY -m state_interface.workflow.cli run --config configs/workflow_v2/workflow_pilot_v2_qwen14b.json --provider hf --yes  # pilot, ~1 h, needs approval
+  PYTHONPATH=src $HFPY -m state_interface.workflow.cli run --config configs/workflow_v2/workflow_pilot_v2_qwen14b.json --provider hf --yes  # pilot: ran 2026-10-15, FAIL (docs/workflow_v1/PILOT_RESULTS.md)
   python -m state_interface.workflow.cli pilot-check --run <run> --bank data/workflow_banks/workflow_calib_v2.jsonl                   # P1-P4
   ```
 * **Mechanism v1** (axis labelling × sign convention × format; frozen before data).
@@ -291,8 +297,8 @@ Session summary and status: `docs/research_phase3/SESSION_SUMMARY.md`.
   * Serializers: `*@mech1`.
   * Analysis: `src/state_interface/analysis/mechanism.py`.
   ```bash
-  PYTHONPATH=src $HFPY -m state_interface.cli run --config configs/mechanism_v1/mechanism_pilot_qwen14b.json --provider hf --yes  # 320 gens, pilot
-  PYTHONPATH=src $HFPY -m state_interface.cli run --config configs/mechanism_v1/mechanism_v1_qwen14b.json --provider hf --yes     # 1,920 gens, main
+  PYTHONPATH=src $HFPY -m state_interface.cli run --config configs/mechanism_v1/mechanism_pilot_qwen14b.json --provider hf --yes  # 320 gens, pilot: ran 2026-10-15, NO-GO (docs/mechanism_v1/PILOT_RESULTS.md)
+  PYTHONPATH=src $HFPY -m state_interface.cli run --config configs/mechanism_v1/mechanism_v1_qwen14b.json --provider hf --yes     # 1,920 gens, main: NOT run (blocked by pilot go rule)
   ```
 * **Exploratory offline analysis** (format ensembling): plan in `docs/research_phase3/OFFLINE_MITIGATION_PLAN.md`;
   script in `reports/phase3_offline/mitigation.py`.

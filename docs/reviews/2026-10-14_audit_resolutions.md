@@ -71,3 +71,10 @@ job at a time.
 * **If Phi-4 does not replicate,** run the workflow pilot first anyway. Whether the effect generalises across
   domains for the model that shows it is then the most decision-relevant question. The mechanism study becomes
   "what is specific to Qwen".
+
+**Outcome (2026-10-15).** Both pilots ran after Phi-4 was finalised, one at a time, with the criteria unchanged.
+* The workflow pilot **failed** P1 and P4: output format and truncation. Competence was fine.
+* The mechanism pilot returned **NO-GO** on G1: one cell at 0.125 parse failures. G2 passed with 28.
+* Neither main experiment was launched.
+* See `docs/workflow_v1/PILOT_RESULTS.md`, `docs/mechanism_v1/PILOT_RESULTS.md` and
+  `docs/research_phase3/PROGRESS_REPORT_2026-10-15.md`.

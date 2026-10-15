@@ -18,9 +18,10 @@ The row now describes each paper as it is. **The axis-confusion pattern is our o
 (POC v2) and is not supported by prior literature.
 
 **Current status.**
-* (f) Phi-4 passed the frozen gate; its replication is running, with no results yet.
+* (f) **Not replicated (2026-10-15).** Phi-4 excess +0.004 [−0.002, 0.011], p = 0.10, against Qwen +0.061; the paired difference −0.057 [−0.073, −0.040] shows the sensitivity is model-dependent (`docs/phi4_replication/RESULTS_REPORT.md`).
 * (g) The workflow domain now uses interface `wf2` (exact action labels) and a calibration bank that passes the
-  pre-specified headroom criteria (`docs/workflow_v1/DESIGN_v2_AMENDMENT.md`). There is no real-model data.
+  pre-specified headroom criteria (`docs/workflow_v1/DESIGN_v2_AMENDMENT.md`). The 2026-10-15 Qwen pilot **failed** P1/P4 (parse failures 0.11–0.19; truncation 6.5%) while competence passed (`docs/workflow_v1/PILOT_RESULTS.md`).
+* (h) The mechanism pilot returned **NO-GO** under its frozen rule (one cell's parse failures 0.125); the main experiment was not run (`docs/mechanism_v1/PILOT_RESULTS.md`).
 
 **Scope of the claimed contribution (unchanged; restated).** The distinctive contribution is the *measurement*:
 * (b) mechanically certified information equivalence of the observation formats, including the legal-action set;
@@ -66,9 +67,9 @@ TMLR 2026 per the earlier verification (OpenReview sKoazMNH84). The arXiv page i
 | (c) matched-state stochastic baseline and excess-disagreement estimand (cross − same; population value (1/12)Σ‖p_a − p_b‖²) | **done** (POC v2 +0.061; S9 replication +0.068) | τ-bench pass^k (within-condition reliability); FormatSpread (Sclar et al.: spread across formats, no resampling null); UniACE (2605.27898: harness/config sensitivity, rankings reverse; the abstract shows no matched-state resampling null) | **The core distinct element.** No paper found that compares cross-format action distributions against a same-format resampling null at a matched latent state |
 | (d) exact-action vs decision-quality separation (ties are not errors) | **done** | not found in agent-format work | small but real; a reviewer-facing strength |
 | (e) closed-loop link (single-step excess → success) | **done, with a nuance:** the success format effect is significant, but the success-*excess* (S1) is not (p = 0.16) | Wong et al. (episodes only) | the bridge is new; the evidence is mixed and must be reported as such |
-| (f) cross-model validation | **in progress** (Phi-4 gate) | Wong et al. use Phi4-14B too, which gives a *bridge* rather than a threat | needed for any general claim |
-| (g) cross-domain validation (non-spatial) | **prototype** (workflow_env v1) | "Notation Matters" (2605.29676: JSON/TOON/TRON for tool schemas, results and calls on 4 tool benchmarks, 5 open models); the abstract shows no fixed-information certification and no resampling null | adds generality. "Notation Matters" is the **strongest threat for the tool-domain extension**: it already shows format effects in tool-use agents |
-| (h) mechanism: axis binding vs sign convention | **frozen design, not run** | Wong et al. note directionality-from-coordinates difficulty; text-grid spatial-reasoning probes report spatial difficulties of other kinds: frame-of-reference errors relative to an embodied agent (Sidhu & Hockenmaier, 2603.17333); accuracy loss with grid size and on vertical/diagonal orientations (Bai et al., 2510.20198); fragile, weakly used internal spatial representations (An et al., 2603.26323). None of the three is known to report x/y axis confusion as such (corrected 2026-10-14, audit N1) | a controlled factorial with certified equivalence is new as a design. A positive result would be a modest but concrete finding |
+| (f) cross-model validation | **done: NOT replicated** (Phi-4 excess +0.004 [−0.002, 0.011]; model-dependent) | Wong et al. use Phi4-14B too, which gives a *bridge* rather than a threat | needed for any general claim |
+| (g) cross-domain validation (non-spatial) | **pilot failed** on output interface (P1/P4); re-pilot needed | "Notation Matters" (2605.29676: JSON/TOON/TRON for tool schemas, results and calls on 4 tool benchmarks, 5 open models); the abstract shows no fixed-information certification and no resampling null | adds generality. "Notation Matters" is the **strongest threat for the tool-domain extension**: it already shows format effects in tool-use agents |
+| (h) mechanism: axis binding vs sign convention | **pilot NO-GO** (G1); main not run | Wong et al. note directionality-from-coordinates difficulty; text-grid spatial-reasoning probes report spatial difficulties of other kinds: frame-of-reference errors relative to an embodied agent (Sidhu & Hockenmaier, 2603.17333); accuracy loss with grid size and on vertical/diagonal orientations (Bai et al., 2510.20198); fragile, weakly used internal spatial representations (An et al., 2603.26323). None of the three is known to report x/y axis confusion as such (corrected 2026-10-14, audit N1) | a controlled factorial with certified equivalence is new as a design. A positive result would be a modest but concrete finding |
 
 ## 3. Strongest remaining novelty threats
 
@@ -101,7 +102,7 @@ TMLR 2026 per the earlier verification (OpenReview sKoazMNH84). The arXiv page i
 
 ## 4. Is the combination sufficiently distinct?
 
-**For a workshop or short paper: yes**, provided (c) replicates on Phi-4.
+**For a workshop or short paper: yes**, provided (c) replicates on Phi-4. **Update 2026-10-15:** it did not. The workshop framing must be "certified matched-state protocol + model-dependent sensitivity (large in Qwen, near zero in Phi-4)", not a general effect.
 **For a main-track paper:** plausibly, only if at least two of the following hold:
 * (f) replicates;
 * (g) shows the effect in a non-spatial domain with certified equivalence;

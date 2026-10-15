@@ -17,7 +17,7 @@ output (`DESIGN_v2_AMENDMENT.md` §3), and were applied unchanged.
 | item | value |
 |---|---|
 | run | `results/workflow_v2/pilot/wf2_pilot_qwen14b-2b78db5048` (read-only; checksums `reports/workflow_v2_pilot/raw_results.SHA256SUMS`; archive `~/pilot_archive/wf2_pilot_qwen14b-2b78db5048_raw.tar.gz`, with console log) |
-| launch / finish | 2026-10-15 10:17 → 11:16 PDT (3,488 s = **58 min**; budget 90 min); exit code 0; clean tree |
+| launch / finish | 2026-10-15 10:17 → 11:16 PDT (3,488 s = **58 min**; budget 90 min); exit code 0; launched from commit `20a91cf`, clean tree |
 | model | Qwen2.5-14B-Instruct @ `cf98f3b3…`, NF4/bf16, `per_row_seeded_batch/v2` batch 5, T 0.7, top-p 0.95, 1,024 tokens. Load fingerprint `cb0f3a0f482636fb`, identical to frozen POC v2 |
 | design | `workflow_calib_v2` (24 calibration states, sha `d94a8ee3…`) × 4 `wf2` formats × 5 samples = 480 single-step generations; prompt `wf_brief_reasoning_final/v2`; parser `wf_final_line/v1` (strict, no fallback) |
 | integrity | `reports/workflow_v2_pilot/verify_pilot.py` → `verification.json`: **PASS**. 480/480 cells, no provider errors, seeds follow the frozen formula, one fingerprint. 0 state mismatches against the bank; 0 prompt-hash mismatches against prompts rebuilt now; 0 re-parse and 0 re-score mismatches. Every legal-action label appears verbatim in every format's state text; 4 distinct prompts per state |

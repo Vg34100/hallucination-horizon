@@ -120,9 +120,9 @@ tests cover Phi-4 config identity, mechanism serializers and analysis, and the w
 
 | order | job | estimated time |
 |---|---|---|
-| 1 | Phi-4 replication | ≈ 6–7 h, running |
-| 2 | workflow pilot | 0.6–0.8 h |
-| 3 | mechanism pilot | 0.5 h |
+| 1 | Phi-4 replication | done 2026-10-15 (5 h 46 min) |
+| 2 | workflow pilot | done (58 min; FAIL) |
+| 3 | mechanism pilot | done (34 min; NO-GO) |
 | 4 | (decision) mechanism main | 3–3.5 h |
 | 5 | workflow gate + main experiment, after a frozen gate | ≈ 2–4 h |
 
@@ -140,3 +140,21 @@ tests cover Phi-4 config identity, mechanism serializers and analysis, and the w
   then runs the frozen analysis, `cross_model.py` and the exploratory mitigation.
 * **Next GPU job (after Phi-4 is finalised; needs approval):** the workflow feasibility pilot, about 55–80 min.
   See the resolutions doc.
+
+## 9. Update (2026-10-15): Phi-4 finalised; both feasibility pilots run
+
+Full report: `docs/research_phase3/PROGRESS_REPORT_2026-10-15.md`. Reproducibility:
+`docs/research_phase3/REPRODUCIBILITY.md`. Drive text: `docs/research_phase3/DRIVE_UPDATE_2026-10-15.md`.
+
+| experiment | verdict | key numbers |
+|---|---|---|
+| Phi-4 replication (4,000 gens) | **NOT REPLICATED** | excess +0.004 [−0.002, 0.011], p = 0.10; Phi-4 − Qwen −0.057 [−0.073, −0.040]; optimal 0.842 |
+| workflow `wf2` pilot (480 gens, 58 min) | **FAIL** (P1, P4) | parse failures 0.108–0.192; truncation 6.5%; optimal 0.556 vs baseline 0.286 (P2, P3 pass) |
+| mechanism v1 pilot (320 gens, 34 min) | **NO-GO** (G1) | `predicates_yup_bare` parse failures 0.125; G2 28 wrong-axis |
+
+**GPU queue now.** Nothing is running, and nothing is approved. The next decisions are the user's:
+* the workflow re-pilot (prompt v3, 2,048 tokens, fresh calibration bank);
+* the mechanism decision: stop, or amend and re-pilot;
+* optionally, a third model family.
+
+Neither main experiment was launched.
