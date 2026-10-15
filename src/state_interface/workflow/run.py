@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from state_interface.workflow.env import WorkflowState, apply, distances, ground_truth, is_legal
-from state_interface.workflow.render import PARSER_ID, PROMPT_TEMPLATE_ID, SERIALIZERS, parse_final, prompt
+from state_interface.workflow.render import INTERFACES, PARSER_ID, parse_final
 
 RUNNER_VERSION = "wf_runner/v1"
 RULES_VERSION = "wf_episode_rules/v1"
@@ -109,10 +109,12 @@ class RunConfig:
     cap_mult: int = 2
     cap_offset: int = 4
     n_states: int | None = None
+    interface: str = "wf1"  # serializer/prompt version (render.INTERFACES); wf1 identities are unchanged
 
     def identity(self, bank_sha: str) -> dict[str, Any]:
-        return {"runner": RUNNER_VERSION, "rules": RULES_VERSION, "template": PROMPT_TEMPLATE_ID, "parser": PARSER_ID,
-                "serializers": [f"{s}@wf1" for s in self.serializers], "bank_sha256": bank_sha, "seed": self.seed,
+        return {"runner": RUNNER_VERSION, "rules": RULES_VERSION, "template": INTERFACES[self.interface]["template"],
+                "parser": PARSER_ID, "serializers": [f"{s}@{self.interface}" for s in self.serializers],
+                "bank_sha256": bank_sha, "seed": self.seed,
                 "model_id": self.model_id, "samples_per_cell": self.samples_per_cell,
                 "episodes_per_cell": self.episodes_per_cell, "refill": self.refill,
                 "cap": [self.cap_mult, self.cap_offset], "n_states": self.n_states}
@@ -158,7 +160,7 @@ def run(cfg: RunConfig, agent: Agent, out_root: str | Path, provider_meta: Calla
 
     def maker(start_id, ser, s: WorkflowState):
         def make(idx: list[int]) -> list[dict[str, Any]]:
-            text = prompt(s, ser)
+            text = INTERFACES[cfg.interface]["prompt"](s, ser)
             seeds = [pool_seed(cfg.seed, cfg.model_id, start_id, ser, s.state_id(), i) for i in idx]
             outs = agent(s, ser, text, seeds)
             recs = []

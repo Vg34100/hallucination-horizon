@@ -474,3 +474,79 @@ def parse_final(raw: str | None, s: WorkflowState) -> tuple[str | None, str | No
     if m[1] not in all_actions(s):
         return None, "unknown_action"
     return m[1], None
+
+
+# ================================================================================ interface wf2 --
+# Audit finding W1 (docs/reviews/2026-10-14_cross_session_audit.md; docs/workflow_v1/DESIGN_v2_AMENDMENT.md):
+# in wf1 only predicates spelled legal actions differently from the required answer ("legal_action(run, T1)."
+# vs "RUN T1"). In wf2 every format shows each legal action's exact answer string, and the prompt suffix
+# carries a byte-identical action catalogue (as the gridworld's "Available actions: N, S, E, W"). wf1 is
+# unchanged above.
+VERSION_WF2 = "wf2"
+
+
+class NaturalLanguageWF2(NaturalLanguageWF):
+    version = VERSION_WF2
+
+
+class JsonWF2(JsonWF):
+    version = VERSION_WF2
+
+
+class KeyValueWF2(KeyValueWF):
+    version = VERSION_WF2
+
+
+class PredicatesWF2(PredicatesWF):
+    """As predicates@wf1, but legal actions are written with their exact answer label: legal_action("RUN T1")."""
+
+    version = VERSION_WF2
+
+    def render(self, s: WorkflowState) -> str:
+        text = super().render(s)
+        return re.sub(r"legal_action\((run|grant), ([TP]\d+)\)\.", lambda m: f'legal_action("{m[1].upper()} {m[2]}").', text)
+
+    def decode(self, text: str) -> frozenset[Fact]:
+        if re.search(r"legal_action\((run|grant), ", text):
+            raise DecodeError("wf2 predicates must quote the exact action label")
+        wf1 = re.sub(rf'legal_action\("({_ACTION_RE})"\)\.', lambda m: f"legal_action({m[1].split(' ')[0].lower()}, {m[1].split(' ')[1]}).", text)
+        return super().decode(wf1)
+
+
+SERIALIZERS_WF2 = {r.serializer_id: r for r in (NaturalLanguageWF2(), JsonWF2(), KeyValueWF2(), PredicatesWF2())}
+
+PROMPT_TEMPLATE_ID_WF2 = "wf_brief_reasoning_final/v2"
+PROMPT_SUFFIX_WF2 = (
+    "\n\nAvailable actions: {catalogue}\n"
+    "You may reason briefly before answering. The last line of your reply must have exactly this form:\n"
+    "FINAL: <action>\n"
+    "where <action> is one of the available actions, written exactly as listed above."
+)
+
+
+def certify_wf2(s: WorkflowState, serializer_id: str) -> str:
+    r = SERIALIZERS_WF2[serializer_id]
+    text = r.render(s)
+    if r.render(s) != text:
+        raise AssertionError("non-deterministic rendering")
+    decoded, expected = r.decode(text), observation_facts(s)
+    if decoded != expected:
+        raise AssertionError(f"{serializer_id}@wf2: missing {sorted(expected - decoded)} extra {sorted(decoded - expected)}")
+    from state_interface.workflow.env import legal_actions as _legal  # noqa: PLC0415
+
+    missing = [a for a in _legal(s) if a not in text]
+    if missing:
+        raise AssertionError(f"{serializer_id}@wf2: legal action labels not verbatim: {missing}")
+    return text
+
+
+def prompt_wf2(s: WorkflowState, serializer_id: str) -> str:
+    from state_interface.workflow.env import all_actions  # noqa: PLC0415
+
+    return PROMPT_PREFIX + certify_wf2(s, serializer_id) + PROMPT_SUFFIX_WF2.format(catalogue=", ".join(all_actions(s)))
+
+
+INTERFACES = {
+    "wf1": {"serializers": SERIALIZERS, "certify": certify, "prompt": prompt, "template": PROMPT_TEMPLATE_ID},
+    "wf2": {"serializers": SERIALIZERS_WF2, "certify": certify_wf2, "prompt": prompt_wf2, "template": PROMPT_TEMPLATE_ID_WF2},
+}

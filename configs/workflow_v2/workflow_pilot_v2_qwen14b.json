@@ -1,0 +1,66 @@
+{
+  "bank": {
+    "name": "workflow_calib_v2",
+    "path": "data/workflow_banks/workflow_calib_v2.jsonl",
+    "purpose": "CALIBRATION / FEASIBILITY ONLY (wf2) - never paper-evaluation data. Future evaluation banks must exclude it.",
+    "n_states": 24,
+    "base_seed": 20261019,
+    "min_distance": 3,
+    "max_distance": 7,
+    "dead_end_fraction": 0.75,
+    "generator": {
+      "n_tasks": [
+        7,
+        9
+      ],
+      "min_legal": 3,
+      "max_optimal_fraction": 0.34,
+      "credits": [
+        1,
+        4
+      ],
+      "revoke_prob": 0.4
+    },
+    "_generator_note": "setting J_tasks7-9_scarce_revoke0.4_dead0.75: first setting passing F1-F5 on the design-only bank (reports/workflow_v2_design/tuning_log.json)",
+    "exclude_banks": [
+      "data/workflow_banks/workflow_calib_v1.jsonl"
+    ]
+  },
+  "interface": "wf2",
+  "serializers": [
+    "natural_language",
+    "json",
+    "key_value",
+    "predicates"
+  ],
+  "seed": 20261019,
+  "name": "wf2_pilot_qwen14b",
+  "_comment": "FEASIBILITY PILOT (calibration-only bank; NOT paper evidence). Requires F1-F5 PASS on this bank and user approval. Criteria P1-P4: docs/workflow_v1/DESIGN_v2_AMENDMENT.md. Frozen POC v2 model/decoding: Qwen2.5-14B-Instruct NF4/bf16, T 0.7, top-p 0.95, 1024 tokens, per_row_seeded_batch/v2 batch 5. First 12 calibration states x 4 formats x 5 single-step samples + 1 closed-loop episode per cell. Never concurrently with another GPU job.",
+  "samples_per_cell": 5,
+  "episodes_per_cell": 1,
+  "n_states": 12,
+  "output_dir": "results/workflow_v2/pilot",
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_tokens": 1024
+  },
+  "model": {
+    "model_id": "qwen2.5-14b-instruct",
+    "provider": "huggingface",
+    "model": "Qwen/Qwen2.5-14B-Instruct",
+    "hf": {
+      "dtype": "bfloat16",
+      "quantization": "bnb_4bit",
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_compute_dtype": "bfloat16",
+      "bnb_4bit_use_double_quant": true,
+      "device_map": "cuda",
+      "chat_template": "require",
+      "local_files_only": true,
+      "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+      "sampler": "per_row_seeded_batch/v2",
+      "batch_size": 5
+    }
+  }
+}

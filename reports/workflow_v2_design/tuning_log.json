@@ -1,0 +1,672 @@
+{
+  "design_seed": 7001,
+  "candidates": [
+    {
+      "name": "A_wf1_min_legal3",
+      "settings": {
+        "min_legal": 3
+      },
+      "all_pass": false,
+      "seconds": 0.8,
+      "criteria": {
+        "F1": {
+          "value": 0.5291666666666667,
+          "threshold": 0.35,
+          "pass": false
+        },
+        "F2": {
+          "value": 0.6812680844907407,
+          "threshold": 0.4,
+          "pass": false
+        },
+        "F3": {
+          "min_legal": 3,
+          "distinct_d0": 5,
+          "dead_end_share": 0.5,
+          "pass": true
+        },
+        "F4": {
+          "ground_truth_matches_independent_solver": true,
+          "all_renderings_certify": true,
+          "wrapper_byte_identical": true,
+          "legal_labels_verbatim_in_every_format": true,
+          "pass": true
+        },
+        "F5": {
+          "max_prompt_chars": 2408,
+          "threshold": 4000,
+          "pass": true
+        }
+      },
+      "descriptive": {
+        "uniform_catalogue_optimal": 0.22144510582010582,
+        "random_catalogue_success": 0.05616589439274015,
+        "mean_legal": 3.625,
+        "d0_counts": {
+          "3": 5,
+          "4": 4,
+          "5": 8,
+          "6": 4,
+          "7": 3
+        },
+        "tied_optimal_share": 0.75
+      },
+      "rejections": {
+        "unsolvable": 14,
+        "too_few_legal": 9,
+        "distance_out_of_range": 22,
+        "no_wrong_choice": 5,
+        "stratum_full": 4
+      }
+    },
+    {
+      "name": "B_tasks6-8_legal3_opt0.5",
+      "settings": {
+        "n_tasks": [
+          6,
+          8
+        ],
+        "min_legal": 3,
+        "max_optimal_fraction": 0.5
+      },
+      "all_pass": false,
+      "seconds": 1.5,
+      "criteria": {
+        "F1": {
+          "value": 0.41875,
+          "threshold": 0.35,
+          "pass": false
+        },
+        "F2": {
+          "value": 0.6306535699603362,
+          "threshold": 0.4,
+          "pass": false
+        },
+        "F3": {
+          "min_legal": 3,
+          "distinct_d0": 5,
+          "dead_end_share": 0.5,
+          "pass": true
+        },
+        "F4": {
+          "ground_truth_matches_independent_solver": true,
+          "all_renderings_certify": true,
+          "wrapper_byte_identical": true,
+          "legal_labels_verbatim_in_every_format": true,
+          "pass": true
+        },
+        "F5": {
+          "max_prompt_chars": 2534,
+          "threshold": 4000,
+          "pass": true
+        }
+      },
+      "descriptive": {
+        "uniform_catalogue_optimal": 0.17728324915824917,
+        "random_catalogue_success": 0.046360894330291134,
+        "mean_legal": 3.9583333333333335,
+        "d0_counts": {
+          "3": 6,
+          "4": 9,
+          "5": 6,
+          "6": 1,
+          "7": 2
+        },
+        "tied_optimal_share": 0.6666666666666666
+      },
+      "rejections": {
+        "unsolvable": 50,
+        "optimal_fraction_too_high": 23,
+        "distance_out_of_range": 43,
+        "too_few_legal": 27,
+        "no_wrong_choice": 1,
+        "stratum_full": 15
+      }
+    },
+    {
+      "name": "C_tasks7-9_legal3_opt0.34",
+      "settings": {
+        "n_tasks": [
+          7,
+          9
+        ],
+        "min_legal": 3,
+        "max_optimal_fraction": 0.34
+      },
+      "all_pass": false,
+      "seconds": 2.5,
+      "criteria": {
+        "F1": {
+          "value": 0.3090277777777778,
+          "threshold": 0.35,
+          "pass": true
+        },
+        "F2": {
+          "value": 0.589538662594605,
+          "threshold": 0.4,
+          "pass": false
+        },
+        "F3": {
+          "min_legal": 3,
+          "distinct_d0": 4,
+          "dead_end_share": 0.5,
+          "pass": true
+        },
+        "F4": {
+          "ground_truth_matches_independent_solver": true,
+          "all_renderings_certify": true,
+          "wrapper_byte_identical": true,
+          "legal_labels_verbatim_in_every_format": true,
+          "pass": true
+        },
+        "F5": {
+          "max_prompt_chars": 2692,
+          "threshold": 4000,
+          "pass": true
+        }
+      },
+      "descriptive": {
+        "uniform_catalogue_optimal": 0.10822811447811448,
+        "random_catalogue_success": 0.03171760093601393,
+        "mean_legal": 3.6666666666666665,
+        "d0_counts": {
+          "3": 6,
+          "4": 9,
+          "5": 6,
+          "7": 3
+        },
+        "tied_optimal_share": 0.125
+      },
+      "rejections": {
+        "too_few_legal": 40,
+        "optimal_fraction_too_high": 82,
+        "unsolvable": 78,
+        "distance_out_of_range": 79,
+        "no_wrong_choice": 5,
+        "stratum_full": 30
+      }
+    },
+    {
+      "name": "D_tasks7-9_legal3_opt0.34_goals2",
+      "settings": {
+        "n_tasks": [
+          7,
+          9
+        ],
+        "min_legal": 3,
+        "max_optimal_fraction": 0.34,
+        "goal_choices": [
+          1,
+          2,
+          2
+        ]
+      },
+      "all_pass": false,
+      "seconds": 3.4,
+      "criteria": {
+        "F1": {
+          "value": 0.30277777777777776,
+          "threshold": 0.35,
+          "pass": true
+        },
+        "F2": {
+          "value": 0.6087573196557073,
+          "threshold": 0.4,
+          "pass": false
+        },
+        "F3": {
+          "min_legal": 3,
+          "distinct_d0": 5,
+          "dead_end_share": 0.5,
+          "pass": true
+        },
+        "F4": {
+          "ground_truth_matches_independent_solver": true,
+          "all_renderings_certify": true,
+          "wrapper_byte_identical": true,
+          "legal_labels_verbatim_in_every_format": true,
+          "pass": true
+        },
+        "F5": {
+          "max_prompt_chars": 2678,
+          "threshold": 4000,
+          "pass": true
+        }
+      },
+      "descriptive": {
+        "uniform_catalogue_optimal": 0.10286195286195286,
+        "random_catalogue_success": 0.02512675986859928,
+        "mean_legal": 3.7083333333333335,
+        "d0_counts": {
+          "3": 6,
+          "4": 8,
+          "5": 6,
+          "6": 3,
+          "7": 1
+        },
+        "tied_optimal_share": 0.08333333333333333
+      },
+      "rejections": {
+        "too_few_legal": 42,
+        "optimal_fraction_too_high": 95,
+        "unsolvable": 103,
+        "distance_out_of_range": 87,
+        "no_wrong_choice": 9,
+        "stratum_full": 6
+      }
+    },
+    {
+      "name": "E_tasks7-9_legal3_opt0.34_scarce",
+      "settings": {
+        "n_tasks": [
+          7,
+          9
+        ],
+        "min_legal": 3,
+        "max_optimal_fraction": 0.34,
+        "credits": [
+          2,
+          5
+        ],
+        "revoke_prob": 0.35
+      },
+      "all_pass": false,
+      "seconds": 3.2,
+      "criteria": {
+        "F1": {
+          "value": 0.2974206349206349,
+          "threshold": 0.35,
+          "pass": true
+        },
+        "F2": {
+          "value": 0.4948223441344416,
+          "threshold": 0.4,
+          "pass": false
+        },
+        "F3": {
+          "min_legal": 3,
+          "distinct_d0": 5,
+          "dead_end_share": 0.5,
+          "pass": true
+        },
+        "F4": {
+          "ground_truth_matches_independent_solver": true,
+          "all_renderings_certify": true,
+          "wrapper_byte_identical": true,
+          "legal_labels_verbatim_in_every_format": true,
+          "pass": true
+        },
+        "F5": {
+          "max_prompt_chars": 2686,
+          "threshold": 4000,
+          "pass": true
+        }
+      },
+      "descriptive": {
+        "uniform_catalogue_optimal": 0.11186868686868687,
+        "random_catalogue_success": 0.03087458229098988,
+        "mean_legal": 4.166666666666667,
+        "d0_counts": {
+          "3": 8,
+          "4": 9,
+          "5": 1,
+          "6": 4,
+          "7": 2
+        },
+        "tied_optimal_share": 0.20833333333333334
+      },
+      "rejections": {
+        "distance_out_of_range": 50,
+        "unsolvable": 39,
+        "optimal_fraction_too_high": 48,
+        "too_few_legal": 23,
+        "no_wrong_choice": 1,
+        "stratum_full": 10
+      }
+    },
+    {
+      "name": "F_tasks7-9_legal4_opt0.5",
+      "settings": {
+        "n_tasks": [
+          7,
+          9
+        ],
+        "min_legal": 4,
+        "max_optimal_fraction": 0.5
+      },
+      "all_pass": false,
+      "seconds": 2.5,
+      "criteria": {
+        "F1": {
+          "value": 0.40069444444444446,
+          "threshold": 0.35,
+          "pass": false
+        },
+        "F2": {
+          "value": 0.6310191062644676,
+          "threshold": 0.4,
+          "pass": false
+        },
+        "F3": {
+          "min_legal": 4,
+          "distinct_d0": 5,
+          "dead_end_share": 0.5,
+          "pass": true
+        },
+        "F4": {
+          "ground_truth_matches_independent_solver": true,
+          "all_renderings_certify": true,
+          "wrapper_byte_identical": true,
+          "legal_labels_verbatim_in_every_format": true,
+          "pass": true
+        },
+        "F5": {
+          "max_prompt_chars": 2692,
+          "threshold": 4000,
+          "pass": true
+        }
+      },
+      "descriptive": {
+        "uniform_catalogue_optimal": 0.16752946127946128,
+        "random_catalogue_success": 0.04561301235276419,
+        "mean_legal": 4.5,
+        "d0_counts": {
+          "3": 8,
+          "4": 9,
+          "5": 1,
+          "6": 4,
+          "7": 2
+        },
+        "tied_optimal_share": 0.7916666666666666
+      },
+      "rejections": {
+        "too_few_legal": 67,
+        "optimal_fraction_too_high": 5,
+        "unsolvable": 61,
+        "distance_out_of_range": 54,
+        "stratum_full": 19
+      }
+    },
+    {
+      "name": "G_tasks8-10_goal1_opt0.34",
+      "settings": {
+        "n_tasks": [
+          8,
+          10
+        ],
+        "min_legal": 3,
+        "max_optimal_fraction": 0.34,
+        "goal_choices": [
+          1
+        ]
+      },
+      "all_pass": false,
+      "seconds": 7.1,
+      "criteria": {
+        "F1": {
+          "value": 0.27499999999999997,
+          "threshold": 0.35,
+          "pass": true
+        },
+        "F2": {
+          "value": 0.5568409275264184,
+          "threshold": 0.4,
+          "pass": false
+        },
+        "F3": {
+          "min_legal": 3,
+          "distinct_d0": 4,
+          "dead_end_share": 0.5,
+          "pass": true
+        },
+        "F4": {
+          "ground_truth_matches_independent_solver": true,
+          "all_renderings_certify": true,
+          "wrapper_byte_identical": true,
+          "legal_labels_verbatim_in_every_format": true,
+          "pass": true
+        },
+        "F5": {
+          "max_prompt_chars": 2831,
+          "threshold": 4000,
+          "pass": true
+        }
+      },
+      "descriptive": {
+        "uniform_catalogue_optimal": 0.09759129759129759,
+        "random_catalogue_success": 0.019157820412145317,
+        "mean_legal": 4.166666666666667,
+        "d0_counts": {
+          "3": 6,
+          "4": 8,
+          "5": 5,
+          "6": 5
+        },
+        "tied_optimal_share": 0.125
+      },
+      "rejections": {
+        "unsolvable": 106,
+        "distance_out_of_range": 166,
+        "optimal_fraction_too_high": 91,
+        "too_few_legal": 50,
+        "stratum_full": 54,
+        "no_wrong_choice": 5
+      }
+    },
+    {
+      "name": "H_G+scarce_revoke0.4",
+      "settings": {
+        "n_tasks": [
+          8,
+          10
+        ],
+        "min_legal": 3,
+        "max_optimal_fraction": 0.34,
+        "goal_choices": [
+          1
+        ],
+        "credits": [
+          1,
+          4
+        ],
+        "revoke_prob": 0.4
+      },
+      "all_pass": false,
+      "seconds": 3.0,
+      "criteria": {
+        "F1": {
+          "value": 0.2763888888888889,
+          "threshold": 0.35,
+          "pass": true
+        },
+        "F2": {
+          "value": 0.5564544349832045,
+          "threshold": 0.4,
+          "pass": false
+        },
+        "F3": {
+          "min_legal": 3,
+          "distinct_d0": 5,
+          "dead_end_share": 0.5,
+          "pass": true
+        },
+        "F4": {
+          "ground_truth_matches_independent_solver": true,
+          "all_renderings_certify": true,
+          "wrapper_byte_identical": true,
+          "legal_labels_verbatim_in_every_format": true,
+          "pass": true
+        },
+        "F5": {
+          "max_prompt_chars": 2840,
+          "threshold": 4000,
+          "pass": true
+        }
+      },
+      "descriptive": {
+        "uniform_catalogue_optimal": 0.09265248640248641,
+        "random_catalogue_success": 0.027304232059000004,
+        "mean_legal": 3.875,
+        "d0_counts": {
+          "3": 12,
+          "4": 1,
+          "5": 5,
+          "6": 4,
+          "7": 2
+        },
+        "tied_optimal_share": 0.041666666666666664
+      },
+      "rejections": {
+        "unsolvable": 49,
+        "distance_out_of_range": 51,
+        "optimal_fraction_too_high": 23,
+        "no_wrong_choice": 1,
+        "too_few_legal": 14,
+        "stratum_full": 6
+      }
+    },
+    {
+      "name": "I_H+dead0.75",
+      "settings": {
+        "n_tasks": [
+          8,
+          10
+        ],
+        "min_legal": 3,
+        "max_optimal_fraction": 0.34,
+        "goal_choices": [
+          1
+        ],
+        "credits": [
+          1,
+          4
+        ],
+        "revoke_prob": 0.4,
+        "dead_end_fraction": 0.75
+      },
+      "all_pass": false,
+      "seconds": 3.4,
+      "criteria": {
+        "F1": {
+          "value": 0.29027777777777775,
+          "threshold": 0.35,
+          "pass": true
+        },
+        "F2": {
+          "value": 0.43041671108902274,
+          "threshold": 0.4,
+          "pass": false
+        },
+        "F3": {
+          "min_legal": 3,
+          "distinct_d0": 5,
+          "dead_end_share": 0.75,
+          "pass": true
+        },
+        "F4": {
+          "ground_truth_matches_independent_solver": true,
+          "all_renderings_certify": true,
+          "wrapper_byte_identical": true,
+          "legal_labels_verbatim_in_every_format": true,
+          "pass": true
+        },
+        "F5": {
+          "max_prompt_chars": 2840,
+          "threshold": 4000,
+          "pass": true
+        }
+      },
+      "descriptive": {
+        "uniform_catalogue_optimal": 0.09258935508935509,
+        "random_catalogue_success": 0.02275486832494371,
+        "mean_legal": 3.7083333333333335,
+        "d0_counts": {
+          "3": 10,
+          "4": 3,
+          "5": 5,
+          "6": 3,
+          "7": 3
+        },
+        "tied_optimal_share": 0.041666666666666664
+      },
+      "rejections": {
+        "unsolvable": 86,
+        "distance_out_of_range": 83,
+        "optimal_fraction_too_high": 42,
+        "no_wrong_choice": 3,
+        "too_few_legal": 29,
+        "stratum_full": 21
+      }
+    },
+    {
+      "name": "J_tasks7-9_scarce_revoke0.4_dead0.75",
+      "settings": {
+        "n_tasks": [
+          7,
+          9
+        ],
+        "min_legal": 3,
+        "max_optimal_fraction": 0.34,
+        "credits": [
+          1,
+          4
+        ],
+        "revoke_prob": 0.4,
+        "dead_end_fraction": 0.75
+      },
+      "all_pass": true,
+      "seconds": 2.9,
+      "criteria": {
+        "F1": {
+          "value": 0.2923611111111111,
+          "threshold": 0.35,
+          "pass": true
+        },
+        "F2": {
+          "value": 0.39641476135083353,
+          "threshold": 0.4,
+          "pass": true
+        },
+        "F3": {
+          "min_legal": 3,
+          "distinct_d0": 5,
+          "dead_end_share": 0.75,
+          "pass": true
+        },
+        "F4": {
+          "ground_truth_matches_independent_solver": true,
+          "all_renderings_certify": true,
+          "wrapper_byte_identical": true,
+          "legal_labels_verbatim_in_every_format": true,
+          "pass": true
+        },
+        "F5": {
+          "max_prompt_chars": 2692,
+          "threshold": 4000,
+          "pass": true
+        }
+      },
+      "descriptive": {
+        "uniform_catalogue_optimal": 0.09917929292929294,
+        "random_catalogue_success": 0.024314990683760234,
+        "mean_legal": 3.6666666666666665,
+        "d0_counts": {
+          "3": 7,
+          "4": 7,
+          "5": 5,
+          "6": 3,
+          "7": 2
+        },
+        "tied_optimal_share": 0.041666666666666664
+      },
+      "rejections": {
+        "distance_out_of_range": 79,
+        "unsolvable": 127,
+        "optimal_fraction_too_high": 79,
+        "too_few_legal": 37,
+        "no_wrong_choice": 4,
+        "stratum_full": 21
+      }
+    }
+  ]
+}

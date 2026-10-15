@@ -244,6 +244,15 @@ class GeneratorConfig:
     dead_end_fraction: float = 0.5  # target share of states with >= 1 legal dead-end action
     max_attempts: int = 200000
     exclude_hashes: frozenset[str] = frozenset()
+    # Generator knobs added for the wf2 calibration banks (docs/workflow_v1/DESIGN_v2_AMENDMENT.md). The defaults
+    # reproduce the wf1 generator exactly (same RNG call sequence, same banks).
+    dep_choices: tuple[int, ...] = (0, 1, 1, 2)  # number of prerequisites, drawn uniformly from this list
+    perm_prob: float = 0.55  # P(task requires a permission)
+    revoke_prob: float = 0.25  # P(task revokes a permission)
+    goal_choices: tuple[int, ...] = (1, 1, 2)  # number of goal tasks (among sink tasks)
+    held_prob: float = 0.25  # P(permission initially held)
+    credits: tuple[int, int] = (1, 6)
+    max_optimal_fraction: float = 1.0  # reject states where |optimal| / |legal| exceeds this (1.0: off)
 
 
 def _random_spec(rng: random.Random, cfg: GeneratorConfig) -> WorkflowState:
@@ -256,15 +265,15 @@ def _random_spec(rng: random.Random, cfg: GeneratorConfig) -> WorkflowState:
     tasks = []
     for name in names:
         earlier = order[: order.index(name)]
-        deps = tuple(sorted(rng.sample(earlier, min(len(earlier), rng.choice([0, 1, 1, 2]))), key=_natural))
-        perm = rng.choice(perms) if rng.random() < 0.55 else None
-        revokes = (rng.choice(perms),) if rng.random() < 0.25 else ()
+        deps = tuple(sorted(rng.sample(earlier, min(len(earlier), rng.choice(list(cfg.dep_choices)))), key=_natural))
+        perm = rng.choice(perms) if rng.random() < cfg.perm_prob else None
+        revokes = (rng.choice(perms),) if rng.random() < cfg.revoke_prob else ()
         tasks.append(Task(name, deps, perm, revokes))
     costs = tuple((p, rng.randint(1, 3)) for p in perms)
     sinks = [t for t in names if not any(t in x.deps for x in tasks)]
-    goal = tuple(sorted(rng.sample(sinks, min(len(sinks), rng.choice([1, 1, 2]))), key=_natural))
-    held = frozenset(p for p in perms if rng.random() < 0.25)
-    credits = rng.randint(1, 6)
+    goal = tuple(sorted(rng.sample(sinks, min(len(sinks), rng.choice(list(cfg.goal_choices)))), key=_natural))
+    held = frozenset(p for p in perms if rng.random() < cfg.held_prob)
+    credits = rng.randint(*cfg.credits)
     return WorkflowState(tuple(tasks), costs, goal, frozenset(), held, credits)
 
 
@@ -292,6 +301,8 @@ def generate_bank(cfg: GeneratorConfig) -> tuple[list[dict[str, Any]], dict[str,
             reason = "too_few_legal"
         elif len(gt.optimal_actions) == len(gt.legal_actions):
             reason = "no_wrong_choice"
+        elif len(gt.optimal_actions) / len(gt.legal_actions) > cfg.max_optimal_fraction:
+            reason = "optimal_fraction_too_high"
         elif quota[bool(gt.dead_end_actions)] == 0:
             reason = "stratum_full"
         if reason:
