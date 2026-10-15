@@ -6,6 +6,31 @@ This updates `docs/rollout_v1/PAPER_STRATEGY.md`, which stays authoritative for 
 2026-10-14 (Wong et al.: full HTML, first 100k characters). If a paper did not turn up in a search, that is
 recorded as "not found by our searches", never as "does not exist".
 
+## Corrections and status (2026-10-14, after the independent audit)
+
+**Corrected (audit N1).** Row (h) previously said that three grid spatial-reasoning papers "report axis and
+heading confusions". Their texts do not support that:
+* 2510.20198 reports orientation difficulty (vertical/diagonal word search; locating centre lines).
+* 2603.26323 reports fragile spatial representations.
+* 2603.17333 reports frame-of-reference difficulty.
+
+The row now describes each paper as it is. **The axis-confusion pattern is our own exploratory observation**
+(POC v2) and is not supported by prior literature.
+
+**Current status.**
+* (f) Phi-4 passed the frozen gate; its replication is running, with no results yet.
+* (g) The workflow domain now uses interface `wf2` (exact action labels) and a calibration bank that passes the
+  pre-specified headroom criteria (`docs/workflow_v1/DESIGN_v2_AMENDMENT.md`). There is no real-model data.
+
+**Scope of the claimed contribution (unchanged; restated).** The distinctive contribution is the *measurement*:
+* (b) mechanically certified information equivalence of the observation formats, including the legal-action set;
+* (c) matched-state excess disagreement: cross-format minus same-format action disagreement, at a fixed decision
+  state, beyond the agent's own stochastic resampling;
+* (d) separate exact-action and decision-quality versions.
+
+Everything else is either an application of this protocol (closed-loop, cross-model, cross-domain) or
+established prior work: format effects on success (Wong et al.) and on tool use (*Notation Matters*).
+
 ## 1. The closest work: Wong, Plaat, Bäck, van Stein, Kononova
 
 *State Design Matters: How Representations Shape Dynamic Reasoning in Large Language Models.* arXiv:2602.15858.
@@ -43,7 +68,7 @@ TMLR 2026 per the earlier verification (OpenReview sKoazMNH84). The arXiv page i
 | (e) closed-loop link (single-step excess → success) | **done, with a nuance:** the success format effect is significant, but the success-*excess* (S1) is not (p = 0.16) | Wong et al. (episodes only) | the bridge is new; the evidence is mixed and must be reported as such |
 | (f) cross-model validation | **in progress** (Phi-4 gate) | Wong et al. use Phi4-14B too, which gives a *bridge* rather than a threat | needed for any general claim |
 | (g) cross-domain validation (non-spatial) | **prototype** (workflow_env v1) | "Notation Matters" (2605.29676: JSON/TOON/TRON for tool schemas, results and calls on 4 tool benchmarks, 5 open models); the abstract shows no fixed-information certification and no resampling null | adds generality. "Notation Matters" is the **strongest threat for the tool-domain extension**: it already shows format effects in tool-use agents |
-| (h) mechanism: axis binding vs sign convention | **frozen design, not run** | Wong et al. note directionality-from-coordinates difficulty; grid spatial-reasoning probes (2603.17333; 2510.20198; 2603.26323) report axis and heading confusions | a controlled factorial with certified equivalence is new as a design. A positive result would be a modest but concrete finding |
+| (h) mechanism: axis binding vs sign convention | **frozen design, not run** | Wong et al. note directionality-from-coordinates difficulty; text-grid spatial-reasoning probes report spatial difficulties of other kinds: frame-of-reference errors relative to an embodied agent (Sidhu & Hockenmaier, 2603.17333); accuracy loss with grid size and on vertical/diagonal orientations (Bai et al., 2510.20198); fragile, weakly used internal spatial representations (An et al., 2603.26323). None of the three is known to report x/y axis confusion as such (corrected 2026-10-14, audit N1) | a controlled factorial with certified equivalence is new as a design. A positive result would be a modest but concrete finding |
 
 ## 3. Strongest remaining novelty threats
 
@@ -102,9 +127,9 @@ Only claims backed by collected results may be added.
 * Wong et al.: <https://arxiv.org/abs/2602.15858>, <https://arxiv.org/html/2602.15858>
 * Notation Matters: <https://arxiv.org/abs/2605.29676>
 * UniACE: <https://arxiv.org/abs/2605.27898>
-* Grid Spatial Understanding: <https://arxiv.org/abs/2603.17333>
-* Stuck in the Matrix: <https://arxiv.org/abs/2510.20198>
-* Computational primitives of spatial reasoning: <https://arxiv.org/abs/2603.26323>
+* Sidhu & Hockenmaier, *Grid Spatial Understanding* (GSU dataset): <https://arxiv.org/abs/2603.17333>
+* Bai, Cohen, Koss & Lichtenbaum, *Stuck in the Matrix: Probing Spatial Reasoning in LLMs*: <https://arxiv.org/abs/2510.20198>
+* An et al., *From Human Cognition to Neural Activations: Probing the Computational Primitives of Spatial Reasoning in LLMs*: <https://arxiv.org/abs/2603.26323>
 * ToolSandbox: <https://arxiv.org/abs/2408.04682>
 * τ-bench (via the Sierra blog)
 * AppWorld (ACL 2024)
