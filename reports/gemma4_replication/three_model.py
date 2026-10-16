@@ -14,6 +14,7 @@ T3 optimal / illegal / parse-failure rate per model x format; format gap D_m = m
 T4 decision-quality excess and well-formed-only excess per model
 T5 excess and optimal rate by difficulty class (direct/detour) and tie status, per model; detour - direct excess
 T6 EXPLORATORY: within-model state-level Spearman(mean optimal rate, excess); across models only the 3 points
+T8 ranking by format: per model pair x format optimal-rate difference; reversal = opposite-sign CIs excluding 0
 T7 H-axis for every model: on unique vertical-optimal states, the (mean structured - NL) wrong-axis share among
    parsed actions, with the horizontal control
 
@@ -201,6 +202,18 @@ def main() -> None:
             vals = [diff([s]) for s in ss]
             row[label]["ci_lower_one_sided_95"] = sorted(_nanmean([vals[i] for i in ix]) for ix in draws(len(ss)))[int(0.05 * (B - 1))]
         res["T7_H_axis"][m] = row
+    # T8 (added 2026-10-16 BEFORE any Gemma evaluation output; spec §6): evaluation consequence. For every model
+    # pair and format, the optimal-rate difference with a state-bootstrap CI. A ranking reversal is declared when
+    # two formats give differences of opposite sign whose 95% CIs both exclude 0.
+    t8 = {}
+    for x, y in itertools.combinations(names, 2):
+        per_f = {f: boot(lambda ss, f=f, x=x, y=y: mean(rate(cells[x][s], f, "optimal") - rate(cells[y][s], f, "optimal") for s in ss))
+                 for f in fmts}
+        pos = [f for f, v in per_f.items() if v["ci95"][0] > 0]
+        neg = [f for f, v in per_f.items() if v["ci95"][1] < 0]
+        t8[f"{x}_minus_{y}"] = {"by_format": per_f, "formats_x_better": pos, "formats_y_better": neg,
+                                "ranking_reversal": bool(pos and neg)}
+    res["T8_ranking_by_format_optimal_rate"] = t8
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(res, indent=2) + "\n")
     print(json.dumps({k: v for k, v in res.items() if k.startswith("T1")}, indent=2)[:4000])

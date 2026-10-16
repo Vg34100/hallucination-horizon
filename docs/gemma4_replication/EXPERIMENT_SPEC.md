@@ -124,6 +124,7 @@ B = 2000, resampling states jointly for all models.
 | T4 | decision-quality excess and well-formed-only excess per model: do the effects survive legality and parse quality? | secondary |
 | T5 | difficulty: excess and optimal rate per model on direct vs detour and unique vs tied states; the excess difference detour − direct per model | descriptive |
 | T6 | competence vs sensitivity: per model (state-level), the Spearman correlation between a state's mean optimal rate and its excess contribution. **Across models (3 points) nothing is inferred**: the three (competence, excess) pairs are shown only | exploratory |
+| T8 | **evaluation consequence** (added 2026-10-16, before any Gemma evaluation output): for each model pair and format, the optimal-rate difference with a state-bootstrap CI. A *ranking reversal* is declared if two formats give differences of opposite sign whose 95% CIs both exclude 0, i.e. single-format evaluation would rank the models differently depending on the format | secondary |
 | T7 | H-axis (structured − NL wrong-axis share on vertical-optimal unique states), with the horizontal control, for Gemma: the same test as for Phi-4 | secondary |
 
 **Interpretation limits (fixed now).**
