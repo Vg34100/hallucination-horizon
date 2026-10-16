@@ -1,0 +1,208 @@
+{
+  "status": "EXPLORATORY / CALIBRATION PILOT - feasibility only; does not test H1-H3",
+  "run": "results/state_interface/mechanism_v2_pilot/si_mech_v2_pilot_qwen14b-hf-dc10bda06f",
+  "n_generations": 320,
+  "statuses_ok": 320,
+  "G1_parse_failure_le_0.10_every_cell": true,
+  "G2_predicates_vertical_wrong_axis_count": 42,
+  "G2_pass": true,
+  "G3_truncation_le_0.05_every_cell": true,
+  "G4_projected_main_hours": 3.6,
+  "G4_pass": true,
+  "mean_batch_latency_s": 32.9,
+  "GO": true,
+  "cells": {
+    "natural_language_ydown_bare": {
+      "n": 40,
+      "status_ok": 40,
+      "parse_failure_rate": 0,
+      "truncation_rate": 0,
+      "format_failure_rate": 0,
+      "parse_failure_rate_at_1024_counterfactual": 0,
+      "optimal_rate": 0.6,
+      "illegal_rate": 0.1,
+      "input_tokens_mean": 309.25,
+      "output_tokens_mean": 385.225,
+      "vertical_optimal": {
+        "n": 20,
+        "wrong_axis_count": 8,
+        "wrong_sign_count": 4,
+        "parse_failures": 0
+      },
+      "horizontal_optimal": {
+        "n": 20,
+        "wrong_axis_count": 2,
+        "wrong_sign_count": 2,
+        "parse_failures": 0
+      }
+    },
+    "natural_language_ydown_labelled": {
+      "n": 40,
+      "status_ok": 40,
+      "parse_failure_rate": 0,
+      "truncation_rate": 0,
+      "format_failure_rate": 0,
+      "parse_failure_rate_at_1024_counterfactual": 0.025,
+      "optimal_rate": 0.55,
+      "illegal_rate": 0.125,
+      "input_tokens_mean": 332.125,
+      "output_tokens_mean": 404.75,
+      "vertical_optimal": {
+        "n": 20,
+        "wrong_axis_count": 7,
+        "wrong_sign_count": 3,
+        "parse_failures": 0
+      },
+      "horizontal_optimal": {
+        "n": 20,
+        "wrong_axis_count": 3,
+        "wrong_sign_count": 5,
+        "parse_failures": 0
+      }
+    },
+    "natural_language_yup_bare": {
+      "n": 40,
+      "status_ok": 40,
+      "parse_failure_rate": 0,
+      "truncation_rate": 0,
+      "format_failure_rate": 0,
+      "parse_failure_rate_at_1024_counterfactual": 0.025,
+      "optimal_rate": 0.475,
+      "illegal_rate": 0.05,
+      "input_tokens_mean": 309.25,
+      "output_tokens_mean": 376.6,
+      "vertical_optimal": {
+        "n": 20,
+        "wrong_axis_count": 8,
+        "wrong_sign_count": 3,
+        "parse_failures": 0
+      },
+      "horizontal_optimal": {
+        "n": 20,
+        "wrong_axis_count": 0,
+        "wrong_sign_count": 10,
+        "parse_failures": 0
+      }
+    },
+    "natural_language_yup_labelled": {
+      "n": 40,
+      "status_ok": 40,
+      "parse_failure_rate": 0,
+      "truncation_rate": 0,
+      "format_failure_rate": 0,
+      "parse_failure_rate_at_1024_counterfactual": 0,
+      "optimal_rate": 0.55,
+      "illegal_rate": 0.025,
+      "input_tokens_mean": 332.125,
+      "output_tokens_mean": 382.975,
+      "vertical_optimal": {
+        "n": 20,
+        "wrong_axis_count": 7,
+        "wrong_sign_count": 2,
+        "parse_failures": 0
+      },
+      "horizontal_optimal": {
+        "n": 20,
+        "wrong_axis_count": 0,
+        "wrong_sign_count": 9,
+        "parse_failures": 0
+      }
+    },
+    "predicates_ydown_bare": {
+      "n": 40,
+      "status_ok": 40,
+      "parse_failure_rate": 0.025,
+      "truncation_rate": 0.025,
+      "format_failure_rate": 0,
+      "parse_failure_rate_at_1024_counterfactual": 0.025,
+      "optimal_rate": 0.5,
+      "illegal_rate": 0.175,
+      "input_tokens_mean": 302.375,
+      "output_tokens_mean": 463.425,
+      "vertical_optimal": {
+        "n": 20,
+        "wrong_axis_count": 8,
+        "wrong_sign_count": 5,
+        "parse_failures": 1
+      },
+      "horizontal_optimal": {
+        "n": 20,
+        "wrong_axis_count": 3,
+        "wrong_sign_count": 3,
+        "parse_failures": 0
+      }
+    },
+    "predicates_ydown_labelled": {
+      "n": 40,
+      "status_ok": 40,
+      "parse_failure_rate": 0.05,
+      "truncation_rate": 0.025,
+      "format_failure_rate": 0.025,
+      "parse_failure_rate_at_1024_counterfactual": 0.075,
+      "optimal_rate": 0.45,
+      "illegal_rate": 0.2,
+      "input_tokens_mean": 317.625,
+      "output_tokens_mean": 449.525,
+      "vertical_optimal": {
+        "n": 20,
+        "wrong_axis_count": 12,
+        "wrong_sign_count": 3,
+        "parse_failures": 1
+      },
+      "horizontal_optimal": {
+        "n": 20,
+        "wrong_axis_count": 2,
+        "wrong_sign_count": 3,
+        "parse_failures": 1
+      }
+    },
+    "predicates_yup_bare": {
+      "n": 40,
+      "status_ok": 40,
+      "parse_failure_rate": 0,
+      "truncation_rate": 0,
+      "format_failure_rate": 0,
+      "parse_failure_rate_at_1024_counterfactual": 0,
+      "optimal_rate": 0.275,
+      "illegal_rate": 0.175,
+      "input_tokens_mean": 302.375,
+      "output_tokens_mean": 438.775,
+      "vertical_optimal": {
+        "n": 20,
+        "wrong_axis_count": 15,
+        "wrong_sign_count": 2,
+        "parse_failures": 0
+      },
+      "horizontal_optimal": {
+        "n": 20,
+        "wrong_axis_count": 4,
+        "wrong_sign_count": 8,
+        "parse_failures": 0
+      }
+    },
+    "predicates_yup_labelled": {
+      "n": 40,
+      "status_ok": 40,
+      "parse_failure_rate": 0.025,
+      "truncation_rate": 0.025,
+      "format_failure_rate": 0,
+      "parse_failure_rate_at_1024_counterfactual": 0.025,
+      "optimal_rate": 0.525,
+      "illegal_rate": 0.175,
+      "input_tokens_mean": 317.625,
+      "output_tokens_mean": 426.65,
+      "vertical_optimal": {
+        "n": 20,
+        "wrong_axis_count": 7,
+        "wrong_sign_count": 1,
+        "parse_failures": 1
+      },
+      "horizontal_optimal": {
+        "n": 20,
+        "wrong_axis_count": 4,
+        "wrong_sign_count": 6,
+        "parse_failures": 0
+      }
+    }
+  }
+}

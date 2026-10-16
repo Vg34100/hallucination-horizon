@@ -1,0 +1,5 @@
+{"frozen_at": "2026-10-16T12:43:54-07:00", "spec": "docs/mechanism_v2/EXPERIMENT_SPEC.md", "pilot_go": "docs/mechanism_v2/PILOT_RESULTS.md",
+ "config": "configs/mechanism_v2/mechanism_v2_qwen14b.json", "config_sha256": "44cc95c2fc994e4ede187fe4044b5a5dbce9eea8843f4d63b6a61835cdd372c4",
+ "bank": "data/state_banks/mechanism_v1.jsonl", "bank_sha256": "ed2f4a01b54b1b9567bf7cde7b4b84f83e51f7004b377a72d898e8162af67379",
+ "expected_run_id": "si_mech_v2_qwen14b-hf-3b109d8eb9",
+ "analysis": {"primary": "src/state_interface/analysis/mechanism.py", "primary_sha256": "99bbc09a4b5ebd198bdd5983239c1ba51fc4e949143c335aa9411af9a1a8e25b", "supplementary": "reports/mechanism_v2_design/supplementary.py", "supplementary_sha256": "22d9d5dde6ae53709a8f4430948a5e586a354882fe053e632240f879e9652e4e"}}

@@ -1,0 +1,164 @@
+{
+  "analysis_version": "mechanism_analysis/v1",
+  "n_states": 8,
+  "n_vertical": 4,
+  "n_horizontal": 4,
+  "H1_PRIMARY_predicates_label_effect_on_wrong_axis_vertical": {
+    "estimate": 0.09999999999999998,
+    "ci95": [
+      -0.25,
+      0.49999999999999994
+    ],
+    "ci_lower_one_sided_95": -0.24999999999999994,
+    "p_one_sided": 0.3842615738426157,
+    "n_states": 4
+  },
+  "H2_SECONDARY_ydown_minus_yup_wrong_sign_vertical": {
+    "estimate": 0.0875,
+    "ci95": [
+      -0.05,
+      0.24999999999999997
+    ],
+    "ci_lower_one_sided_95": -0.05,
+    "p_one_sided": 0.30716928307169283,
+    "n_states": 4
+  },
+  "H3_SECONDARY_label_effect_predicates_minus_nl": {
+    "estimate": 0.04999999999999999,
+    "ci95": [
+      -0.12499999999999993,
+      0.22499999999999992
+    ],
+    "ci_lower_one_sided_95": -0.09999999999999998,
+    "p_one_sided": 0.3788621137886211,
+    "n_states": 4
+  },
+  "CONTROL_horizontal_predicates_label_effect_on_wrong_axis": {
+    "estimate": 0.02500000000000001,
+    "ci95": [
+      -0.2,
+      0.22500000000000003
+    ],
+    "ci_lower_one_sided_95": -0.15000000000000002,
+    "p_one_sided": 0.49875012498750126,
+    "n_states": 4
+  },
+  "descriptive_means": {
+    "vertical_optimal": {
+      "natural_language|yup|bare": {
+        "optimal": 0.45,
+        "wrong_axis": 0.4,
+        "wrong_sign": 0.15000000000000002,
+        "illegal": 0.1,
+        "parse_failure": 0.0
+      },
+      "natural_language|yup|labelled": {
+        "optimal": 0.55,
+        "wrong_axis": 0.35,
+        "wrong_sign": 0.1,
+        "illegal": 0.05,
+        "parse_failure": 0.0
+      },
+      "natural_language|ydown|bare": {
+        "optimal": 0.4,
+        "wrong_axis": 0.4,
+        "wrong_sign": 0.2,
+        "illegal": 0.15,
+        "parse_failure": 0.0
+      },
+      "natural_language|ydown|labelled": {
+        "optimal": 0.5,
+        "wrong_axis": 0.35000000000000003,
+        "wrong_sign": 0.15,
+        "illegal": 0.15,
+        "parse_failure": 0.0
+      },
+      "predicates|yup|bare": {
+        "optimal": 0.15,
+        "wrong_axis": 0.75,
+        "wrong_sign": 0.1,
+        "illegal": 0.25,
+        "parse_failure": 0.0
+      },
+      "predicates|yup|labelled": {
+        "optimal": 0.55,
+        "wrong_axis": 0.35,
+        "wrong_sign": 0.05,
+        "illegal": 0.2,
+        "parse_failure": 0.05
+      },
+      "predicates|ydown|bare": {
+        "optimal": 0.3,
+        "wrong_axis": 0.4,
+        "wrong_sign": 0.25,
+        "illegal": 0.25,
+        "parse_failure": 0.05
+      },
+      "predicates|ydown|labelled": {
+        "optimal": 0.2,
+        "wrong_axis": 0.6000000000000001,
+        "wrong_sign": 0.15000000000000002,
+        "illegal": 0.35,
+        "parse_failure": 0.05
+      }
+    },
+    "horizontal_optimal": {
+      "natural_language|yup|bare": {
+        "optimal": 0.5,
+        "wrong_axis": 0.0,
+        "wrong_sign": 0.5,
+        "illegal": 0.0,
+        "parse_failure": 0.0
+      },
+      "natural_language|yup|labelled": {
+        "optimal": 0.55,
+        "wrong_axis": 0.0,
+        "wrong_sign": 0.45,
+        "illegal": 0.0,
+        "parse_failure": 0.0
+      },
+      "natural_language|ydown|bare": {
+        "optimal": 0.8,
+        "wrong_axis": 0.1,
+        "wrong_sign": 0.1,
+        "illegal": 0.05,
+        "parse_failure": 0.0
+      },
+      "natural_language|ydown|labelled": {
+        "optimal": 0.6,
+        "wrong_axis": 0.15000000000000002,
+        "wrong_sign": 0.25,
+        "illegal": 0.1,
+        "parse_failure": 0.0
+      },
+      "predicates|yup|bare": {
+        "optimal": 0.4,
+        "wrong_axis": 0.2,
+        "wrong_sign": 0.4,
+        "illegal": 0.1,
+        "parse_failure": 0.0
+      },
+      "predicates|yup|labelled": {
+        "optimal": 0.5,
+        "wrong_axis": 0.2,
+        "wrong_sign": 0.30000000000000004,
+        "illegal": 0.15000000000000002,
+        "parse_failure": 0.0
+      },
+      "predicates|ydown|bare": {
+        "optimal": 0.7,
+        "wrong_axis": 0.15000000000000002,
+        "wrong_sign": 0.15,
+        "illegal": 0.1,
+        "parse_failure": 0.0
+      },
+      "predicates|ydown|labelled": {
+        "optimal": 0.7000000000000001,
+        "wrong_axis": 0.1,
+        "wrong_sign": 0.15,
+        "illegal": 0.05,
+        "parse_failure": 0.05
+      }
+    }
+  }
+}

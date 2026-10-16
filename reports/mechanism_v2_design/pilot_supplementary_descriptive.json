@@ -1,0 +1,272 @@
+{
+  "status": "SUPPLEMENTARY (pre-specified); qualifies H1-H3; primary tests are analysis/mechanism.py",
+  "n_states": 8,
+  "n_vertical": 4,
+  "n_horizontal": 4,
+  "S1_parsed_only": {
+    "H1": {
+      "estimate": 0.06874999999999996,
+      "ci95": [
+        -0.3125,
+        0.48749999999999993
+      ],
+      "ci_lower_one_sided_95": -0.30625,
+      "p_one_sided": 0.3792620737926207,
+      "n_states": 4
+    },
+    "H2": {
+      "estimate": 0.0875,
+      "ci95": [
+        -0.05,
+        0.24999999999999997
+      ],
+      "ci_lower_one_sided_95": -0.05,
+      "p_one_sided": 0.3173682631736826,
+      "n_states": 4
+    },
+    "H3": {
+      "estimate": 0.018749999999999975,
+      "ci95": [
+        -0.19375,
+        0.22499999999999992
+      ],
+      "ci_lower_one_sided_95": -0.13750000000000004,
+      "p_one_sided": 0.37696230376962303,
+      "n_states": 4
+    },
+    "H1_control_horizontal": {
+      "estimate": 0.02500000000000001,
+      "ci95": [
+        -0.2,
+        0.22500000000000003
+      ],
+      "ci_lower_one_sided_95": -0.15000000000000002,
+      "p_one_sided": 0.5005499450054994,
+      "n_states": 4
+    }
+  },
+  "S2_parse_failure_bare_minus_labelled_predicates_vertical": {
+    "pf": {
+      "estimate": -0.025,
+      "ci95": [
+        -0.07500000000000001,
+        0.0
+      ],
+      "ci_lower_one_sided_95": -0.07500000000000001,
+      "p_one_sided": 1.0,
+      "n_states": 4
+    },
+    "trunc": {
+      "estimate": 0.0,
+      "ci95": [
+        -0.07500000000000001,
+        0.07500000000000001
+      ],
+      "ci_lower_one_sided_95": -0.05,
+      "p_one_sided": 0.7485251474852515,
+      "n_states": 4
+    },
+    "fmt": {
+      "estimate": -0.025,
+      "ci95": [
+        -0.07500000000000001,
+        0
+      ],
+      "ci_lower_one_sided_95": -0.07500000000000001,
+      "p_one_sided": 1.0,
+      "n_states": 4
+    }
+  },
+  "S3_H1_at_1024_counterfactual": {
+    "estimate": 0.125,
+    "ci95": [
+      -0.25,
+      0.5
+    ],
+    "ci_lower_one_sided_95": -0.22499999999999992,
+    "p_one_sided": 0.3795620437956204,
+    "n_states": 4
+  },
+  "S4_output_tokens_bare_minus_labelled_predicates_vertical": {
+    "estimate": 27.924999999999955,
+    "ci95": [
+      -60.05000000000001,
+      115.89999999999992
+    ],
+    "ci_lower_one_sided_95": -55.525000000000006,
+    "p_one_sided": 0.36766323367663234,
+    "n_states": 4
+  },
+  "S4_tokens_by_cell": {
+    "natural_language|yup|bare": {
+      "input": 309.25,
+      "output": 376.6
+    },
+    "natural_language|yup|labelled": {
+      "input": 332.125,
+      "output": 382.975
+    },
+    "natural_language|ydown|bare": {
+      "input": 309.25,
+      "output": 385.225
+    },
+    "natural_language|ydown|labelled": {
+      "input": 332.125,
+      "output": 404.75
+    },
+    "predicates|yup|bare": {
+      "input": 302.375,
+      "output": 438.775
+    },
+    "predicates|yup|labelled": {
+      "input": 317.625,
+      "output": 426.65
+    },
+    "predicates|ydown|bare": {
+      "input": 302.375,
+      "output": 463.425
+    },
+    "predicates|ydown|labelled": {
+      "input": 317.625,
+      "output": 449.525
+    }
+  },
+  "S5_by_optimal_direction": {
+    "N": {
+      "natural_language|yup|bare": {
+        "wa": 0.30000000000000004,
+        "ws": 0.1
+      },
+      "natural_language|yup|labelled": {
+        "wa": 0.2,
+        "ws": 0.1
+      },
+      "natural_language|ydown|bare": {
+        "wa": 0.6000000000000001,
+        "ws": 0.1
+      },
+      "natural_language|ydown|labelled": {
+        "wa": 0.1,
+        "ws": 0.3
+      },
+      "predicates|yup|bare": {
+        "wa": 1,
+        "ws": 0
+      },
+      "predicates|yup|labelled": {
+        "wa": 0.2,
+        "ws": 0
+      },
+      "predicates|ydown|bare": {
+        "wa": 0.5,
+        "ws": 0.2
+      },
+      "predicates|ydown|labelled": {
+        "wa": 0.4,
+        "ws": 0.2
+      }
+    },
+    "S": {
+      "natural_language|yup|bare": {
+        "wa": 0.5,
+        "ws": 0.2
+      },
+      "natural_language|yup|labelled": {
+        "wa": 0.5,
+        "ws": 0.1
+      },
+      "natural_language|ydown|bare": {
+        "wa": 0.2,
+        "ws": 0.3
+      },
+      "natural_language|ydown|labelled": {
+        "wa": 0.6000000000000001,
+        "ws": 0
+      },
+      "predicates|yup|bare": {
+        "wa": 0.5,
+        "ws": 0.2
+      },
+      "predicates|yup|labelled": {
+        "wa": 0.5,
+        "ws": 0.1
+      },
+      "predicates|ydown|bare": {
+        "wa": 0.30000000000000004,
+        "ws": 0.3
+      },
+      "predicates|ydown|labelled": {
+        "wa": 0.8,
+        "ws": 0.1
+      }
+    },
+    "E": {
+      "natural_language|yup|bare": {
+        "wa": 0,
+        "ws": 0.5
+      },
+      "natural_language|yup|labelled": {
+        "wa": 0,
+        "ws": 0.5
+      },
+      "natural_language|ydown|bare": {
+        "wa": 0,
+        "ws": 0.2
+      },
+      "natural_language|ydown|labelled": {
+        "wa": 0,
+        "ws": 0.4
+      },
+      "predicates|yup|bare": {
+        "wa": 0.2,
+        "ws": 0.3
+      },
+      "predicates|yup|labelled": {
+        "wa": 0.1,
+        "ws": 0.4
+      },
+      "predicates|ydown|bare": {
+        "wa": 0.2,
+        "ws": 0.3
+      },
+      "predicates|ydown|labelled": {
+        "wa": 0,
+        "ws": 0.3
+      }
+    },
+    "W": {
+      "natural_language|yup|bare": {
+        "wa": 0,
+        "ws": 0.5
+      },
+      "natural_language|yup|labelled": {
+        "wa": 0,
+        "ws": 0.4
+      },
+      "natural_language|ydown|bare": {
+        "wa": 0.2,
+        "ws": 0
+      },
+      "natural_language|ydown|labelled": {
+        "wa": 0.30000000000000004,
+        "ws": 0.1
+      },
+      "predicates|yup|bare": {
+        "wa": 0.2,
+        "ws": 0.5
+      },
+      "predicates|yup|labelled": {
+        "wa": 0.30000000000000004,
+        "ws": 0.2
+      },
+      "predicates|ydown|bare": {
+        "wa": 0.1,
+        "ws": 0
+      },
+      "predicates|ydown|labelled": {
+        "wa": 0.2,
+        "ws": 0
+      }
+    }
+  }
+}
