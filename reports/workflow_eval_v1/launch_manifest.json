@@ -1,0 +1,5 @@
+{"frozen_at": "2026-10-16T12:04:25-07:00", "spec": "docs/workflow_v1/EVAL_v1_SPEC.md",
+ "config": "configs/workflow_eval_v1/workflow_eval_v1_qwen14b.json", "config_sha256": "f7151445b46d862989bd555ebd3a36f217ffeaabc5ce59eae652b33164e378be",
+ "bank_sha256": "db592c76a70915e7ce5b680f6ecd2c05e9ea610a8ceb8248493b175e38b8d7ae",
+ "expected_run_id": "wf3_eval_v1_qwen14b-b1f8cf3169",
+ "analysis": "reports/workflow_eval_v1/analysis.py", "analysis_sha256": "aa60c05aeae172a05095242f1d0f64951dc9d588ab5ee02e6b377c75ee6fd262"}

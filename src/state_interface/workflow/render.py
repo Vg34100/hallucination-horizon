@@ -565,9 +565,71 @@ PROMPT_SUFFIX_WF3 = (
 )
 
 
+class JsonKeyOrderWF3(JsonWF):
+    """PLACEBO serializer for the workflow evaluation (docs/workflow_v1/EVAL_v1_SPEC.md): the json@wf2 rendering with
+    the JSON object keys in a different fixed order. JSON key order carries no meaning, so this is a semantically
+    null surface change: same content, same line structure, same values. Top-level keys are permuted (legal_actions
+    stays last) and the task-object keys are permuted. It is a negative control, never a primary format."""
+
+    serializer_id, version = "json_keyorder", "wf3"
+    TOP = ["goal_tasks", "credits", "completed_tasks", "held_permissions", "permissions", "tasks", "legal_actions"]
+    TASK = ["name", "requires_permission", "requires_tasks", "revokes_permissions"]
+
+    def render(self, s: WorkflowState) -> str:
+        p = _parts(s)
+        tl = [f'    {{"name": "{t.name}", "requires_permission": {json.dumps(t.perm)}, '
+              f'"requires_tasks": {json.dumps(list(t.deps))}, "revokes_permissions": {json.dumps(list(t.revokes))}}}'
+              for t in s.tasks]
+        body = {
+            "goal_tasks": f'  "goal_tasks": {json.dumps(p["goal"])}',
+            "credits": f'  "credits": {s.credits}',
+            "completed_tasks": f'  "completed_tasks": {json.dumps(p["done"])}',
+            "held_permissions": f'  "held_permissions": {json.dumps(p["held"])}',
+            "permissions": '  "permissions": [' + ", ".join(f'{{"name": "{q}", "cost": {c}}}' for q, c in s.perm_costs) + "]",
+            "tasks": '  "tasks": [\n' + ",\n".join(tl) + "\n  ]",
+            "legal_actions": f'  "legal_actions": {json.dumps(p["legal"])}',
+        }
+        return "{\n" + ",\n".join(body[k] for k in self.TOP) + "\n}"
+
+    def decode(self, text: str) -> frozenset[Fact]:
+        try:
+            o = json.loads(text, object_pairs_hook=lambda pairs: pairs)
+        except json.JSONDecodeError as e:
+            raise DecodeError(str(e)) from e
+        if [k for k, _ in o] != self.TOP:
+            raise DecodeError(f"placebo key order expected {self.TOP}")
+        d = dict(o)
+        for t in d["tasks"]:
+            if [k for k, _ in t] != self.TASK:
+                raise DecodeError("placebo task key order")
+        # re-express in the json@wf2 key order and reuse its strict decoder
+        canon = {"tasks": [{"name": dict(t)["name"], "requires_tasks": dict(t)["requires_tasks"],
+                            "requires_permission": dict(t)["requires_permission"],
+                            "revokes_permissions": dict(t)["revokes_permissions"]} for t in d["tasks"]],
+                 "permissions": [dict(q) for q in d["permissions"]],
+                 **{k: d[k] for k in ("goal_tasks", "completed_tasks", "held_permissions", "credits", "legal_actions")}}
+        return JsonWF.decode(self, json.dumps(canon))
+
+
+SERIALIZERS_WF3 = {**SERIALIZERS_WF2, "json_keyorder": JsonKeyOrderWF3()}
+
+
 def certify_wf3(s: WorkflowState, serializer_id: str) -> str:
-    """wf3 serializers are the wf2 serializers (byte-identical renderings), certified the same way."""
-    return certify_wf2(s, serializer_id)
+    """wf3 serializers are the wf2 serializers (byte-identical renderings) plus the json_keyorder placebo, all
+    certified the same way."""
+    if serializer_id in SERIALIZERS_WF2:
+        return certify_wf2(s, serializer_id)
+    r = SERIALIZERS_WF3[serializer_id]
+    text = r.render(s)
+    decoded, expected = r.decode(text), observation_facts(s)
+    if decoded != expected:
+        raise AssertionError(f"{serializer_id}@wf3: missing {sorted(expected - decoded)} extra {sorted(decoded - expected)}")
+    from state_interface.workflow.env import legal_actions as _legal  # noqa: PLC0415
+
+    missing = [a for a in _legal(s) if a not in text]
+    if missing:
+        raise AssertionError(f"{serializer_id}@wf3: legal action labels not verbatim: {missing}")
+    return text
 
 
 def prompt_wf3(s: WorkflowState, serializer_id: str) -> str:
@@ -579,7 +641,7 @@ def prompt_wf3(s: WorkflowState, serializer_id: str) -> str:
 INTERFACES = {
     "wf1": {"serializers": SERIALIZERS, "certify": certify, "prompt": prompt, "template": PROMPT_TEMPLATE_ID},
     "wf2": {"serializers": SERIALIZERS_WF2, "certify": certify_wf2, "prompt": prompt_wf2, "template": PROMPT_TEMPLATE_ID_WF2},
-    "wf3": {"serializers": SERIALIZERS_WF2, "certify": certify_wf3, "prompt": prompt_wf3, "template": PROMPT_TEMPLATE_ID_WF3},
+    "wf3": {"serializers": SERIALIZERS_WF3, "certify": certify_wf3, "prompt": prompt_wf3, "template": PROMPT_TEMPLATE_ID_WF3},
 }
 # interfaces whose run identity predates recording the generation settings (kept so their run ids are unchanged)
 LEGACY_IDENTITY_INTERFACES = frozenset({"wf1", "wf2"})

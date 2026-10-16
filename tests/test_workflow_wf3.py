@@ -115,3 +115,34 @@ def test_wf3_fake_run_pilot_check_and_attribution(tmp_path):
     assert attr.at_cut(mk(1024, "length", "parse_failure"))["truncated"] is True
     assert attr.at_cut(mk(1024, "eos", "optimal"))["truncated"] is False
     assert attr.at_cut(mk(300, "eos", "parse_failure"))["format_failure"] is True
+
+
+def test_placebo_serializer_certified_and_semantically_null():
+    from state_interface.workflow.render import SERIALIZERS_WF3, certify_wf3, observation_facts
+    from state_interface.workflow.render import DecodeError as _DE
+
+    r = SERIALIZERS_WF3["json_keyorder"]
+    for path in (BANK_V3, "data/workflow_banks/workflow_eval_v1.jsonl"):
+        for s in _states(path):
+            text = certify_wf3(s, "json_keyorder")
+            base = certify_wf2(s, "json")
+            assert text != base and sorted(text.replace(",", "").split()) != [] and r.decode(text) == observation_facts(s)
+            assert json.loads(text) == json.loads(base)  # identical JSON value: only key order differs
+    s = _states(BANK_V3)[0]
+    with pytest.raises(_DE):
+        r.decode(certify_wf2(s, "json"))  # the standard key order is rejected by the placebo decoder
+    p3 = {prompt_wf3(s, k)[len(PROMPT_PREFIX + certify_wf3(s, k)):] for k in SERIALIZERS_WF3}
+    assert len(p3) == 1
+
+
+def test_eval_config_frozen_design():
+    c = json.loads(Path("configs/workflow_eval_v1/workflow_eval_v1_qwen14b.json").read_text())
+    p3 = json.loads(Path("configs/workflow_v3/workflow_pilot_v3_qwen14b.json").read_text())
+    assert c["model"] == p3["model"] and c["generation"] == p3["generation"] and c["interface"] == "wf3"
+    assert c["serializers"] == ["natural_language", "json", "key_value", "predicates", "json_keyorder"]
+    assert c["samples_per_cell"] == 5 and c["episodes_per_cell"] == 0 and c["n_states"] is None
+    recs = _bank(c["bank"]["path"])
+    assert len(recs) == 200
+    excluded = {r["state_hash"] for p in (BANK_V1, BANK_V2, BANK_V3) for r in _bank(p)}
+    excluded |= {json.loads(l)["state_hash"] for l in Path("reports/workflow_v3_design/design_only_state_hashes.jsonl").read_text().splitlines()}
+    assert not {r["state_hash"] for r in recs} & excluded

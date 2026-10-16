@@ -1,0 +1,59 @@
+{
+  "bank": {
+    "name": "workflow_eval_v1",
+    "path": "data/workflow_banks/workflow_eval_v1.jsonl",
+    "purpose": "WORKFLOW EVALUATION DATA (wf3) - immutable once generated; never used for calibration or tuning.",
+    "n_states": 200,
+    "base_seed": 20261025,
+    "min_distance": 3,
+    "max_distance": 7,
+    "dead_end_fraction": 0.9,
+    "generator": {
+      "n_tasks": [
+        7,
+        9
+      ],
+      "min_legal": 3,
+      "max_optimal_fraction": 0.34,
+      "credits": [
+        1,
+        4
+      ],
+      "revoke_prob": 0.4
+    },
+    "_generator_note": "setting L = J with dead_end_fraction 0.9: first passing candidate of the pre-registered round-3 list (reports/workflow_v3_design/tuning_round3.json); generated ONCE",
+    "exclude_banks": [
+      "data/workflow_banks/workflow_calib_v1.jsonl",
+      "data/workflow_banks/workflow_calib_v2.jsonl",
+      "data/workflow_banks/workflow_calib_v3.jsonl",
+      "reports/workflow_v3_design/design_only_state_hashes.jsonl"
+    ]
+  },
+  "interface": "wf3",
+  "serializers": [
+    "natural_language",
+    "json",
+    "key_value",
+    "predicates",
+    "json_keyorder"
+  ],
+  "seed": 20261025,
+  "name": "wf3_eval_v1_fake",
+  "_comment": "pipeline check only",
+  "samples_per_cell": 5,
+  "episodes_per_cell": 0,
+  "n_states": 6,
+  "output_dir": "results/workflow_eval_v1_fake",
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_tokens": 2048
+  },
+  "fake": {
+    "epsilon": 0.3,
+    "parse_fail": 0.02,
+    "per_serializer_bias": {
+      "predicates": 0.15
+    }
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "rule": "Round-3 generator tuning for the workflow EVALUATION bank (CPU only; no model). docs/workflow_v1/DESIGN_v3.md \u00a74\namendment: F2 is judged on >= 3 DESIGN-ONLY banks (seeds 7101, 7102, 7103; 24 states each; never used again); a\nsetting passes if F1, F3, F4, F5 pass on every bank and the 95% upper bound of the pooled mean F2 (state-level\nnormal approximation) is <= 0.40. Candidates are a fixed list written before running; the FIRST passing one in\nlist order is used. Every result is logged. Thresholds are unchanged from wf2.\n\n    PYTHONPATH=src python reports/workflow_v3_design/tune_round3.py --out reports/workflow_v3_design/tuning_round3.json\n",
+  "seeds": [
+    7101,
+    7102,
+    7103
+  ],
+  "chosen": "L_J+dead0.9",
+  "log": [
+    {
+      "name": "J_reference",
+      "settings": {
+        "n_tasks": [
+          7,
+          9
+        ],
+        "min_legal": 3,
+        "max_optimal_fraction": 0.34,
+        "credits": [
+          1,
+          4
+        ],
+        "revoke_prob": 0.4,
+        "dead_end_fraction": 0.75
+      },
+      "banks": [
+        {
+          "seed": 7101,
+          "F1": 0.3014880952380952,
+          "F2": 0.46446707682291666,
+          "F3": {
+            "min_legal": 3,
+            "distinct_d0": 5,
+            "dead_end_share": 0.75,
+            "pass": true
+          },
+          "F5": 2872,
+          "other_pass": true,
+          "d0_counts": {
+            "3": 11,
+            "4": 7,
+            "5": 4,
+            "6": 1,
+            "7": 1
+          }
+        },
+        {
+          "seed": 7102,
+          "F1": 0.27539682539682536,
+          "F2": 0.39340753332904665,
+          "F3": {
+            "min_legal": 3,
+            "distinct_d0": 4,
+            "dead_end_share": 0.75,
+            "pass": true
+          },
+          "F5": 2897,
+          "other_pass": true,
+          "d0_counts": {
+            "3": 10,
+            "4": 7,
+            "5": 5,
+            "7": 2
+          }
+        },
+        {
+          "seed": 7103,
+          "F1": 0.30833333333333335,
+          "F2": 0.4012690971695068,
+          "F3": {
+            "min_legal": 3,
+            "distinct_d0": 5,
+            "dead_end_share": 0.75,
+            "pass": true
+          },
+          "F5": 2864,
+          "other_pass": true,
+          "d0_counts": {
+            "3": 7,
+            "4": 7,
+            "5": 2,
+            "6": 6,
+            "7": 2
+          }
+        }
+      ],
+      "F2_pooled_mean": 0.4197145691071567,
+      "F2_upper_95": 0.48395254024293927,
+      "pass": false
+    },
+    {
+      "name": "K_J+d0_4-8",
+      "settings": {
+        "n_tasks": [
+          7,
+          9
+        ],
+        "min_legal": 3,
+        "max_optimal_fraction": 0.34,
+        "credits": [
+          1,
+          4
+        ],
+        "revoke_prob": 0.4,
+        "dead_end_fraction": 0.75,
+        "min_distance": 4,
+        "max_distance": 8
+      },
+      "banks": [
+        {
+          "seed": 7101,
+          "F1": 0.3034722222222222,
+          "F2": 0.394406091928155,
+          "F3": {
+            "min_legal": 3,
+            "distinct_d0": 5,
+            "dead_end_share": 0.75,
+            "pass": true
+          },
+          "F5": 2852,
+          "other_pass": true,
+          "d0_counts": {
+            "4": 13,
+            "5": 6,
+            "6": 1,
+            "7": 1,
+            "8": 3
+          }
+        },
+        {
+          "seed": 7102,
+          "F1": 0.3034722222222222,
+          "F2": 0.37706719125085736,
+          "F3": {
+            "min_legal": 3,
+            "distinct_d0": 5,
+            "dead_end_share": 0.75,
+            "pass": true
+          },
+          "F5": 2892,
+          "other_pass": true,
+          "d0_counts": {
+            "4": 9,
+            "5": 10,
+            "6": 1,
+            "7": 2,
+            "8": 2
+          }
+        },
+        {
+          "seed": 7103,
+          "F1": 0.3173611111111111,
+          "F2": 0.37561912717636553,
+          "F3": {
+            "min_legal": 3,
+            "distinct_d0": 4,
+            "dead_end_share": 0.75,
+            "pass": true
+          },
+          "F5": 2868,
+          "other_pass": true,
+          "d0_counts": {
+            "4": 8,
+            "5": 6,
+            "6": 8,
+            "7": 2
+          }
+        }
+      ],
+      "F2_pooled_mean": 0.38236413678512593,
+      "F2_upper_95": 0.44542873778926595,
+      "pass": false
+    },
+    {
+      "name": "L_J+dead0.9",
+      "settings": {
+        "n_tasks": [
+          7,
+          9
+        ],
+        "min_legal": 3,
+        "max_optimal_fraction": 0.34,
+        "credits": [
+          1,
+          4
+        ],
+        "revoke_prob": 0.4,
+        "dead_end_fraction": 0.9
+      },
+      "banks": [
+        {
+          "seed": 7101,
+          "F1": 0.298015873015873,
+          "F2": 0.36143927094050066,
+          "F3": {
+            "min_legal": 3,
+            "distinct_d0": 5,
+            "dead_end_share": 0.9166666666666666,
+            "pass": true
+          },
+          "F5": 2846,
+          "other_pass": true,
+          "d0_counts": {
+            "3": 11,
+            "4": 7,
+            "5": 4,
+            "6": 1,
+            "7": 1
+          }
+        },
+        {
+          "seed": 7102,
+          "F1": 0.28095238095238095,
+          "F2": 0.2997600121099108,
+          "F3": {
+            "min_legal": 3,
+            "distinct_d0": 4,
+            "dead_end_share": 0.9166666666666666,
+            "pass": true
+          },
+          "F5": 2897,
+          "other_pass": true,
+          "d0_counts": {
+            "3": 9,
+            "4": 6,
+            "5": 7,
+            "7": 2
+          }
+        },
+        {
+          "seed": 7103,
+          "F1": 0.30277777777777776,
+          "F2": 0.2924670996227709,
+          "F3": {
+            "min_legal": 3,
+            "distinct_d0": 5,
+            "dead_end_share": 0.9166666666666666,
+            "pass": true
+          },
+          "F5": 2868,
+          "other_pass": true,
+          "d0_counts": {
+            "3": 5,
+            "4": 6,
+            "5": 4,
+            "6": 7,
+            "7": 2
+          }
+        }
+      ],
+      "F2_pooled_mean": 0.31788879422439414,
+      "F2_upper_95": 0.3661184262408013,
+      "pass": true
+    },
+    {
+      "name": "M_J+d0_4-8+dead0.9",
+      "settings": {
+        "n_tasks": [
+          7,
+          9
+        ],
+        "min_legal": 3,
+        "max_optimal_fraction": 0.34,
+        "credits": [
+          1,
+          4
+        ],
+        "revoke_prob": 0.4,
+        "dead_end_fraction": 0.9,
+        "min_distance": 4,
+        "max_distance": 8
+      },
+      "banks": [
+        {
+          "seed": 7101,
+          "F1": 0.3069444444444444,
+          "F2": 0.29739284604338134,
+          "F3": {
+            "min_legal": 3,
+            "distinct_d0": 5,
+            "dead_end_share": 0.9166666666666666,
+            "pass": true
+          },
+          "F5": 2894,
+          "other_pass": true,
+          "d0_counts": {
+            "4": 9,
+            "5": 8,
+            "6": 3,
+            "7": 1,
+            "8": 3
+          }
+        },
+        {
+          "seed": 7102,
+          "F1": 0.29791666666666666,
+          "F2": 0.24956684295696158,
+          "F3": {
+            "min_legal": 3,
+            "distinct_d0": 5,
+            "dead_end_share": 0.9166666666666666,
+            "pass": true
+          },
+          "F5": 2883,
+          "other_pass": true,
+          "d0_counts": {
+            "4": 8,
+            "5": 10,
+            "6": 2,
+            "7": 3,
+            "8": 1
+          }
+        },
+        {
+          "seed": 7103,
+          "F1": 0.30833333333333335,
+          "F2": 0.29704080927513093,
+          "F3": {
+            "min_legal": 3,
+            "distinct_d0": 4,
+            "dead_end_share": 0.9166666666666666,
+            "pass": true
+          },
+          "F5": 2868,
+          "other_pass": true,
+          "d0_counts": {
+            "4": 8,
+            "5": 6,
+            "6": 8,
+            "7": 2
+          }
+        }
+      ],
+      "F2_pooled_mean": 0.28133349942515795,
+      "F2_upper_95": 0.32781611170679487,
+      "pass": true
+    }
+  ]
+}

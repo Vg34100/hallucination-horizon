@@ -1,0 +1,91 @@
+{
+  "bank": {
+    "name": "workflow_eval_v1",
+    "path": "data/workflow_banks/workflow_eval_v1.jsonl",
+    "purpose": "WORKFLOW EVALUATION DATA (wf3) - immutable once generated; never used for calibration or tuning.",
+    "n_states": 200,
+    "base_seed": 20261025,
+    "min_distance": 3,
+    "max_distance": 7,
+    "dead_end_fraction": 0.9,
+    "generator": {
+      "n_tasks": [
+        7,
+        9
+      ],
+      "min_legal": 3,
+      "max_optimal_fraction": 0.34,
+      "credits": [
+        1,
+        4
+      ],
+      "revoke_prob": 0.4
+    },
+    "_generator_note": "setting L = J with dead_end_fraction 0.9: first passing candidate of the pre-registered round-3 list (reports/workflow_v3_design/tuning_round3.json); generated ONCE",
+    "exclude_banks": [
+      "data/workflow_banks/workflow_calib_v1.jsonl",
+      "data/workflow_banks/workflow_calib_v2.jsonl",
+      "data/workflow_banks/workflow_calib_v3.jsonl",
+      "reports/workflow_v3_design/design_only_state_hashes.jsonl"
+    ]
+  },
+  "jsonl_sha256": "db592c76a70915e7ce5b680f6ecd2c05e9ea610a8ceb8248493b175e38b8d7ae",
+  "generation": {
+    "env_version": "workflow_env/v1",
+    "config": {
+      "name": "workflow_eval_v1",
+      "base_seed": 20261025,
+      "n_states": 200,
+      "n_tasks": [
+        7,
+        9
+      ],
+      "n_perms": [
+        2,
+        3
+      ],
+      "min_distance": 3,
+      "max_distance": 7,
+      "min_legal": 3,
+      "dead_end_fraction": 0.9,
+      "max_attempts": 200000,
+      "exclude_hashes": 400,
+      "dep_choices": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "perm_prob": 0.55,
+      "revoke_prob": 0.4,
+      "goal_choices": [
+        1,
+        1,
+        2
+      ],
+      "held_prob": 0.25,
+      "credits": [
+        1,
+        4
+      ],
+      "max_optimal_fraction": 0.34
+    },
+    "rejections": {
+      "too_few_legal": 394,
+      "distance_out_of_range": 934,
+      "unsolvable": 1389,
+      "optimal_fraction_too_high": 722,
+      "no_wrong_choice": 36,
+      "stratum_full": 256
+    }
+  },
+  "n_dead_end_states": 180,
+  "n_tied_optimal_states": 12,
+  "distance_counts": {
+    "3": 65,
+    "4": 63,
+    "5": 34,
+    "6": 27,
+    "7": 11
+  }
+}
