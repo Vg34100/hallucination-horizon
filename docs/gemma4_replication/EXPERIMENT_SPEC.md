@@ -93,7 +93,7 @@ peak memory.
   * Run `configs/gemma4/poc_v2_gemma4.json`: the 200 `poc_v2` states × 4 v2 serializers × 5 samples = 4,000
     generations, in a detached tmux session.
   * The run is resumable, with a persistent log and no interim look at outcomes.
-  * Expected run id: `si_poc_v2_gemma4-hf-a2f0ade664`.
+  * Expected run id: `si_poc_v2_gemma4-hf-978c2f2f68` (after the §8 amendment; it was `…-a2f0ade664` with the hub path).
 * **Cost rule (user approval):** projected time = mean batched-gate batch latency × 800 + load. If it is above
   **8.0 h**, ask before launching.
 * Nothing from `poc_v2` is used to choose any Gemma setting.
@@ -137,3 +137,30 @@ B = 2000, resampling states jointly for all models.
 * Read-only raw directory after completion; SHA-256 manifest; tarball archive.
 * Analysis is written outside the raw directory.
 * GPU jobs run strictly sequentially, and a duplicate launch is refused by the run-id lock and the resume logic.
+
+## 8. Compatibility amendment (2026-10-16, after a load failure and before any Gemma output)
+
+**What failed.** The first gate chain (12:06 PDT) failed while **loading**, before any generation:
+> `unable to mmap 23919549408 bytes from file …/model.safetensors: Cannot allocate memory`
+
+* The pinned revision ships a single 23.9 GB weights file.
+* Under WSL (15 GB RAM, 4 GB swap, `vm.overcommit_memory = 0`) torch cannot map it.
+* Phi-4's 5 GB shards had loaded fine.
+* No Gemma output of any kind exists (`results/state_interface/gemma4_compat/*.log`).
+
+**Fix: a storage-format change only.**
+* `reports/gemma4_replication/reshard.py` copies every tensor's raw bytes, with streamed plain reads and no
+  mmap, into shards of ≤ 4.5 GB with standard safetensors headers and an index file.
+* Tensor names, dtypes, shapes and bytes are unchanged. Every tensor's SHA-256 is compared between source and
+  destination, and a mismatch aborts.
+* The non-weight files (config, tokenizer, chat template, generation config) are symlinked from the pinned
+  snapshot.
+* The configs now load from `/home/pablo/models/gemma-4-12B-it-707f0a3b-resharded`. They keep `revision`
+  `707f0a3b…` and a `_provenance` note. Nothing else changes.
+
+**Fallback not invoked.** The fallback rule (§1) covers a model that cannot run the frozen protocol. Gemma 4's
+weights, template, decoding and protocol are all unchanged; only the host's ability to map one large file was at
+issue.
+
+**Re-checked after re-sharding, before the gate:** preflight and the input audit (template SHA-256 and tokenizer
+must be identical to §3 steps 1–2).

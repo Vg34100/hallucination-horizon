@@ -65,7 +65,7 @@
     {
       "model_id": "gemma-4-12b-it",
       "provider": "huggingface",
-      "model": "google/gemma-4-12B-it",
+      "model": "/home/pablo/models/gemma-4-12B-it-707f0a3b-resharded",
       "hf": {
         "dtype": "bfloat16",
         "quantization": "bnb_4bit",
@@ -78,7 +78,8 @@
         "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
         "sampler": "per_row_seeded_batch/v2",
         "batch_size": 5
-      }
+      },
+      "_provenance": "bit-exact re-shard (reports/gemma4_replication/reshard.py; per-tensor SHA-256 verified) of google/gemma-4-12B-it @ 707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7; non-weight files symlinked from that snapshot"
     }
   ],
   "fake_models": [

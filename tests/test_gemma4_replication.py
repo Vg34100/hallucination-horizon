@@ -27,7 +27,8 @@ def test_replication_config_matches_frozen_qwen_except_model():
     q, g = _j("configs/poc_v2/poc_v2_qwen14b.json"), _j("configs/gemma4/poc_v2_gemma4.json")
     assert _diff(q, g) <= ALLOWED
     m = g["models"][0]
-    assert m["model"] == "google/gemma-4-12B-it" and m["hf"]["revision"] == REV and m["provider"] == "huggingface"
+    assert m["model"] == "/home/pablo/models/gemma-4-12B-it-707f0a3b-resharded" and m["hf"]["revision"] == REV and m["provider"] == "huggingface"
+    assert "707f0a3b" in m["_provenance"]
     assert _hf_wo_rev(g) == _hf_wo_rev(q)
     assert _diff(_j("configs/poc_v2/poc_v2_smoke.json"), _j("configs/gemma4/poc_v2_gemma4_smoke.json")) <= ALLOWED
 
