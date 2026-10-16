@@ -1,0 +1,54 @@
+{
+  "status": "EXPLORATORY diagnosis written after seeing pilot results; frozen verdicts unchanged",
+  "parse_failure_mechanisms": {},
+  "parse_failure_rate_excluding_truncation": {},
+  "truncation_rate": {
+    "json": 0.0,
+    "key_value": 0.0,
+    "natural_language": 0.0,
+    "predicates": 0.0
+  },
+  "illegal_action_kinds": {
+    "json": {
+      "grant_unaffordable": 1,
+      "run_unmet_prerequisite": 1
+    },
+    "key_value": {
+      "run_missing_permission": 1
+    },
+    "natural_language": {
+      "run_unmet_prerequisite": 1
+    },
+    "predicates": {
+      "run_unmet_prerequisite": 1
+    }
+  },
+  "optimal_rate_by_d0": {
+    "3": {
+      "n": 200,
+      "optimal": 0.865
+    },
+    "4": {
+      "n": 120,
+      "optimal": 0.5083333333333333
+    },
+    "5": {
+      "n": 40,
+      "optimal": 0.375
+    },
+    "6": {
+      "n": 100,
+      "optimal": 0.56
+    },
+    "7": {
+      "n": 20,
+      "optimal": 0.85
+    }
+  },
+  "output_tokens_mean": {
+    "json": 153.43333333333334,
+    "key_value": 151.78333333333333,
+    "natural_language": 150.725,
+    "predicates": 202.725
+  }
+}

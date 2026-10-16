@@ -1,0 +1,175 @@
+{
+  "status": "DESCRIPTIVE attribution (frozen before wf3 data); not a criterion; not paper evidence",
+  "budget_within_wf3_pilot": {
+    "at_2048_actual": {
+      "json": {
+        "truncated": 0,
+        "parse_failure": 0,
+        "optimal": 0.6583333333333333,
+        "format_failure_among_completed": 0
+      },
+      "key_value": {
+        "truncated": 0,
+        "parse_failure": 0,
+        "optimal": 0.65,
+        "format_failure_among_completed": 0
+      },
+      "natural_language": {
+        "truncated": 0,
+        "parse_failure": 0,
+        "optimal": 0.7666666666666667,
+        "format_failure_among_completed": 0
+      },
+      "predicates": {
+        "truncated": 0,
+        "parse_failure": 0,
+        "optimal": 0.6083333333333333,
+        "format_failure_among_completed": 0
+      }
+    },
+    "at_1024_counterfactual": {
+      "json": {
+        "truncated": 0,
+        "parse_failure": 0,
+        "optimal": 0.6583333333333333,
+        "format_failure_among_completed": 0
+      },
+      "key_value": {
+        "truncated": 0,
+        "parse_failure": 0,
+        "optimal": 0.65,
+        "format_failure_among_completed": 0
+      },
+      "natural_language": {
+        "truncated": 0,
+        "parse_failure": 0,
+        "optimal": 0.7666666666666667,
+        "format_failure_among_completed": 0
+      },
+      "predicates": {
+        "truncated": 0,
+        "parse_failure": 0,
+        "optimal": 0.6083333333333333,
+        "format_failure_among_completed": 0
+      }
+    },
+    "pooled_truncation_2048": 0,
+    "pooled_truncation_1024_counterfactual": 0,
+    "new_tokens_max": 513
+  },
+  "prompt_attribution_at_1024": {
+    "n_states": 12,
+    "wf2_by_format": {
+      "json": {
+        "truncated": 0.03333333333333333,
+        "parse_failure": 0.06666666666666667,
+        "optimal": 0.7,
+        "format_failure_among_completed": 0.034482758620689655
+      },
+      "key_value": {
+        "truncated": 0.016666666666666666,
+        "parse_failure": 0.1,
+        "optimal": 0.6833333333333333,
+        "format_failure_among_completed": 0.0847457627118644
+      },
+      "natural_language": {
+        "truncated": 0.03333333333333333,
+        "parse_failure": 0.15,
+        "optimal": 0.5666666666666667,
+        "format_failure_among_completed": 0.1206896551724138
+      },
+      "predicates": {
+        "truncated": 0.05,
+        "parse_failure": 0.21666666666666667,
+        "optimal": 0.5833333333333334,
+        "format_failure_among_completed": 0.17543859649122806
+      }
+    },
+    "wf3_arm_by_format": {
+      "json": {
+        "truncated": 0,
+        "parse_failure": 0,
+        "optimal": 0.8666666666666667,
+        "format_failure_among_completed": 0
+      },
+      "key_value": {
+        "truncated": 0,
+        "parse_failure": 0,
+        "optimal": 0.7666666666666667,
+        "format_failure_among_completed": 0
+      },
+      "natural_language": {
+        "truncated": 0,
+        "parse_failure": 0,
+        "optimal": 0.85,
+        "format_failure_among_completed": 0
+      },
+      "predicates": {
+        "truncated": 0,
+        "parse_failure": 0,
+        "optimal": 0.7166666666666667,
+        "format_failure_among_completed": 0
+      }
+    },
+    "paired": {
+      "parse_failure": {
+        "wf3_minus_wf2": -0.13333333333333333,
+        "ci95": [
+          -0.17500000000000002,
+          -0.08750000000000001
+        ],
+        "n_states": 12
+      },
+      "format_failure": {
+        "wf3_minus_wf2": -0.1,
+        "ci95": [
+          -0.14583333333333334,
+          -0.05416666666666667
+        ],
+        "n_states": 12
+      },
+      "truncated": {
+        "wf3_minus_wf2": -0.03333333333333334,
+        "ci95": [
+          -0.0625,
+          -0.008333333333333333
+        ],
+        "n_states": 12
+      },
+      "optimal": {
+        "wf3_minus_wf2": 0.16666666666666666,
+        "ci95": [
+          0.07916666666666666,
+          0.24999999999999997
+        ],
+        "n_states": 12
+      }
+    }
+  },
+  "prompt_arm_at_2048": {
+    "json": {
+      "truncated": 0,
+      "parse_failure": 0,
+      "optimal": 0.8666666666666667,
+      "format_failure_among_completed": 0
+    },
+    "key_value": {
+      "truncated": 0,
+      "parse_failure": 0,
+      "optimal": 0.7666666666666667,
+      "format_failure_among_completed": 0
+    },
+    "natural_language": {
+      "truncated": 0,
+      "parse_failure": 0,
+      "optimal": 0.85,
+      "format_failure_among_completed": 0
+    },
+    "predicates": {
+      "truncated": 0,
+      "parse_failure": 0,
+      "optimal": 0.7166666666666667,
+      "format_failure_among_completed": 0
+    }
+  }
+}
