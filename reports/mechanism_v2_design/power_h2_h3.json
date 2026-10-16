@@ -1,0 +1,28 @@
+{
+  "assumption": "Power of the mechanism H2 and H3 tests for the v2 main design (CPU; no model; pre-data).\ndocs/mechanism_v2/EXPERIMENT_SPEC.md \u00a76. H1 power is unchanged from reports/mechanism_v1_design/power_h1.json because\nthe H1 design (24 vertical-optimal states, 10 samples per arm per state) is unchanged.\n\nH2: d_s = WS(ydown) - WS(yup), each arm pooling 2 formats x 2 labellings x 5 samples = 20 samples per state.\nH3: d_s = [WA(pred,bare)-WA(pred,lab)] - [WA(nl,bare)-WA(nl,lab)], 10 samples per arm per format per state.\nBoth are one-sided sign-flip permutation tests at alpha 0.05 over the 24 vertical-optimal states, as in\nanalysis/mechanism.py.\n\nBehaviour model (ASSUMPTIONS, not pilot estimates):\n  H2: per-state y-up wrong-sign probability p_s ~ Beta(a, b), mean 0.10 or 0.20; y-down = min(p_s + delta, 1).\n  H3: NL bare WA ~ Beta mean 0.15 with no labelling effect; predicates bare WA ~ Beta mean 0.40 with effect delta.\n\n    python reports/mechanism_v2_design/power_h2_h3.py --out reports/mechanism_v2_design/power_h2_h3.json\n",
+  "reps": 400,
+  "permutations": 500,
+  "H2": {
+    "base_0.10": {
+      "0.0": 0.02,
+      "0.05": 0.74,
+      "0.1": 0.9925,
+      "0.15": 1.0,
+      "0.2": 1.0
+    },
+    "base_0.20": {
+      "0.0": 0.0325,
+      "0.05": 0.6075,
+      "0.1": 0.9625,
+      "0.15": 1.0,
+      "0.2": 1.0
+    }
+  },
+  "H3": {
+    "0.0": 0.055,
+    "0.05": 0.2125,
+    "0.1": 0.5875,
+    "0.15": 0.8275,
+    "0.2": 0.9775
+  }
+}

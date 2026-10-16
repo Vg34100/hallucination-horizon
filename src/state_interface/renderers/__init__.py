@@ -10,6 +10,7 @@ from state_interface.renderers.json_state import JsonRenderer
 from state_interface.renderers.key_value import KeyValueRenderer
 from state_interface.renderers.natural_language import NaturalLanguageRenderer
 from state_interface.renderers.mechanism_v1 import MECHANISM_V1
+from state_interface.renderers.mechanism_v2 import MECHANISM_V2
 from state_interface.renderers.predicates import PredicateRenderer
 
 PRIMARY_SERIALIZERS: tuple[str, ...] = ("natural_language", "json", "key_value", "predicates")
@@ -20,6 +21,8 @@ CALIBRATION_SERIALIZERS: tuple[str, ...] = ("ascii_grid", "natural_language_rowc
                                              "natural_language_yup_legal")
 # Mechanism experiment v1 (convention x axis labelling; docs/mechanism_v1/). Never primary serializers.
 MECHANISM_SERIALIZERS_V1: tuple[str, ...] = tuple(r.qualified_id for r in MECHANISM_V1)
+# Mechanism v2: mech1 with the wall list in one physical order under both conventions (docs/mechanism_v2/).
+MECHANISM_SERIALIZERS_V2: tuple[str, ...] = tuple(r.qualified_id for r in MECHANISM_V2)
 
 _REGISTRY: dict[str, Renderer] = {
     r.serializer_id: r
@@ -30,7 +33,7 @@ _REGISTRY: dict[str, Renderer] = {
 
 # Versioned registry: "id@version" -> renderer. A bare id means the v1 renderer
 # registered in _REGISTRY, so all pre-v2 configs and run identities are unchanged.
-_VERSIONED: dict[str, Renderer] = {r.qualified_id: r for r in list(_REGISTRY.values()) + list(FROZEN_V2) + list(MECHANISM_V1)}
+_VERSIONED: dict[str, Renderer] = {r.qualified_id: r for r in list(_REGISTRY.values()) + list(FROZEN_V2) + list(MECHANISM_V1) + list(MECHANISM_V2)}
 
 
 def get_renderer(serializer_ref: str) -> Renderer:
