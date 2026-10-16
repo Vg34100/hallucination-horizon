@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from state_interface.workflow.env import WorkflowState, apply, distances, ground_truth, is_legal
-from state_interface.workflow.render import INTERFACES, PARSER_ID, parse_final
+from state_interface.workflow.render import INTERFACES, LEGACY_IDENTITY_INTERFACES, PARSER_ID, parse_final
 
 RUNNER_VERSION = "wf_runner/v1"
 RULES_VERSION = "wf_episode_rules/v1"
@@ -110,8 +110,17 @@ class RunConfig:
     cap_offset: int = 4
     n_states: int | None = None
     interface: str = "wf1"  # serializer/prompt version (render.INTERFACES); wf1 identities are unchanged
+    generation: tuple[tuple[str, Any], ...] | None = None  # decoding settings; part of the identity from wf3 on
 
     def identity(self, bank_sha: str) -> dict[str, Any]:
+        ident = self._identity(bank_sha)
+        if self.interface not in LEGACY_IDENTITY_INTERFACES:
+            if self.generation is None:
+                raise ValueError(f"interface {self.interface} requires generation settings in the run identity")
+            ident["generation"] = dict(self.generation)
+        return ident
+
+    def _identity(self, bank_sha: str) -> dict[str, Any]:
         return {"runner": RUNNER_VERSION, "rules": RULES_VERSION, "template": INTERFACES[self.interface]["template"],
                 "parser": PARSER_ID, "serializers": [f"{s}@{self.interface}" for s in self.serializers],
                 "bank_sha256": bank_sha, "seed": self.seed,

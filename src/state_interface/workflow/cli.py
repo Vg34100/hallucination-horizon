@@ -111,7 +111,8 @@ def cmd_run(a) -> int:
     rc = RunConfig(name=c["name"] + ("-fake" if a.provider == "fake" else ""), bank_path=c["bank"]["path"],
                    serializers=tuple(c["serializers"]), samples_per_cell=c["samples_per_cell"],
                    episodes_per_cell=c["episodes_per_cell"], seed=c["seed"], model_id=model_id, n_states=n_states,
-                   interface=c.get("interface", "wf1"))
+                   interface=c.get("interface", "wf1"),
+                   generation=tuple(sorted(c["generation"].items())) if "generation" in c else None)
     out = run(rc, agent, c["output_dir"], meta)
     print(f"Run directory: {out}")
     return 0

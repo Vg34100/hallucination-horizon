@@ -546,7 +546,40 @@ def prompt_wf2(s: WorkflowState, serializer_id: str) -> str:
     return PROMPT_PREFIX + certify_wf2(s, serializer_id) + PROMPT_SUFFIX_WF2.format(catalogue=", ".join(all_actions(s)))
 
 
+# ================================================================================ interface wf3 --
+# wf2 pilot diagnosis (docs/workflow_v1/PILOT_RESULTS.md §4; design docs/workflow_v1/DESIGN_v3.md): in a planning
+# domain, "FINAL: <action>" was read as "the first step of a plan" and the remaining plan was often written after
+# it. wf3 changes ONLY the shared answer instruction, byte-identically for every format: it states that the answer
+# is the single next action in the current state and that nothing may follow the FINAL line. Serializers, the
+# action catalogue line and the strict parser (wf_final_line/v1) are unchanged from wf2.
+
+PROMPT_TEMPLATE_ID_WF3 = "wf_brief_reasoning_final/v3"
+PROMPT_SUFFIX_WF3 = (
+    "\n\nAvailable actions: {catalogue}\n"
+    "Choose the single next action to take in the current state. Do not answer with a plan or a sequence of "
+    "actions.\n"
+    "You may reason briefly before answering. Your reply must end with exactly this line, with nothing after it:\n"
+    "FINAL: <action>\n"
+    "where <action> is exactly one of the available actions, written exactly as listed above, as plain text "
+    "(no bold, quotes or code formatting)."
+)
+
+
+def certify_wf3(s: WorkflowState, serializer_id: str) -> str:
+    """wf3 serializers are the wf2 serializers (byte-identical renderings), certified the same way."""
+    return certify_wf2(s, serializer_id)
+
+
+def prompt_wf3(s: WorkflowState, serializer_id: str) -> str:
+    from state_interface.workflow.env import all_actions  # noqa: PLC0415
+
+    return PROMPT_PREFIX + certify_wf3(s, serializer_id) + PROMPT_SUFFIX_WF3.format(catalogue=", ".join(all_actions(s)))
+
+
 INTERFACES = {
     "wf1": {"serializers": SERIALIZERS, "certify": certify, "prompt": prompt, "template": PROMPT_TEMPLATE_ID},
     "wf2": {"serializers": SERIALIZERS_WF2, "certify": certify_wf2, "prompt": prompt_wf2, "template": PROMPT_TEMPLATE_ID_WF2},
+    "wf3": {"serializers": SERIALIZERS_WF2, "certify": certify_wf3, "prompt": prompt_wf3, "template": PROMPT_TEMPLATE_ID_WF3},
 }
+# interfaces whose run identity predates recording the generation settings (kept so their run ids are unchanged)
+LEGACY_IDENTITY_INTERFACES = frozenset({"wf1", "wf2"})

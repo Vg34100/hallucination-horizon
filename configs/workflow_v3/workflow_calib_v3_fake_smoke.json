@@ -1,0 +1,56 @@
+{
+  "bank": {
+    "name": "workflow_calib_v3",
+    "path": "data/workflow_banks/workflow_calib_v3.jsonl",
+    "purpose": "CALIBRATION / FEASIBILITY ONLY (wf3 re-pilot) - never paper-evaluation data. Future evaluation banks must exclude it.",
+    "n_states": 24,
+    "base_seed": 20261021,
+    "min_distance": 3,
+    "max_distance": 7,
+    "dead_end_fraction": 0.75,
+    "generator": {
+      "n_tasks": [
+        7,
+        9
+      ],
+      "min_legal": 3,
+      "max_optimal_fraction": 0.34,
+      "credits": [
+        1,
+        4
+      ],
+      "revoke_prob": 0.4
+    },
+    "_generator_note": "setting J (unchanged from workflow_calib_v2; reports/workflow_v2_design/tuning_log.json); generated ONCE with a fresh seed, no seed shopping",
+    "exclude_banks": [
+      "data/workflow_banks/workflow_calib_v1.jsonl",
+      "data/workflow_banks/workflow_calib_v2.jsonl"
+    ]
+  },
+  "interface": "wf3",
+  "serializers": [
+    "natural_language",
+    "json",
+    "key_value",
+    "predicates"
+  ],
+  "seed": 20261021,
+  "name": "wf3_calib_fake_smoke",
+  "_comment": "Pipeline check with the fake oracle agent (NOT evidence).",
+  "samples_per_cell": 5,
+  "episodes_per_cell": 2,
+  "n_states": null,
+  "output_dir": "results/workflow_v3/fake_smoke",
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_tokens": 2048
+  },
+  "fake": {
+    "epsilon": 0.2,
+    "parse_fail": 0.02,
+    "per_serializer_bias": {
+      "predicates": 0.15
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{"frozen_at": "2026-10-16T11:36:12-07:00", "design": "docs/workflow_v1/DESIGN_v3.md",
+ "bank": {"path": "data/workflow_banks/workflow_calib_v3.jsonl", "sha256": "0b24d889f55810d11ffeb98337b57ebb98d91c121d20ae6c540aeab14ae2a1b1"},
+ "configs": {"pilot": "ade3e0fe24e721d9932252cc67054886dc0341d4eb5b98f3bba7f4435d741e81", "attribution": "5350c24123dac640b0378486bd2fb242dcf6bdeb74f120736a14f34917076dde"},
+ "expected_run_ids": {"pilot": "wf3_pilot_qwen14b-3eb6757262", "attribution": "wf3_prompt_attribution_qwen14b-0ec7d76938"},
+ "analysis": ["src/state_interface/workflow/feasibility.py (pilot_feasibility, unchanged)", "reports/workflow_v2_pilot/verify_pilot.py", "reports/workflow_v2_pilot/diagnose_failures.py", "reports/workflow_v3_pilot/attribution.py"],
+ "tests": "400 passed, 1 skipped"}

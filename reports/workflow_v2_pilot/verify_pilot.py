@@ -1,10 +1,10 @@
-"""Independent integrity re-check of the wf2 workflow feasibility pilot (single-step samples).
+"""Independent integrity re-check of a workflow feasibility pilot (wf2 or later; single-step samples).
 
 Checks, without using any stored outcome field as input:
 * completeness: every (bank state, format, sample index 0..k-1) exists exactly once; no provider errors;
 * seeds follow the frozen formula; one load fingerprint, sampler and batch size;
 * state equivalence: each sample's stored state equals the bank start state, and the prompt hash equals the
-  hash of the wf2 prompt rebuilt now from that state (so all four formats saw the same certified state);
+  hash of the interface's prompt rebuilt now from that state (so all four formats saw the same certified state);
 * action labels: every legal-action answer string appears verbatim in every format's prompt;
 * re-scoring: the frozen parser and ground truth reproduce each stored parsed action and category.
 
@@ -18,7 +18,7 @@ from collections import Counter
 from pathlib import Path
 
 from state_interface.workflow.env import WorkflowState, ground_truth
-from state_interface.workflow.render import parse_final, prompt_wf2
+from state_interface.workflow.render import INTERFACES, parse_final
 from state_interface.workflow.run import classify, pool_seed
 
 
@@ -41,10 +41,13 @@ def main() -> int:
             s = WorkflowState.from_dict(json.loads(line)["state"])
             bank[s.state_id()] = s
     sers = [x.split("@")[0] for x in ident["serializers"]]
+    build_prompt = INTERFACES[ident["serializers"][0].split("@")[1]]["prompt"]
     k = ident["samples_per_cell"]
     smp = [json.loads(l) for l in (run / "samples.jsonl").read_text().splitlines()]
     cells = Counter((x["pool_key"][0], x["pool_key"][1], x["index"]) for x in smp)
-    expected = {(sid, f, i) for sid in bank for f in sers for i in range(k)}
+    n_states = ident.get("n_states")
+    bank_ids = list(bank)[:n_states] if n_states else list(bank)
+    expected = {(sid, f, i) for sid in bank_ids for f in sers for i in range(k)}
     if set(cells) != expected or any(v > 1 for v in cells.values()):
         problems.append(f"cells: {len(expected - set(cells))} missing, {len(set(cells) - expected)} unexpected, "
                         f"{sum(v > 1 for v in cells.values())} duplicated")
@@ -60,7 +63,7 @@ def main() -> int:
         if sid not in bank or s != bank[sid] or x["pool_key"][2] != sid:
             n_state_mismatch += 1
             continue
-        text = prompts.setdefault((sid, f), prompt_wf2(s, f))
+        text = prompts.setdefault((sid, f), build_prompt(s, f))
         n_prompt_mismatch += hashlib.sha256(text.encode()).hexdigest() != x["prompt_sha256"]
         n_seed += pool_seed(ident["seed"], ident["model_id"], sid, f, sid, x["index"]) != x["seed"]
         act, _ = parse_final(x["raw_output"], s)

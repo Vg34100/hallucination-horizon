@@ -1,0 +1,66 @@
+{
+  "bank": {
+    "name": "workflow_calib_v2",
+    "path": "data/workflow_banks/workflow_calib_v2.jsonl",
+    "purpose": "CALIBRATION / FEASIBILITY ONLY (wf2) - never paper-evaluation data. Future evaluation banks must exclude it.",
+    "n_states": 24,
+    "base_seed": 20261019,
+    "min_distance": 3,
+    "max_distance": 7,
+    "dead_end_fraction": 0.75,
+    "generator": {
+      "n_tasks": [
+        7,
+        9
+      ],
+      "min_legal": 3,
+      "max_optimal_fraction": 0.34,
+      "credits": [
+        1,
+        4
+      ],
+      "revoke_prob": 0.4
+    },
+    "_generator_note": "setting J_tasks7-9_scarce_revoke0.4_dead0.75: first setting passing F1-F5 on the design-only bank (reports/workflow_v2_design/tuning_log.json)",
+    "exclude_banks": [
+      "data/workflow_banks/workflow_calib_v1.jsonl"
+    ]
+  },
+  "interface": "wf3",
+  "serializers": [
+    "natural_language",
+    "json",
+    "key_value",
+    "predicates"
+  ],
+  "seed": 20261019,
+  "name": "wf3_prompt_attribution_qwen14b",
+  "_comment": "wf3 PROMPT-ATTRIBUTION ARM (descriptive; NOT a gate; NOT paper evidence). The wf3 prompt at 2048 tokens on the first 12 states of workflow_calib_v2, same seed as the wf2 pilot, paired by (state, format) with the wf2 pilot samples. Answers: does prompt v3 itself change output compliance, at the 1024-token counterfactual? 12 x 4 x 5 = 240 generations. Analysis: reports/workflow_v3_pilot/attribution.py (frozen before launch).",
+  "samples_per_cell": 5,
+  "episodes_per_cell": 0,
+  "n_states": 12,
+  "output_dir": "results/workflow_v3/attribution",
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_tokens": 2048
+  },
+  "model": {
+    "model_id": "qwen2.5-14b-instruct",
+    "provider": "huggingface",
+    "model": "Qwen/Qwen2.5-14B-Instruct",
+    "hf": {
+      "dtype": "bfloat16",
+      "quantization": "bnb_4bit",
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_compute_dtype": "bfloat16",
+      "bnb_4bit_use_double_quant": true,
+      "device_map": "cuda",
+      "chat_template": "require",
+      "local_files_only": true,
+      "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+      "sampler": "per_row_seeded_batch/v2",
+      "batch_size": 5
+    }
+  }
+}
