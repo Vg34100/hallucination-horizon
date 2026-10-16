@@ -1,0 +1,5 @@
+Config 'si_final_competence_gemma4_batched': 40 states x 1 serializers x 5 samples x 1 model(s) [gemma-4-12b-it]
+Created run si_final_competence_gemma4_batched-hf-0d6cf64f7e
+Cells planned this session: 200; already complete: 0; to generate: 200
+Model gemma-4-12b-it (huggingface: google/gemma-4-12B-it)
+error: failed to load 'google/gemma-4-12B-it': RuntimeError: unable to mmap 23919549408 bytes from file </home/pablo/.cache/huggingface/hub/models--google--gemma-4-12B-it/snapshots/707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7/model.safetensors>: Cannot allocate memory (12)

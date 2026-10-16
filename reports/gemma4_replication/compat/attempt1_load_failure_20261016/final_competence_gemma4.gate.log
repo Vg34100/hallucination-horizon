@@ -1,0 +1,2 @@
+usage: state_interface final-gate [-h] --run RUN [--gate GATE]
+state_interface final-gate: error: argument --run: expected one argument

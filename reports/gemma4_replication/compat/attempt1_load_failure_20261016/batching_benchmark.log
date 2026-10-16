@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/home/pablo/dev/spatial_failure/src/state_interface/models/huggingface.py", line 276, in _ensure_loaded
+    model = tf.AutoModelForCausalLM.from_pretrained(self.spec.model, **kwargs)
+  File "/home/pablo/dev/vidi/multi-modality/.venv/lib/python3.14/site-packages/transformers/models/auto/auto_factory.py", line 402, in from_pretrained
+    return model_class.from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/pablo/dev/vidi/multi-modality/.venv/lib/python3.14/site-packages/transformers/modeling_utils.py", line 4313, in from_pretrained
+    loading_info, disk_offload_index = cls._load_pretrained_model(model, state_dict, checkpoint_files, load_config)
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pablo/dev/vidi/multi-modality/.venv/lib/python3.14/site-packages/transformers/modeling_utils.py", line 4444, in _load_pretrained_model
+    file_pointer = safe_open(file, framework="pt", device=device, backend=backend)
+RuntimeError: unable to mmap 23919549408 bytes from file </home/pablo/.cache/huggingface/hub/models--google--gemma-4-12B-it/snapshots/707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7/model.safetensors>: Cannot allocate memory (12)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/pablo/dev/spatial_failure/src/state_interface/benchmarks/batching.py", line 159, in <module>
+    main()
+    ~~~~^^
+  File "/home/pablo/dev/spatial_failure/src/state_interface/benchmarks/batching.py", line 50, in main
+    pb._ensure_loaded()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/pablo/dev/spatial_failure/src/state_interface/models/huggingface.py", line 278, in _ensure_loaded
+    raise ProviderError(f"failed to load {self.spec.model!r}: {type(e).__name__}: {e}") from e
+state_interface.models.base.ProviderError: failed to load 'google/gemma-4-12B-it': RuntimeError: unable to mmap 23919549408 bytes from file </home/pablo/.cache/huggingface/hub/models--google--gemma-4-12B-it/snapshots/707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7/model.safetensors>: Cannot allocate memory (12)

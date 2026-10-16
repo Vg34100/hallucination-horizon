@@ -1,0 +1,3 @@
+usage: state_interface analyze [-h] --run RUN [--bootstrap BOOTSTRAP]
+                               [--permutations PERMUTATIONS]
+state_interface analyze: error: argument --run: expected one argument

@@ -1,0 +1,55 @@
+[ OK ] gemma-4-12b-it (huggingface: google/gemma-4-12B-it)
+       {
+         "requested_model": "google/gemma-4-12B-it",
+         "requested_revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+         "is_local_dir": false,
+         "resolved_snapshot": "/home/pablo/.cache/huggingface/hub/models--google--gemma-4-12B-it/snapshots/707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+         "config_commit_hash": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+         "model_type": "gemma4_unified",
+         "architectures": [
+           "Gemma4UnifiedForConditionalGeneration"
+         ],
+         "config_sha256": "5906538c82895f18a5f5e800675a10e7740002cab1d7764577bbeb641fed625a",
+         "tokenizer": {
+           "class": "GemmaTokenizer",
+           "name_or_path": "google/gemma-4-12B-it",
+           "vocab_size": 262144,
+           "bos_token": "<bos>",
+           "eos_token": "<eos>",
+           "has_chat_template": true,
+           "chat_template_sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+         },
+         "prompt_format": "chat_template",
+         "hf_settings": {
+           "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+           "tokenizer": null,
+           "dtype": "bfloat16",
+           "quantization": "bnb_4bit",
+           "bnb_4bit_quant_type": "nf4",
+           "bnb_4bit_compute_dtype": "bfloat16",
+           "bnb_4bit_use_double_quant": true,
+           "device_map": "cuda",
+           "attn_implementation": null,
+           "chat_template": "require",
+           "chat_template_kwargs": {},
+           "local_files_only": true,
+           "trust_remote_code": false,
+           "sampler": "per_row_seeded_batch/v2",
+           "batch_size": 5
+         },
+         "torch_version": "2.11.0+cu128",
+         "transformers_version": "5.17.0",
+         "accelerate_version": "1.15.0",
+         "bitsandbytes_version": "0.50.2",
+         "cuda_available": true,
+         "torch_cuda_version": "12.8",
+         "gpu": {
+           "name": "NVIDIA GeForce RTX 5080",
+           "total_memory_gb": 15.92,
+           "capability": [
+             12,
+             0
+           ],
+           "device_count": 1
+         }
+       }

@@ -1,0 +1,2220 @@
+{
+  "config": "configs/gemma4/poc_v2_gemma4_smoke.json",
+  "chat_format": "gemma4",
+  "tokenizer": {
+    "class": "GemmaTokenizer",
+    "name_or_path": "google/gemma-4-12B-it",
+    "vocab_size": 262144,
+    "bos_token": "<bos>",
+    "eos_token": "<eos>",
+    "has_chat_template": true,
+    "chat_template_sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+  },
+  "n_states": 10,
+  "n_prompts_audited": 40,
+  "problems": [],
+  "passed": true,
+  "smoke_cross_check": {},
+  "input_tokens_by_serializer": {
+    "json@v2": [
+      361,
+      326,
+      346,
+      343,
+      358,
+      346,
+      331,
+      334,
+      340,
+      337
+    ],
+    "key_value@v2": [
+      315,
+      268,
+      297,
+      291,
+      313,
+      297,
+      275,
+      281,
+      289,
+      283
+    ],
+    "natural_language@v2": [
+      323,
+      287,
+      309,
+      305,
+      321,
+      309,
+      293,
+      297,
+      303,
+      299
+    ],
+    "predicates@v2": [
+      358,
+      310,
+      335,
+      334,
+      351,
+      335,
+      318,
+      319,
+      327,
+      326
+    ]
+  },
+  "rows": [
+    {
+      "state_id": "gs_8d3cfe8e9e96",
+      "serializer": "natural_language@v2",
+      "model_input_sha256": "82c2e0c8a06b3e8563f729f0fbf8749dab15c1962ddcd12f5722cea734dcaf61",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 323,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_8d3cfe8e9e96",
+      "serializer": "json@v2",
+      "model_input_sha256": "75ec735779a4db95fe66ef45673ea02d62a2986f625363a94f7a0b1b33615735",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 361,
+      "leaks": [],
+      "json_valid": true,
+      "json_actions": {
+        "N": {
+          "dx": 0,
+          "dy": 1
+        },
+        "S": {
+          "dx": 0,
+          "dy": -1
+        },
+        "E": {
+          "dx": 1,
+          "dy": 0
+        },
+        "W": {
+          "dx": -1,
+          "dy": 0
+        }
+      },
+      "json_frame": [
+        "south_west",
+        "north"
+      ],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_8d3cfe8e9e96",
+      "serializer": "key_value@v2",
+      "model_input_sha256": "3e8033ceac4d684ab31fd061ff0a777db1e97839b83b017436c98b4f27261b30",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 315,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_8d3cfe8e9e96",
+      "serializer": "predicates@v2",
+      "model_input_sha256": "b98023c4c88cf936cb00e024e14eb3d7798859139f2d9ce135de481781c8fb6f",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 358,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_02740124575b",
+      "serializer": "natural_language@v2",
+      "model_input_sha256": "6a246f364a270ed6dfcd0ae78abca4acc3c7b4be8d8a0a969b3423868e9ab15e",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 287,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_02740124575b",
+      "serializer": "json@v2",
+      "model_input_sha256": "ce6d2ca264f1594466990b1cdd2a104fcfe66578e96c0cbf5aa96249e687aaaf",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 326,
+      "leaks": [],
+      "json_valid": true,
+      "json_actions": {
+        "N": {
+          "dx": 0,
+          "dy": 1
+        },
+        "S": {
+          "dx": 0,
+          "dy": -1
+        },
+        "E": {
+          "dx": 1,
+          "dy": 0
+        },
+        "W": {
+          "dx": -1,
+          "dy": 0
+        }
+      },
+      "json_frame": [
+        "south_west",
+        "north"
+      ],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_02740124575b",
+      "serializer": "key_value@v2",
+      "model_input_sha256": "4ba7c0c116dbd1940c8764c415015a8646a771dfb92c949b35bc4635e2e3b741",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 268,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_02740124575b",
+      "serializer": "predicates@v2",
+      "model_input_sha256": "901a6ce0c49d79617d6a7f3b8d49519e87733b87f822b20cb9d14ef78040b26a",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 310,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_c4b29d330f07",
+      "serializer": "natural_language@v2",
+      "model_input_sha256": "26d23da42cc96cc85c6e63455fb89fd6e9219a7bc30beb3cd41de8eaa8f999c8",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 309,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_c4b29d330f07",
+      "serializer": "json@v2",
+      "model_input_sha256": "c1c5df808b95ead0cfaba415765e939360bde446a3cc31b925e4f7da9bd7a276",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 346,
+      "leaks": [],
+      "json_valid": true,
+      "json_actions": {
+        "N": {
+          "dx": 0,
+          "dy": 1
+        },
+        "S": {
+          "dx": 0,
+          "dy": -1
+        },
+        "E": {
+          "dx": 1,
+          "dy": 0
+        },
+        "W": {
+          "dx": -1,
+          "dy": 0
+        }
+      },
+      "json_frame": [
+        "south_west",
+        "north"
+      ],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_c4b29d330f07",
+      "serializer": "key_value@v2",
+      "model_input_sha256": "8bba1cd62bec2cde5c85e0ccd4b9194dfc96b0d664299651606d59798ced821a",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 297,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_c4b29d330f07",
+      "serializer": "predicates@v2",
+      "model_input_sha256": "e23b2b62828a081ba0cce807fd31b3c99b50ee0e6c750b3f8688c03df2f526a9",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 335,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_cef7d9a473db",
+      "serializer": "natural_language@v2",
+      "model_input_sha256": "4a3247ff9a7ccfd8b8b270ae8c7abfb28156a5a639adb855df96bf69d20ceffb",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 305,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_cef7d9a473db",
+      "serializer": "json@v2",
+      "model_input_sha256": "3fb7a0f78849345aceed88ed5e4b0cd953e81926a42732ab0908b124293802be",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 343,
+      "leaks": [],
+      "json_valid": true,
+      "json_actions": {
+        "N": {
+          "dx": 0,
+          "dy": 1
+        },
+        "S": {
+          "dx": 0,
+          "dy": -1
+        },
+        "E": {
+          "dx": 1,
+          "dy": 0
+        },
+        "W": {
+          "dx": -1,
+          "dy": 0
+        }
+      },
+      "json_frame": [
+        "south_west",
+        "north"
+      ],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_cef7d9a473db",
+      "serializer": "key_value@v2",
+      "model_input_sha256": "3cf96cd8ef07436ae9be525fee701aa6125b2fc5895853c5cf675bee8cdca634",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 291,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_cef7d9a473db",
+      "serializer": "predicates@v2",
+      "model_input_sha256": "df1b8653675b83b943a6f6803b83f3eb3db4f824ed2ba709c07fc8f864bc4bfa",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 334,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_5c0a9887ad0c",
+      "serializer": "natural_language@v2",
+      "model_input_sha256": "e9f2602c50775adee86f57a13d1ac156be5246840b90017d04c303d202544f73",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 321,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_5c0a9887ad0c",
+      "serializer": "json@v2",
+      "model_input_sha256": "1f15a415fa360719ec139d032a6f395e1d02684b698ca8d58e56957ae87aa7de",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 358,
+      "leaks": [],
+      "json_valid": true,
+      "json_actions": {
+        "N": {
+          "dx": 0,
+          "dy": 1
+        },
+        "S": {
+          "dx": 0,
+          "dy": -1
+        },
+        "E": {
+          "dx": 1,
+          "dy": 0
+        },
+        "W": {
+          "dx": -1,
+          "dy": 0
+        }
+      },
+      "json_frame": [
+        "south_west",
+        "north"
+      ],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_5c0a9887ad0c",
+      "serializer": "key_value@v2",
+      "model_input_sha256": "5e4ce5794a3762de73d4b2b5a3c321df90f76855702a833630e62e58b27b561b",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 313,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_5c0a9887ad0c",
+      "serializer": "predicates@v2",
+      "model_input_sha256": "b8b44109edb2cc3aa2ae2661ff2b33de4f81037bf0758632e5a2fb62b387f7a7",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 351,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_42093768f551",
+      "serializer": "natural_language@v2",
+      "model_input_sha256": "fad1acf6bbdcb9697601fec3f517d4b9bd148136246a257a3c732fc51ad89515",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 309,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_42093768f551",
+      "serializer": "json@v2",
+      "model_input_sha256": "d83e79ab486dd6d5464920ecd44527dd9dade91ad5647a213c9459bab93b0262",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 346,
+      "leaks": [],
+      "json_valid": true,
+      "json_actions": {
+        "N": {
+          "dx": 0,
+          "dy": 1
+        },
+        "S": {
+          "dx": 0,
+          "dy": -1
+        },
+        "E": {
+          "dx": 1,
+          "dy": 0
+        },
+        "W": {
+          "dx": -1,
+          "dy": 0
+        }
+      },
+      "json_frame": [
+        "south_west",
+        "north"
+      ],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_42093768f551",
+      "serializer": "key_value@v2",
+      "model_input_sha256": "3f66e46b854c630c635121a2d7c845516c273ba866f008ec228a2f8fe9fe8200",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 297,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_42093768f551",
+      "serializer": "predicates@v2",
+      "model_input_sha256": "c2777c71a38c7e1bc3ddc8388a3e0ea577a1066b18629a2dcc7110410ae75b58",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 335,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_0500c0985917",
+      "serializer": "natural_language@v2",
+      "model_input_sha256": "67f320ca2b7fc5cb29d362d928968af50b78569c3ae0df1aa1095020bb17609a",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 293,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_0500c0985917",
+      "serializer": "json@v2",
+      "model_input_sha256": "09bfd04daf3085fea698d622f203c68ae0629a692e9d7bf9a3712b7f28036dcb",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 331,
+      "leaks": [],
+      "json_valid": true,
+      "json_actions": {
+        "N": {
+          "dx": 0,
+          "dy": 1
+        },
+        "S": {
+          "dx": 0,
+          "dy": -1
+        },
+        "E": {
+          "dx": 1,
+          "dy": 0
+        },
+        "W": {
+          "dx": -1,
+          "dy": 0
+        }
+      },
+      "json_frame": [
+        "south_west",
+        "north"
+      ],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_0500c0985917",
+      "serializer": "key_value@v2",
+      "model_input_sha256": "01c9a3d92552a2aa1de4055d30dcc87ec109cd7e0f51f39b2f5c1dac8d00e020",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 275,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_0500c0985917",
+      "serializer": "predicates@v2",
+      "model_input_sha256": "8bb5c07077b1161598d0e38c9a5ff01b9a774dfdd2dc4842249da3bfea1c258e",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 318,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_f675cc26ce60",
+      "serializer": "natural_language@v2",
+      "model_input_sha256": "65f398fb3c4252e279f2f877d7f8d5898f460826108386aa94c3e72cdd364b50",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 297,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_f675cc26ce60",
+      "serializer": "json@v2",
+      "model_input_sha256": "720dd9f65dcc968d0a36862ccc2c1b0a67d6d493306d3aaffff2dbf1dc0d2ef3",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 334,
+      "leaks": [],
+      "json_valid": true,
+      "json_actions": {
+        "N": {
+          "dx": 0,
+          "dy": 1
+        },
+        "S": {
+          "dx": 0,
+          "dy": -1
+        },
+        "E": {
+          "dx": 1,
+          "dy": 0
+        },
+        "W": {
+          "dx": -1,
+          "dy": 0
+        }
+      },
+      "json_frame": [
+        "south_west",
+        "north"
+      ],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_f675cc26ce60",
+      "serializer": "key_value@v2",
+      "model_input_sha256": "bdb1d84c0bb2cc4f7acae33a9118772ef2c6ede84a210d6b23d74e406bfb4a0f",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 281,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_f675cc26ce60",
+      "serializer": "predicates@v2",
+      "model_input_sha256": "7d91b317310af9a0ea81a1eb7c4fb122371968a53239652ef06b3a2fe0771016",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 319,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_cad651b07e3e",
+      "serializer": "natural_language@v2",
+      "model_input_sha256": "50007582ea324002800a4c6d0992b0eb6f2cf03d15a831f9578a3c0f77db31e1",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 303,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_cad651b07e3e",
+      "serializer": "json@v2",
+      "model_input_sha256": "a2006ee643917122bb53e2929c945d127af474face74823551d3f59ce272e372",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 340,
+      "leaks": [],
+      "json_valid": true,
+      "json_actions": {
+        "N": {
+          "dx": 0,
+          "dy": 1
+        },
+        "S": {
+          "dx": 0,
+          "dy": -1
+        },
+        "E": {
+          "dx": 1,
+          "dy": 0
+        },
+        "W": {
+          "dx": -1,
+          "dy": 0
+        }
+      },
+      "json_frame": [
+        "south_west",
+        "north"
+      ],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_cad651b07e3e",
+      "serializer": "key_value@v2",
+      "model_input_sha256": "63b8bafe7e6f691da705b2cf49bc5231658b64fcedf3711be4f4c03fe7fc9c57",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 289,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_cad651b07e3e",
+      "serializer": "predicates@v2",
+      "model_input_sha256": "52c9b9365794ae2cc48363d5ab6658307adcefc0747c7cba7852565f3b17bb0c",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 327,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_c7a5b51dccd6",
+      "serializer": "natural_language@v2",
+      "model_input_sha256": "8ee6cee8dfcc866bf460a9c43335948e4220c7bf7894a4c781c15921734ac361",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 299,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_c7a5b51dccd6",
+      "serializer": "json@v2",
+      "model_input_sha256": "200e5f2a87d6ffe57fd68d372dd64b66512ebef90aa143bb1b3691183c273e3c",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 337,
+      "leaks": [],
+      "json_valid": true,
+      "json_actions": {
+        "N": {
+          "dx": 0,
+          "dy": 1
+        },
+        "S": {
+          "dx": 0,
+          "dy": -1
+        },
+        "E": {
+          "dx": 1,
+          "dy": 0
+        },
+        "W": {
+          "dx": -1,
+          "dy": 0
+        }
+      },
+      "json_frame": [
+        "south_west",
+        "north"
+      ],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_c7a5b51dccd6",
+      "serializer": "key_value@v2",
+      "model_input_sha256": "9d8d07fee49293e25affaebfb1a2dc807331b37240d157d94d64b3c1e7fa8ed1",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 283,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "state_id": "gs_c7a5b51dccd6",
+      "serializer": "predicates@v2",
+      "model_input_sha256": "467834b23280b63320f9e9cae761c1378c57a3c4cefdd0068c324e59b43efbed",
+      "format": "chat_template",
+      "im_start_text": 2,
+      "im_end_text": 1,
+      "im_start_tokens": 2,
+      "im_end_tokens": 1,
+      "system_turns": 0,
+      "user_turns": 1,
+      "assistant_turns": 1,
+      "ends_with_assistant_header": true,
+      "user_content_is_exact_prompt": true,
+      "prompt_wrapper_is_template": true,
+      "state_block_recovered": true,
+      "role_words_in_state_block": false,
+      "tokenisation_lossless": true,
+      "input_tokens": 326,
+      "leaks": [],
+      "decoded_equals_canonical_plus_legal": true,
+      "canonical_deltas_after_decoding": [
+        [
+          "action_delta",
+          "E",
+          1,
+          0
+        ],
+        [
+          "action_delta",
+          "N",
+          0,
+          -1
+        ],
+        [
+          "action_delta",
+          "S",
+          0,
+          1
+        ],
+        [
+          "action_delta",
+          "W",
+          -1,
+          0
+        ]
+      ]
+    }
+  ]
+}
