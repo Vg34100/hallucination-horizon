@@ -1,0 +1,51 @@
+{
+  "state_id": "wf_68ceaebe068f",
+  "format": "predicates",
+  "seeds": [
+    9001,
+    9002,
+    9003,
+    9004,
+    9005
+  ],
+  "rows": [
+    {
+      "len_2048": 306,
+      "len_1024": 306,
+      "stop_2048": "eos",
+      "stop_1024": "eos",
+      "prefix_equal": true
+    },
+    {
+      "len_2048": 186,
+      "len_1024": 186,
+      "stop_2048": "eos",
+      "stop_1024": "eos",
+      "prefix_equal": true
+    },
+    {
+      "len_2048": 241,
+      "len_1024": 241,
+      "stop_2048": "eos",
+      "stop_1024": "eos",
+      "prefix_equal": true
+    },
+    {
+      "len_2048": 229,
+      "len_1024": 229,
+      "stop_2048": "eos",
+      "stop_1024": "eos",
+      "prefix_equal": true
+    },
+    {
+      "len_2048": 209,
+      "len_1024": 209,
+      "stop_2048": "eos",
+      "stop_1024": "eos",
+      "prefix_equal": true
+    }
+  ],
+  "any_row_over_1024": false,
+  "pass": true,
+  "load_fingerprint": "d497f945e4cb64b2"
+}

@@ -1,0 +1,100 @@
+{
+  "bank_name": "final_competence_v4",
+  "config": {
+    "base_seed": 20261024,
+    "detour_fraction": 0.3,
+    "exclude_banks": [
+      "data/state_banks/calibration_v1.jsonl",
+      "data/state_banks/direction_v1.jsonl",
+      "data/state_banks/final_competence_v1.jsonl",
+      "data/state_banks/final_competence_v2.jsonl",
+      "data/state_banks/final_competence_v3.jsonl",
+      "data/state_banks/legality_v1.jsonl",
+      "data/state_banks/mechanism_pilot_v1.jsonl",
+      "data/state_banks/mechanism_pilot_v2.jsonl",
+      "data/state_banks/mechanism_v1.jsonl",
+      "data/state_banks/planning_v2.jsonl",
+      "data/state_banks/poc_v1.jsonl",
+      "data/state_banks/poc_v2.jsonl",
+      "data/state_banks/rollout_v1.jsonl",
+      "data/state_banks/smoke_v1.jsonl",
+      "data/state_banks/tiny_v1.jsonl"
+    ],
+    "grid_sizes": [
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "max_attempts": 200000,
+    "max_branching_factor": 3,
+    "max_distance": 6,
+    "min_branching_factor": 2,
+    "min_distance": 2,
+    "n_states": 40,
+    "name": "final_competence_v4",
+    "path": "data/state_banks/final_competence_v4.jsonl",
+    "purpose": "CALIBRATION ONLY (Gemma 4 12B final competence gate) - NOT PAPER-EVALUATION DATA",
+    "tied_fraction": 0.1,
+    "wall_densities": [
+      0.1,
+      0.15,
+      0.2
+    ]
+  },
+  "distributions": {
+    "branching_factor": {
+      "2": 20,
+      "3": 20
+    },
+    "n_optimal_actions": {
+      "1": 36,
+      "2": 4
+    },
+    "shortest_distance": {
+      "2": 12,
+      "3": 7,
+      "4": 12,
+      "5": 7,
+      "6": 2
+    }
+  },
+  "generation_stats": {
+    "attempts": 1098,
+    "difficulty_class_counts": {
+      "detour|tied": 1,
+      "detour|unique": 11,
+      "direct|tied": 3,
+      "direct|unique": 25
+    },
+    "rejections": {
+      "branching_too_high": 148,
+      "branching_too_low": 77,
+      "distance_out_of_range": 195,
+      "duplicate": 0,
+      "in_excluded_bank": 0,
+      "stratum_full": 598,
+      "too_few_open_cells": 0,
+      "unreachable": 40
+    }
+  },
+  "generator": "uniform_random_walls/v1",
+  "jsonl_sha256": "f137a7176c0594ad3efd6218172b7a80a1f5b8ddf6bd490c2adff0fef5dd9e3d",
+  "n_greedy_misleading_states": 9,
+  "n_states": 40,
+  "n_tied_optimal_states": 4,
+  "record_schema": "state_bank_record/v1",
+  "state_schema": "canonical_grid_state/v1"
+}

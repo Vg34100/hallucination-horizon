@@ -1,0 +1,108 @@
+{
+  "_comment": "CALIBRATION ONLY - NOT paper-evaluation data. Gemma 4 12B-it competence gate on the UNCHANGED frozen interface (same as the Qwen2.5-14B and Phi-4 gates) on a FRESH bank final_competence_v4 (same generator settings, new seed, excludes every earlier bank). Only the models entry, name and bank differ from the Phi-4 gate config. Gate criteria UNCHANGED: configs/final_competence/gate_v1.json.",
+  "name": "si_final_competence_gemma4",
+  "state_bank": {
+    "name": "final_competence_v4",
+    "path": "data/state_banks/final_competence_v4.jsonl",
+    "purpose": "CALIBRATION ONLY (Gemma 4 12B final competence gate) - NOT PAPER-EVALUATION DATA",
+    "n_states": 40,
+    "base_seed": 20261024,
+    "grid_sizes": [
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "wall_densities": [
+      0.1,
+      0.15,
+      0.2
+    ],
+    "min_distance": 2,
+    "max_distance": 6,
+    "min_branching_factor": 2,
+    "max_branching_factor": 3,
+    "detour_fraction": 0.3,
+    "tied_fraction": 0.1,
+    "exclude_banks": [
+      "data/state_banks/calibration_v1.jsonl",
+      "data/state_banks/direction_v1.jsonl",
+      "data/state_banks/final_competence_v1.jsonl",
+      "data/state_banks/final_competence_v2.jsonl",
+      "data/state_banks/final_competence_v3.jsonl",
+      "data/state_banks/legality_v1.jsonl",
+      "data/state_banks/mechanism_pilot_v1.jsonl",
+      "data/state_banks/mechanism_pilot_v2.jsonl",
+      "data/state_banks/mechanism_v1.jsonl",
+      "data/state_banks/planning_v2.jsonl",
+      "data/state_banks/poc_v1.jsonl",
+      "data/state_banks/poc_v2.jsonl",
+      "data/state_banks/rollout_v1.jsonl",
+      "data/state_banks/smoke_v1.jsonl",
+      "data/state_banks/tiny_v1.jsonl"
+    ]
+  },
+  "serializers": [
+    "natural_language_yup_legal"
+  ],
+  "prompt_template": "brief_reasoning_final/v1",
+  "parser": "final_line/v1",
+  "samples_per_cell": 5,
+  "seed": 8,
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_tokens": 1024
+  },
+  "models": [
+    {
+      "model_id": "gemma-4-12b-it",
+      "provider": "huggingface",
+      "model": "google/gemma-4-12B-it",
+      "hf": {
+        "dtype": "bfloat16",
+        "quantization": "bnb_4bit",
+        "bnb_4bit_quant_type": "nf4",
+        "bnb_4bit_compute_dtype": "bfloat16",
+        "bnb_4bit_use_double_quant": true,
+        "device_map": "cuda",
+        "chat_template": "require",
+        "local_files_only": true,
+        "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7"
+      }
+    }
+  ],
+  "fake_models": [
+    {
+      "model_id": "fake-oracle",
+      "provider": "fake",
+      "model": "oracle",
+      "fake": {
+        "behavior": "oracle",
+        "epsilon": 0.1,
+        "prompt_template": "brief_reasoning_final/v1",
+        "answer_format": "final_line"
+      }
+    }
+  ],
+  "output_dir": "results/state_interface/final_competence",
+  "analysis": {
+    "bootstrap_samples": 2000,
+    "permutation_samples": 10,
+    "ci_level": 0.95,
+    "min_samples_for_js": 5,
+    "seed": 20261010
+  }
+}

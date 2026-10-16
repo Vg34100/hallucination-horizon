@@ -35,6 +35,12 @@ CHAT_FORMATS = {
                     "turns": {"system": 1, "user": 1, "assistant": 1}},
     "phi4_chatml": {"start": "<|im_start|>", "end": "<|im_end|>", "header": "<|im_start|>{role}<|im_sep|>", "footer": "<|im_end|>",
                     "turns": {"system": 0, "user": 1, "assistant": 1}},
+    # Gemma 4: "<bos><|turn>user\n{content}<turn|>\n<|turn>model\n<|channel>thought\n<channel|>" with thinking off
+    # (the template default). The assistant role is called "model"; the generation prompt ends with an EMPTY
+    # thought channel, which is the vendor's non-thinking mode. No default system turn.
+    "gemma4": {"start": "<|turn>", "end": "<turn|>", "header": "<|turn>{role}\n", "footer": "<turn|>\n",
+               "roles": {"assistant": "model"}, "assistant_header": "<|turn>model\n<|channel>thought\n<channel|>",
+               "turns": {"system": 0, "user": 1, "assistant": 1}},
 }
 
 LEAK_PATTERNS = [r"\boptimal\b", r"\bshortest\b", r"\bdistance\b", r"\bbest (action|move)\b", r"\bhint\b",
@@ -55,7 +61,9 @@ def main() -> None:
     pre = prov.preflight()
     tok = prov.tokenizer
     special = {t: tok.convert_tokens_to_ids(t) for t in (cf["start"], cf["end"])}
-    hdr = {role: cf["header"].format(role=role) for role in ("system", "user", "assistant")}
+    hdr = {role: cf["header"].format(role=cf.get("roles", {}).get(role, role)) for role in ("system", "user", "assistant")}
+    if "assistant_header" in cf:
+        hdr["assistant"] = cf["assistant_header"]
     prefix, suffix = TEMPLATES[cfg.prompt_template]
     recs, _ = load_state_bank(cfg.state_bank.path)
     problems: list[str] = []
@@ -72,12 +80,12 @@ def main() -> None:
                 "im_start_text": text.count(cf["start"]), "im_end_text": text.count(cf["end"]),
                 "im_start_tokens": ids.count(special[cf["start"]]), "im_end_tokens": ids.count(special[cf["end"]]),
                 "system_turns": text.count(hdr["system"]), "user_turns": text.count(hdr["user"]),
-                "assistant_turns": text.count(hdr["assistant"]),
+                "assistant_turns": text.count(cf["header"].format(role=cf.get("roles", {}).get("assistant", "assistant"))),
                 "ends_with_assistant_header": text.endswith(hdr["assistant"]),
                 "user_content_is_exact_prompt": f"{hdr['user']}{obs.prompt_text}{cf['footer']}" in text,
                 "prompt_wrapper_is_template": obs.prompt_text.startswith(prefix) and obs.prompt_text.endswith(suffix),
                 "state_block_recovered": extract_state_block(obs.prompt_text, cfg.prompt_template) == obs.state_text,
-                "role_words_in_state_block": bool(re.search(r"<\|im_|\b(system|assistant)\b", obs.state_text)),
+                "role_words_in_state_block": bool(re.search(r"<\|im_|\b(system|assistant)\b", obs.state_text)) or cf["start"] in obs.state_text,
                 "tokenisation_lossless": tok.decode(ids, skip_special_tokens=False) == text,
                 "input_tokens": len(ids),
                 "leaks": [p for p in LEAK_PATTERNS if re.search(p, obs.prompt_text, re.I)],
