@@ -1,0 +1,168 @@
+{
+  "status": "EXPLORATORY (post hoc, after the frozen analysis)",
+  "n_states": 200,
+  "E1_paired_rate_differences": {
+    "optimal:natural_language-json": {
+      "diff": 0.059,
+      "ci95": [
+        0.023999999999999997,
+        0.094
+      ]
+    },
+    "optimal:natural_language-key_value": {
+      "diff": 0.077,
+      "ci95": [
+        0.042,
+        0.111
+      ]
+    },
+    "optimal:natural_language-predicates": {
+      "diff": 0.11699999999999999,
+      "ci95": [
+        0.07899999999999999,
+        0.156
+      ]
+    },
+    "optimal:json-key_value": {
+      "diff": 0.018,
+      "ci95": [
+        -0.018,
+        0.051000000000000004
+      ]
+    },
+    "optimal:json-predicates": {
+      "diff": 0.057999999999999996,
+      "ci95": [
+        0.016999999999999994,
+        0.09899999999999999
+      ]
+    },
+    "optimal:key_value-predicates": {
+      "diff": 0.039999999999999994,
+      "ci95": [
+        -0.0010000000000000022,
+        0.08099999999999999
+      ]
+    },
+    "optimal:json-json_keyorder": {
+      "diff": 0.012999999999999998,
+      "ci95": [
+        -0.020000000000000004,
+        0.047999999999999994
+      ]
+    },
+    "dead_end:natural_language-json": {
+      "diff": -0.054,
+      "ci95": [
+        -0.079,
+        -0.028999999999999998
+      ]
+    },
+    "dead_end:natural_language-key_value": {
+      "diff": -0.043000000000000003,
+      "ci95": [
+        -0.067,
+        -0.02
+      ]
+    },
+    "dead_end:natural_language-predicates": {
+      "diff": -0.072,
+      "ci95": [
+        -0.1,
+        -0.043
+      ]
+    },
+    "dead_end:json-key_value": {
+      "diff": 0.011,
+      "ci95": [
+        -0.014000000000000002,
+        0.035
+      ]
+    },
+    "dead_end:json-predicates": {
+      "diff": -0.018,
+      "ci95": [
+        -0.045,
+        0.01
+      ]
+    },
+    "dead_end:key_value-predicates": {
+      "diff": -0.028999999999999998,
+      "ci95": [
+        -0.057,
+        -0.0009999999999999987
+      ]
+    },
+    "dead_end:json-json_keyorder": {
+      "diff": -0.007999999999999997,
+      "ci95": [
+        -0.032,
+        0.016000000000000004
+      ]
+    }
+  },
+  "E2_pairwise_exact_excess": {
+    "natural_language|json": {
+      "excess": 0.024650000000000005,
+      "ci95": [
+        0.010650000000000007,
+        0.03930000000000001
+      ]
+    },
+    "natural_language|key_value": {
+      "excess": 0.018050000000000007,
+      "ci95": [
+        0.004150000000000007,
+        0.03200000000000001
+      ]
+    },
+    "natural_language|predicates": {
+      "excess": 0.03685000000000001,
+      "ci95": [
+        0.017800000000000014,
+        0.059300000000000005
+      ]
+    },
+    "json|key_value": {
+      "excess": 0.021700000000000004,
+      "ci95": [
+        0.005400000000000002,
+        0.0408
+      ]
+    },
+    "json|predicates": {
+      "excess": 0.035100000000000006,
+      "ci95": [
+        0.016850000000000007,
+        0.05425000000000001
+      ]
+    },
+    "key_value|predicates": {
+      "excess": 0.03010000000000001,
+      "ci95": [
+        0.013650000000000008,
+        0.04795000000000001
+      ]
+    },
+    "json|json_keyorder": {
+      "excess": 0.016650000000000005,
+      "ci95": [
+        0.003300000000000007,
+        0.031400000000000004
+      ]
+    }
+  },
+  "E3_state_optimal_range": {
+    "primary_range_mean": 0.34299999999999997,
+    "primary_range_ci95": [
+      0.306,
+      0.377
+    ],
+    "placebo_absdiff_mean": 0.149,
+    "placebo_absdiff_ci95": [
+      0.124,
+      0.176
+    ],
+    "note": "a 4-way range is not comparable in scale to a 2-way absolute difference; descriptive"
+  }
+}

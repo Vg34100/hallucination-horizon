@@ -1,0 +1,319 @@
+{
+  "status": "workflow evaluation v1 analysis (frozen before data)",
+  "run": "results/workflow_eval_v1/wf3_eval_v1_qwen14b-b1f8cf3169",
+  "n_states": 200,
+  "serializers": [
+    "json",
+    "json_keyorder",
+    "key_value",
+    "natural_language",
+    "predicates"
+  ],
+  "samples_per_cell": 5,
+  "H_W1_PRIMARY_exact_excess": {
+    "same": 0.273625,
+    "cross": 0.30136666666666667,
+    "excess": 0.027741666666666664,
+    "excess_ci95": [
+      0.017791666666666664,
+      0.038816666666666666
+    ],
+    "p_one_sided": 0.000999000999000999,
+    "n_states": 200
+  },
+  "H_W2_quality_excess": {
+    "same": 0.250125,
+    "cross": 0.27976666666666666,
+    "excess": 0.029641666666666663,
+    "excess_ci95": [
+      0.019433333333333334,
+      0.04033333333333333
+    ],
+    "p_one_sided": 0.000999000999000999,
+    "n_states": 200
+  },
+  "H_W1_supported": true,
+  "NC1_placebo_pair_exact_excess": {
+    "same": 0.23575000000000002,
+    "cross": 0.2524,
+    "excess": 0.016650000000000005,
+    "excess_ci95": [
+      0.003550000000000002,
+      0.031100000000000006
+    ],
+    "p_one_sided": 0.006993006993006993,
+    "n_states": 200
+  },
+  "NC1_placebo_pair_quality_excess": {
+    "same": 0.21425,
+    "cross": 0.23320000000000002,
+    "excess": 0.018950000000000005,
+    "excess_ci95": [
+      0.005300000000000003,
+      0.034
+    ],
+    "p_one_sided": 0.000999000999000999,
+    "n_states": 200
+  },
+  "NC2_format_pairs_minus_placebo_pair": {
+    "estimate": 0.011091666666666668,
+    "ci95": [
+      -0.004974999999999998,
+      0.026383333333333335
+    ],
+    "p_one_sided": 0.08999100089991001,
+    "n_states": 200
+  },
+  "rates_by_serializer": {
+    "json": {
+      "optimal": {
+        "rate": 0.748,
+        "ci95": [
+          0.704,
+          0.791
+        ]
+      },
+      "suboptimal": {
+        "rate": 0.063,
+        "ci95": [
+          0.041,
+          0.08800000000000001
+        ]
+      },
+      "dead_end": {
+        "rate": 0.165,
+        "ci95": [
+          0.124,
+          0.20500000000000002
+        ]
+      },
+      "illegal": {
+        "rate": 0.023,
+        "ci95": [
+          0.012,
+          0.037000000000000005
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.001,
+        "ci95": [
+          0,
+          0.003
+        ]
+      },
+      "truncation": 0.001,
+      "output_tokens_mean": 157.811
+    },
+    "json_keyorder": {
+      "optimal": {
+        "rate": 0.735,
+        "ci95": [
+          0.686,
+          0.785
+        ]
+      },
+      "suboptimal": {
+        "rate": 0.078,
+        "ci95": [
+          0.052000000000000005,
+          0.105
+        ]
+      },
+      "dead_end": {
+        "rate": 0.17300000000000001,
+        "ci95": [
+          0.132,
+          0.216
+        ]
+      },
+      "illegal": {
+        "rate": 0.014,
+        "ci95": [
+          0.006,
+          0.024
+        ]
+      },
+      "parse_failure": {
+        "rate": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "truncation": 0,
+      "output_tokens_mean": 140.136
+    },
+    "key_value": {
+      "optimal": {
+        "rate": 0.73,
+        "ci95": [
+          0.683,
+          0.775
+        ]
+      },
+      "suboptimal": {
+        "rate": 0.097,
+        "ci95": [
+          0.07,
+          0.126
+        ]
+      },
+      "dead_end": {
+        "rate": 0.154,
+        "ci95": [
+          0.115,
+          0.193
+        ]
+      },
+      "illegal": {
+        "rate": 0.019,
+        "ci95": [
+          0.008,
+          0.032
+        ]
+      },
+      "parse_failure": {
+        "rate": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "truncation": 0,
+      "output_tokens_mean": 158.635
+    },
+    "natural_language": {
+      "optimal": {
+        "rate": 0.807,
+        "ci95": [
+          0.767,
+          0.845
+        ]
+      },
+      "suboptimal": {
+        "rate": 0.078,
+        "ci95": [
+          0.052000000000000005,
+          0.10300000000000001
+        ]
+      },
+      "dead_end": {
+        "rate": 0.111,
+        "ci95": [
+          0.079,
+          0.146
+        ]
+      },
+      "illegal": {
+        "rate": 0.004,
+        "ci95": [
+          0.001,
+          0.008
+        ]
+      },
+      "parse_failure": {
+        "rate": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "truncation": 0,
+      "output_tokens_mean": 150.849
+    },
+    "predicates": {
+      "optimal": {
+        "rate": 0.6900000000000001,
+        "ci95": [
+          0.648,
+          0.73
+        ]
+      },
+      "suboptimal": {
+        "rate": 0.108,
+        "ci95": [
+          0.082,
+          0.134
+        ]
+      },
+      "dead_end": {
+        "rate": 0.183,
+        "ci95": [
+          0.14600000000000002,
+          0.223
+        ]
+      },
+      "illegal": {
+        "rate": 0.019,
+        "ci95": [
+          0.008,
+          0.033
+        ]
+      },
+      "parse_failure": {
+        "rate": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "truncation": 0,
+      "output_tokens_mean": 187.51
+    }
+  },
+  "well_formed_only_exact_excess": {
+    "same": 0.273375,
+    "cross": 0.3009703703703704,
+    "excess": 0.027595370370370367,
+    "excess_ci95": [
+      0.017190740740740736,
+      0.03849166666666666
+    ],
+    "p_one_sided": 0.000999000999000999,
+    "n_states": 200
+  },
+  "strata": {
+    "d0_3_4": {
+      "n_states": 128,
+      "exact_excess": 0.027005208333333332,
+      "ci95": [
+        0.01602864583333333,
+        0.04014322916666666
+      ],
+      "optimal_rate": 0.781640625
+    },
+    "d0_5_7": {
+      "n_states": 72,
+      "exact_excess": 0.02905092592592592,
+      "ci95": [
+        0.010254629629629626,
+        0.0499074074074074
+      ],
+      "optimal_rate": 0.6763888888888889
+    },
+    "has_dead_end_action": {
+      "n_states": 180,
+      "exact_excess": 0.029888888888888885,
+      "ci95": [
+        0.019259259259259257,
+        0.04136111111111111
+      ],
+      "optimal_rate": 0.7388888888888889
+    },
+    "no_dead_end_action": {
+      "n_states": 20,
+      "exact_excess": 0.008416666666666663,
+      "ci95": [
+        -0.012666666666666677,
+        0.03008333333333333
+      ],
+      "optimal_rate": 0.7875
+    }
+  },
+  "baselines_optimal_rate": {
+    "uniform_legal": 0.2996190476190476,
+    "uniform_catalogue": 0.09977020202020202,
+    "first_legal_in_catalogue_order": 0.345
+  },
+  "baselines_note": "Exact. A format-independent policy has zero excess by construction; the optimal policy has optimal rate 1."
+}

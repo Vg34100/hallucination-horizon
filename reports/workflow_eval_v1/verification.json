@@ -1,0 +1,27 @@
+{
+  "run": "results/workflow_eval_v1/wf3_eval_v1_qwen14b-b1f8cf3169",
+  "n_samples": 5000,
+  "expected": 5000,
+  "uniform": {
+    "load_fingerprint": {
+      "d497f945e4cb64b2": 5000
+    },
+    "sampler": {
+      "per_row_seeded_batch/v2": 5000
+    },
+    "batch_size": {
+      "5": 5000
+    }
+  },
+  "state_mismatches": 0,
+  "prompt_hash_mismatches": 0,
+  "seed_mismatches": 0,
+  "reparse_mismatches": 0,
+  "rescore_mismatches": 0,
+  "prompts_missing_verbatim_label": 0,
+  "distinct_prompts_per_state": {
+    "5": 200
+  },
+  "problems": [],
+  "pass": true
+}
