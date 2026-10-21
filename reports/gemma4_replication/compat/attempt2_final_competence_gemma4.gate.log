@@ -1,0 +1,58 @@
+# Final competence gate: `si_final_competence_gemma4-hf-9898537708` (CALIBRATION ONLY - not paper-evaluation data)
+
+Gate `final_competence_gate/v1` (sha256 `84612f3a3a1f9c97…`, matches recorded hash: **True**; defined 2026-10-06T22:05:29+00:00).
+
+| criterion | value | pass |
+|---|---|---|
+| 1. parse failure <= 0.1 | 0.025 [0.000, 0.065] | PASS |
+| 2. optimal-action rate >= 0.75 | 0.975 [0.935, 1.000] | PASS |
+| 3. invalid-action rate <= 0.1 | 0.000 [0.000, 0.000] | PASS |
+| 4. CI low(model - best constant) > 0 | S: 0.650 [0.505, 0.800] | PASS |
+| 5. CI low(model - marginal-matched) > 0 | 0.701 [0.657, 0.737] | PASS |
+| 6. CI low(tracking index T) > 0 | 0.883 [0.796, 0.962] | PASS |
+
+## Gate result: **PASSED**
+
+## Baselines
+
+| policy | optimal | invalid | model − policy (optimal) |
+|---|---|---|---|
+| constant_E | 0.225 [0.100, 0.350] | 0.375 [0.225, 0.525] | 0.750 [0.605, 0.880] |
+| constant_N | 0.250 [0.125, 0.400] | 0.400 [0.250, 0.550] | 0.725 [0.585, 0.850] |
+| constant_S | 0.325 [0.175, 0.475] | 0.350 [0.200, 0.500] | 0.650 [0.505, 0.800] |
+| constant_W | 0.300 [0.175, 0.450] | 0.375 [0.225, 0.525] | 0.675 [0.520, 0.825] |
+| marginal_matched | 0.274 [0.251, 0.301] | 0.364 [0.326, 0.403] | 0.701 [0.657, 0.737] |
+| uniform_label | 0.275 [0.256, 0.300] | 0.375 [0.338, 0.412] | 0.700 [0.655, 0.738] |
+| uniform_valid (reference only, not gated) | 0.450 [0.417, 0.483] | 0.000 [0.000, 0.000] | 0.525 [0.470, 0.571] |
+
+## Choice conditional on action status
+
+| action | P(choose \| optimal) | P(choose \| valid-suboptimal) | P(choose \| invalid) |
+|---|---|---|---|
+| E | 0.778 (n=9) | 0.000 (n=16) | 0.000 (n=15) |
+| N | 0.980 (n=10) | 0.000 (n=14) | 0.000 (n=16) |
+| S | 0.892 (n=13) | 0.000 (n=13) | 0.000 (n=14) |
+| W | 0.883 (n=12) | 0.000 (n=13) | 0.000 (n=15) |
+
+- action distribution: {"<parse_failure>": 5, "E": 35, "N": 49, "S": 58, "W": 53}
+- tracking index T: 0.883 [0.796, 0.962]
+
+## By (unique) optimal direction
+
+| optimal | states | optimal rate | invalid | choices |
+|---|---|---|---|---|
+| E | 7 | 0.914 [0.743, 1.000] | 0.000 [0.000, 0.000] | {"<parse_failure>": 3, "E": 32} |
+| N | 8 | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] | {"N": 40} |
+| S | 10 | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] | {"S": 50} |
+| W | 11 | 0.964 [0.891, 1.000] | 0.000 [0.000, 0.000] | {"<parse_failure>": 2, "W": 53} |
+
+## Subsets
+
+| subset | states | optimal | invalid | parse failure |
+|---|---|---|---|---|
+| unique_optimal | 36 | 0.972 [0.928, 1.000] | 0.000 [0.000, 0.000] | 0.028 [0.000, 0.072] |
+| tied_optimal | 4 | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] |
+| direct | 28 | 0.979 [0.936, 1.000] | 0.000 [0.000, 0.000] | 0.021 [0.000, 0.064] |
+| detour | 12 | 0.967 [0.900, 1.000] | 0.000 [0.000, 0.000] | 0.033 [0.000, 0.100] |
+
+Wrote results/state_interface/final_competence/si_final_competence_gemma4-hf-9898537708/analysis/final_gate.md

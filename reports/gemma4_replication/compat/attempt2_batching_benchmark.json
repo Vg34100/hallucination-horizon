@@ -1,0 +1,133 @@
+{
+  "model": "/home/pablo/models/gemma-4-12B-it-707f0a3b-resharded",
+  "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+  "batch_size": 5,
+  "samples_per_cell": 5,
+  "n_states": 8,
+  "load_seconds": 21.4,
+  "bank": "data/state_banks/final_competence_v1.jsonl",
+  "serializer": "natural_language_yup_legal@v1",
+  "A_batch1_vs_generate": {
+    "n": 8,
+    "identical": 0,
+    "cases": [
+      {
+        "state_id": "gs_8d3cfe8e9e96",
+        "seed": 1575473943,
+        "identical": false,
+        "len_seq": 730,
+        "len_b1": 737,
+        "first_divergence": 31
+      },
+      {
+        "state_id": "gs_8d3cfe8e9e96",
+        "seed": 1159940268,
+        "identical": false,
+        "len_seq": 574,
+        "len_b1": 816,
+        "first_divergence": 187
+      },
+      {
+        "state_id": "gs_02740124575b",
+        "seed": 434780708,
+        "identical": false,
+        "len_seq": 287,
+        "len_b1": 325,
+        "first_divergence": 26
+      },
+      {
+        "state_id": "gs_02740124575b",
+        "seed": 234522795,
+        "identical": false,
+        "len_seq": 293,
+        "len_b1": 358,
+        "first_divergence": 250
+      },
+      {
+        "state_id": "gs_c4b29d330f07",
+        "seed": 1988902998,
+        "identical": false,
+        "len_seq": 479,
+        "len_b1": 465,
+        "first_divergence": 238
+      },
+      {
+        "state_id": "gs_c4b29d330f07",
+        "seed": 157091816,
+        "identical": false,
+        "len_seq": 1015,
+        "len_b1": 419,
+        "first_divergence": 20
+      },
+      {
+        "state_id": "gs_cef7d9a473db",
+        "seed": 2076620796,
+        "identical": false,
+        "len_seq": 364,
+        "len_b1": 433,
+        "first_divergence": 22
+      },
+      {
+        "state_id": "gs_cef7d9a473db",
+        "seed": 69386688,
+        "identical": false,
+        "len_seq": 466,
+        "len_b1": 449,
+        "first_divergence": 236
+      }
+    ]
+  },
+  "B_sequential": {
+    "wall_s": 1486.8,
+    "per_group_s_mean": 185.85,
+    "generations": 40,
+    "new_tokens_total": 20942,
+    "new_tokens_mean": 523.5,
+    "throughput_tokens_per_s": 14.1,
+    "generations_per_min": 1.61,
+    "peak_cuda_allocated_gb": 8.92,
+    "optimal_rate_descriptive": 0.975
+  },
+  "B_batched": {
+    "wall_s": 385.4,
+    "per_group_s_mean": 48.17,
+    "generations": 40,
+    "new_tokens_total": 20942,
+    "new_tokens_mean": 523.5,
+    "throughput_tokens_per_s": 54.3,
+    "generations_per_min": 6.23,
+    "peak_cuda_allocated_gb": 8.92,
+    "optimal_rate_descriptive": 0.975
+  },
+  "B_agreement": {
+    "pairs": 40,
+    "identical_token_ids": 40,
+    "identical_final_action": 40,
+    "first_divergence_positions": []
+  },
+  "speedup_wall": 3.86,
+  "C_batched_deterministic": [
+    true,
+    true
+  ],
+  "D_partial_group_invariant": [
+    true,
+    true,
+    true
+  ],
+  "E_row_independent_of_companions": [
+    true,
+    true,
+    true
+  ],
+  "extrapolation_hours": {
+    "200": {
+      "sequential": 2.07,
+      "batched": 0.54
+    },
+    "4000": {
+      "sequential": 41.31,
+      "batched": 10.71
+    }
+  }
+}

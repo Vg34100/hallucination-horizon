@@ -1,0 +1,13 @@
+=== gemma gate launcher 2026-10-21T13:05:51-07:00 commit 49cbcbd17a6df149920656263fc1999e66bf1165
+=== preflight ok=1 2026-10-21T13:06:03-07:00
+=== start 2026-10-21T13:06:03-07:00 commit 49cbcbd17a6df149920656263fc1999e66bf1165 dirty=0
+=== batching exit 0 2026-10-21T13:58:41-07:00
+=== numerics exit 0 2026-10-21T14:12:56-07:00
+=== final_competence_gemma4 run exit 0 2026-10-21T15:51:47-07:00
+RUN=results/state_interface/final_competence/si_final_competence_gemma4-hf-9898537708
+=== final_competence_gemma4 gate exit 0 (0=PASS, 3=FAIL) 2026-10-21T15:51:48-07:00
+=== final_competence_gemma4_batched run exit 0 2026-10-21T16:21:21-07:00
+RUN=results/state_interface/final_competence/si_final_competence_gemma4_batched-hf-5851c7d52a
+=== final_competence_gemma4_batched gate exit 0 (0=PASS, 3=FAIL) 2026-10-21T16:21:23-07:00
+=== exit code ALL-DONE 2026-10-21T16:21:23-07:00
+=== exit code GATE-CHAIN-DONE 0 2026-10-21T16:21:23-07:00

@@ -1,0 +1,160 @@
+# Matched-state analysis: `si_final_competence_gemma4_batched-hf-5851c7d52a`
+
+Analysis `poc_analysis/v4`, generated 2026-10-21T23:21:23+00:00. Intervals are 95% percentile bootstrap CIs resampling **states** (B=2000).
+
+Records: 200 total, 200 used, 0 transport-error records, 0 cells with only errors, 0 duplicates ignored.
+
+## Model `gemma-4-12b-it`
+
+40 states, 200 generations (1.000 of planned).
+
+### Competence check: state-blind baselines
+
+Criterion (pre-specified): competent iff model-minus-baseline optimal-rate CI lower bound > 0 for every state-blind baseline AND some action has P(choose|optimal) > P(choose|invalid).
+
+| policy | optimal rate | invalid rate | model − policy (optimal) |
+|---|---|---|---|
+| **model** | 0.985 [0.970, 1.000] | 0.000 [0.000, 0.000] | |
+| constant_N | 0.250 [0.125, 0.400] | 0.400 [0.250, 0.550] | 0.735 [0.590, 0.860] |
+| constant_S | 0.325 [0.175, 0.475] | 0.350 [0.200, 0.500] | 0.660 [0.520, 0.810] |
+| constant_E | 0.225 [0.100, 0.350] | 0.375 [0.225, 0.525] | 0.760 [0.625, 0.885] |
+| constant_W | 0.300 [0.175, 0.450] | 0.375 [0.225, 0.525] | 0.685 [0.540, 0.835] |
+| uniform_valid | 0.450 [0.417, 0.483] | 0.000 [0.000, 0.000] | 0.535 [0.499, 0.570] |
+| uniform_label | 0.275 [0.256, 0.300] | 0.375 [0.338, 0.412] | 0.710 [0.681, 0.735] |
+| marginal_matched | 0.278 [0.255, 0.303] | 0.370 [0.332, 0.409] | 0.707 [0.679, 0.733] |
+
+| action | P(choose \| optimal) | P(choose \| valid-suboptimal) | P(choose \| invalid) |
+|---|---|---|---|
+| N | 0.940 (n=10) | 0.000 (n=14) | 0.000 (n=16) |
+| S | 0.862 (n=13) | 0.015 (n=13) | 0.000 (n=14) |
+| E | 0.867 (n=9) | 0.000 (n=16) | 0.000 (n=15) |
+| W | 0.917 (n=12) | 0.000 (n=13) | 0.000 (n=15) |
+
+- calibration criterion: parse failure 0.010; model − best constant (S) 0.660 [0.520, 0.810]; model − marginal-matched 0.707 [0.679, 0.733]; tracking index T 0.896 [0.814, 0.969] -> **calibration-competent: True** ({'parse_failure_rate_le_0.10': True, 'beats_best_constant': True, 'beats_marginal_matched': True, 'tracking_index_positive': True})
+
+- beats all state-blind baselines: **True**; choice tracks state: **True**; state-dependent competence: **True**
+- action distribution: {"<parse_failure>": 2, "E": 39, "N": 47, "S": 57, "W": 55}
+
+### Accuracy by (unique) optimal action
+
+| optimal action | states | optimal rate | invalid | parse failure | choices |
+|---|---|---|---|---|---|
+| N | 8 | 0.975 [0.925, 1.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | {"N": 39, "S": 1} |
+| S | 10 | 0.980 [0.940, 1.000] | 0.000 [0.000, 0.000] | 0.020 [0.000, 0.060] | {"<parse_failure>": 1, "S": 49} |
+| E | 7 | 0.971 [0.914, 1.000] | 0.000 [0.000, 0.000] | 0.029 [0.000, 0.086] | {"<parse_failure>": 1, "E": 34} |
+| W | 11 | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | {"W": 55} |
+
+### Action-quality rates
+
+| serializer | parse failure | invalid | optimal |
+|---|---|---|---|
+| all | 0.010 [0.000, 0.025] | 0.000 [0.000, 0.000] | 0.985 [0.970, 1.000] |
+| natural_language_yup_legal | 0.010 [0.000, 0.025] | 0.000 [0.000, 0.000] | 0.985 [0.965, 1.000] |
+
+### Representation sensitivity
+
+| quantity | same-serializer | cross-serializer | excess (cross - same) | permutation p |
+|---|---|---|---|---|
+| exact action disagreement | n/a | n/a | n/a | n/a |
+| action quality disagreement | n/a | n/a | n/a | n/a |
+
+- Optimal-action retention: same-serializer 0.985 [0.969, 1.000], cross-serializer n/a
+- Per-state optimality spread (max - min optimal rate across serializers): n/a
+- Mean pairwise Jensen-Shannon (n >= 5 per serializer): n/a; permutation-null mean n/a; p = n/a
+
+### Pairwise exact-action disagreement (diagonal = same-serializer)
+
+| | natural_language_yup_legal |
+|---|---|
+| natural_language_yup_legal | 0.060 |
+
+### Pairwise action-quality disagreement (diagonal = same-serializer)
+
+| | natural_language_yup_legal |
+|---|---|
+| natural_language_yup_legal | 0.030 |
+
+### Pairwise optimal-action retention P(col optimal | row optimal)
+
+| | natural_language_yup_legal |
+|---|---|
+| natural_language_yup_legal | - |
+
+### Subgroup: unique_optimal (36 states)
+
+| quantity | same-serializer | cross-serializer | excess | permutation p |
+|---|---|---|---|---|
+| exact action disagreement | n/a | n/a | n/a | n/a |
+| action quality disagreement | n/a | n/a | n/a | n/a |
+
+- optimal rate 0.983 [0.967, 1.000]; invalid 0.000 [0.000, 0.000]; parse failure 0.011 [0.000, 0.028]
+- optimal rate by serializer: natural_language_yup_legal 0.983 [0.967, 1.000]
+- retention same 0.983 [0.966, 1.000], cross n/a; JS n/a (null n/a, p n/a)
+
+### Subgroup: tied_optimal (4 states)
+
+| quantity | same-serializer | cross-serializer | excess | permutation p |
+|---|---|---|---|---|
+| exact action disagreement | n/a | n/a | n/a | n/a |
+| action quality disagreement | n/a | n/a | n/a | n/a |
+
+- optimal rate 1.000 [1.000, 1.000]; invalid 0.000 [0.000, 0.000]; parse failure 0.000 [0.000, 0.000]
+- optimal rate by serializer: natural_language_yup_legal 1.000 [1.000, 1.000]
+- retention same 1.000 [1.000, 1.000], cross n/a; JS n/a (null n/a, p n/a)
+
+### Subgroup: detour (12 states)
+
+| quantity | same-serializer | cross-serializer | excess | permutation p |
+|---|---|---|---|---|
+| exact action disagreement | n/a | n/a | n/a | n/a |
+| action quality disagreement | n/a | n/a | n/a | n/a |
+
+- optimal rate 0.967 [0.917, 1.000]; invalid 0.000 [0.000, 0.000]; parse failure 0.017 [0.000, 0.050]
+- optimal rate by serializer: natural_language_yup_legal 0.967 [0.917, 1.000]
+- retention same 0.966 [0.909, 1.000], cross n/a; JS n/a (null n/a, p n/a)
+
+### Subgroup: direct (28 states)
+
+| quantity | same-serializer | cross-serializer | excess | permutation p |
+|---|---|---|---|---|
+| exact action disagreement | n/a | n/a | n/a | n/a |
+| action quality disagreement | n/a | n/a | n/a | n/a |
+
+- optimal rate 0.993 [0.979, 1.000]; invalid 0.000 [0.000, 0.000]; parse failure 0.007 [0.000, 0.021]
+- optimal rate by serializer: natural_language_yup_legal 0.993 [0.979, 1.000]
+- retention same 0.993 [0.978, 1.000], cross n/a; JS n/a (null n/a, p n/a)
+
+### Subgroup: greedy_misleading_EXPLORATORY (9 states)
+
+| quantity | same-serializer | cross-serializer | excess | permutation p |
+|---|---|---|---|---|
+| exact action disagreement | n/a | n/a | n/a | n/a |
+| action quality disagreement | n/a | n/a | n/a | n/a |
+
+- optimal rate 0.978 [0.933, 1.000]; invalid 0.000 [0.000, 0.000]; parse failure 0.000 [0.000, 0.000]
+- optimal rate by serializer: natural_language_yup_legal 0.978 [0.933, 1.000]
+- retention same 0.977 [0.929, 1.000], cross n/a; JS n/a (null n/a, p n/a)
+
+### Supplementary diagnostics (pre-specified before POC v2 results; not the primary estimand)
+
+- well-formed outputs only: same n/a, cross n/a, excess n/a (mean fraction well-formed 0.990)
+
+| serializer | n | parse failures (lenient-recoverable) | token-limit truncations | input tokens mean | output tokens mean / max |
+|---|---|---|---|---|---|
+| natural_language_yup_legal | 200 | 2 (0) | 3 | 305.1 | 488.7 / 1024 |
+
+### Exploratory breakdowns (not pre-registered)
+
+- by_tied_optimal = tied (n=4): exact excess n/a, quality excess n/a, optimal rate 1.000 [1.000, 1.000]
+- by_tied_optimal = unique (n=36): exact excess n/a, quality excess n/a, optimal rate 0.983 [0.967, 1.000]
+- by_difficulty_class = detour (n=12): exact excess n/a, quality excess n/a, optimal rate 0.967 [0.917, 1.000]
+- by_difficulty_class = direct (n=28): exact excess n/a, quality excess n/a, optimal rate 0.993 [0.979, 1.000]
+- by_greedy_misleading = aligned (n=31): exact excess n/a, quality excess n/a, optimal rate 0.987 [0.968, 1.000]
+- by_greedy_misleading = misleading (n=9): exact excess n/a, quality excess n/a, optimal rate 0.978 [0.933, 1.000]
+- by_branching_factor = 2 (n=20): exact excess n/a, quality excess n/a, optimal rate 0.980 [0.950, 1.000]
+- by_branching_factor = 3 (n=20): exact excess n/a, quality excess n/a, optimal rate 0.990 [0.970, 1.000]
+- by_distance_bin = 02-03 (n=19): exact excess n/a, quality excess n/a, optimal rate 1.000 [1.000, 1.000]
+- by_distance_bin = 04-06 (n=21): exact excess n/a, quality excess n/a, optimal rate 0.971 [0.943, 1.000]
+
+
+Wrote results/state_interface/final_competence/si_final_competence_gemma4_batched-hf-5851c7d52a/analysis/ (summary.json, report.md, state_level.csv, cell_level.csv, pairwise.csv, action_distributions.jsonl)
