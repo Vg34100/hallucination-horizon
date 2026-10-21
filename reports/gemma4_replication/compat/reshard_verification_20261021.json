@@ -1,0 +1,19 @@
+{
+ "n_tensors": 677,
+ "n_source_tensors": 677,
+ "all_source_tensors_present": true,
+ "mismatches": [],
+ "symlinks": [
+  ".gitattributes",
+  "README.md",
+  "chat_template.jinja",
+  "config.json",
+  "generation_config.json",
+  "processor_config.json",
+  "tokenizer.json",
+  "tokenizer_config.json"
+ ],
+ "symlinks_resolve": true,
+ "snapshot": "/home/pablo/.cache/huggingface/hub/models--google--gemma-4-12B-it/snapshots/707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+ "pass": true
+}

@@ -5,9 +5,11 @@ set -u
 cd ~/dev/spatial_failure
 HFPY=~/dev/vidi/multi-modality/.venv/bin/python
 LOG=${1:?log}
-GLOG=$(ls ~/pilot_logs/gemma4_gate_20261016_121047.log)
-until grep -q "GEMMA-GATE-DONE" $GLOG; do sleep 60; done
-while nvidia-smi --query-compute-apps=pid --format=csv,noheader | grep -q .; do sleep 15; done
+# OPERATIONAL FIX 2026-10-21 (no scientific change): the original version waited on a Gemma gate log that did not
+# exist yet (`ls` failed, GLOG was empty, and `grep` then blocked on stdin) and on nvidia-smi process listing, which is
+# always empty under WSL. It is now a standalone job: it is launched by hand only after the previous GPU job is
+# verified complete, and it refuses to start if another model process is running.
+source reports/ops/gpu_guard.sh >> $LOG
 M=reports/mechanism_v2_design/launch_manifest_main.json
 ok=1
 [ "$(sha256sum configs/mechanism_v2/mechanism_v2_qwen14b.json | cut -d' ' -f1)" = "$(python3 -c "import json;print(json.load(open('$M'))['config_sha256'])")" ] || ok=0
