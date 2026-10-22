@@ -1,0 +1,164 @@
+{
+ "analysis_version": "mechanism_analysis/v1",
+ "n_states": 48,
+ "n_vertical": 24,
+ "n_horizontal": 24,
+ "H1_PRIMARY_predicates_label_effect_on_wrong_axis_vertical": {
+  "estimate": 0.1625,
+  "ci95": [
+   0.05416666666666667,
+   0.26666666666666666
+  ],
+  "ci_lower_one_sided_95": 0.07083333333333335,
+  "p_one_sided": 0.0059994000599940004,
+  "n_states": 24
+ },
+ "H2_SECONDARY_ydown_minus_yup_wrong_sign_vertical": {
+  "estimate": 0.039583333333333345,
+  "ci95": [
+   -0.05833333333333333,
+   0.13958333333333334
+  ],
+  "ci_lower_one_sided_95": -0.041666666666666664,
+  "p_one_sided": 0.23247675232476753,
+  "n_states": 24
+ },
+ "H3_SECONDARY_label_effect_predicates_minus_nl": {
+  "estimate": 0.18333333333333335,
+  "ci95": [
+   0.1,
+   0.2625
+  ],
+  "ci_lower_one_sided_95": 0.11666666666666668,
+  "p_one_sided": 9.999000099990002e-05,
+  "n_states": 24
+ },
+ "CONTROL_horizontal_predicates_label_effect_on_wrong_axis": {
+  "estimate": -0.04583333333333333,
+  "ci95": [
+   -0.12083333333333333,
+   0.029166666666666678
+  ],
+  "ci_lower_one_sided_95": -0.10833333333333334,
+  "p_one_sided": 0.8978102189781022,
+  "n_states": 24
+ },
+ "descriptive_means": {
+  "vertical_optimal": {
+   "natural_language|yup|bare": {
+    "optimal": 0.725,
+    "wrong_axis": 0.09166666666666667,
+    "wrong_sign": 0.16666666666666669,
+    "illegal": 0.016666666666666666,
+    "parse_failure": 0.016666666666666666
+   },
+   "natural_language|yup|labelled": {
+    "optimal": 0.775,
+    "wrong_axis": 0.15,
+    "wrong_sign": 0.075,
+    "illegal": 0.025,
+    "parse_failure": 0.0
+   },
+   "natural_language|ydown|bare": {
+    "optimal": 0.7,
+    "wrong_axis": 0.175,
+    "wrong_sign": 0.11666666666666667,
+    "illegal": 0.025,
+    "parse_failure": 0.008333333333333333
+   },
+   "natural_language|ydown|labelled": {
+    "optimal": 0.675,
+    "wrong_axis": 0.15833333333333333,
+    "wrong_sign": 0.16666666666666666,
+    "illegal": 0.03333333333333333,
+    "parse_failure": 0.0
+   },
+   "predicates|yup|bare": {
+    "optimal": 0.4083333333333333,
+    "wrong_axis": 0.44166666666666665,
+    "wrong_sign": 0.14166666666666666,
+    "illegal": 0.19166666666666668,
+    "parse_failure": 0.008333333333333333
+   },
+   "predicates|yup|labelled": {
+    "optimal": 0.5166666666666667,
+    "wrong_axis": 0.275,
+    "wrong_sign": 0.175,
+    "illegal": 0.15,
+    "parse_failure": 0.03333333333333333
+   },
+   "predicates|ydown|bare": {
+    "optimal": 0.325,
+    "wrong_axis": 0.44166666666666665,
+    "wrong_sign": 0.16666666666666669,
+    "illegal": 0.275,
+    "parse_failure": 0.06666666666666667
+   },
+   "predicates|ydown|labelled": {
+    "optimal": 0.4,
+    "wrong_axis": 0.2833333333333333,
+    "wrong_sign": 0.26666666666666666,
+    "illegal": 0.21666666666666667,
+    "parse_failure": 0.05
+   }
+  },
+  "horizontal_optimal": {
+   "natural_language|yup|bare": {
+    "optimal": 0.8,
+    "wrong_axis": 0.06666666666666667,
+    "wrong_sign": 0.125,
+    "illegal": 0.025,
+    "parse_failure": 0.008333333333333333
+   },
+   "natural_language|yup|labelled": {
+    "optimal": 0.8416666666666667,
+    "wrong_axis": 0.058333333333333334,
+    "wrong_sign": 0.09166666666666667,
+    "illegal": 0.025,
+    "parse_failure": 0.008333333333333333
+   },
+   "natural_language|ydown|bare": {
+    "optimal": 0.775,
+    "wrong_axis": 0.10833333333333334,
+    "wrong_sign": 0.1,
+    "illegal": 0.008333333333333333,
+    "parse_failure": 0.016666666666666666
+   },
+   "natural_language|ydown|labelled": {
+    "optimal": 0.825,
+    "wrong_axis": 0.075,
+    "wrong_sign": 0.1,
+    "illegal": 0.008333333333333333,
+    "parse_failure": 0.0
+   },
+   "predicates|yup|bare": {
+    "optimal": 0.725,
+    "wrong_axis": 0.15,
+    "wrong_sign": 0.10833333333333334,
+    "illegal": 0.10833333333333334,
+    "parse_failure": 0.016666666666666666
+   },
+   "predicates|yup|labelled": {
+    "optimal": 0.6583333333333333,
+    "wrong_axis": 0.20833333333333334,
+    "wrong_sign": 0.1,
+    "illegal": 0.15833333333333333,
+    "parse_failure": 0.03333333333333333
+   },
+   "predicates|ydown|bare": {
+    "optimal": 0.6666666666666666,
+    "wrong_axis": 0.18333333333333335,
+    "wrong_sign": 0.14166666666666666,
+    "illegal": 0.10833333333333334,
+    "parse_failure": 0.008333333333333333
+   },
+   "predicates|ydown|labelled": {
+    "optimal": 0.625,
+    "wrong_axis": 0.21666666666666667,
+    "wrong_sign": 0.14166666666666666,
+    "illegal": 0.14166666666666666,
+    "parse_failure": 0.016666666666666666
+   }
+  }
+ }
+}

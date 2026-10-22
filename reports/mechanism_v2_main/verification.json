@@ -1,0 +1,32 @@
+{
+  "run": "results/state_interface/mechanism_v2/si_mech_v2_qwen14b-hf-3b109d8eb9",
+  "run_id": "si_mech_v2_qwen14b-hf-3b109d8eb9",
+  "n_states": 48,
+  "serializers": [
+    "natural_language_yup_bare",
+    "natural_language_yup_labelled",
+    "natural_language_ydown_bare",
+    "natural_language_ydown_labelled",
+    "predicates_yup_bare",
+    "predicates_yup_labelled",
+    "predicates_ydown_bare",
+    "predicates_ydown_labelled"
+  ],
+  "samples_per_cell": 5,
+  "n_generations": 1920,
+  "expected_generations": 1920,
+  "status": {
+    "ok": 1920
+  },
+  "stop_reason": {
+    "eos": 1899,
+    "length": 21
+  },
+  "batch_real_rows": {
+    "5": 1920
+  },
+  "load_fingerprint": "a30504cfb4d54e6a",
+  "exit_code_0_in_log": true,
+  "problems": [],
+  "pass": true
+}

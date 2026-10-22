@@ -1,0 +1,272 @@
+{
+  "status": "SUPPLEMENTARY (pre-specified); qualifies H1-H3; primary tests are analysis/mechanism.py",
+  "n_states": 48,
+  "n_vertical": 24,
+  "n_horizontal": 24,
+  "S1_parsed_only": {
+    "H1": {
+      "estimate": 0.15833333333333333,
+      "ci95": [
+        0.04340277777777777,
+        0.2659722222222222
+      ],
+      "ci_lower_one_sided_95": 0.06006944444444444,
+      "p_one_sided": 0.0081991800819918,
+      "n_states": 24
+    },
+    "H2": {
+      "estimate": 0.04583333333333334,
+      "ci95": [
+        -0.05138888888888889,
+        0.13958333333333334
+      ],
+      "ci_lower_one_sided_95": -0.03611111111111111,
+      "p_one_sided": 0.19638036196380362,
+      "n_states": 24
+    },
+    "H3": {
+      "estimate": 0.17604166666666665,
+      "ci95": [
+        0.08923611111111111,
+        0.26631944444444444
+      ],
+      "ci_lower_one_sided_95": 0.1013888888888889,
+      "p_one_sided": 0.0004999500049995,
+      "n_states": 24
+    },
+    "H1_control_horizontal": {
+      "estimate": -0.05243055555555555,
+      "ci95": [
+        -0.1267361111111111,
+        0.02083333333333335
+      ],
+      "ci_lower_one_sided_95": -0.11527777777777778,
+      "p_one_sided": 0.9116088391160884,
+      "n_states": 24
+    }
+  },
+  "S2_parse_failure_bare_minus_labelled_predicates_vertical": {
+    "pf": {
+      "estimate": -0.004166666666666667,
+      "ci95": [
+        -0.037500000000000006,
+        0.029166666666666667
+      ],
+      "ci_lower_one_sided_95": -0.03333333333333333,
+      "p_one_sided": 0.676932306769323,
+      "n_states": 24
+    },
+    "trunc": {
+      "estimate": 0.008333333333333333,
+      "ci95": [
+        -0.020833333333333336,
+        0.03333333333333333
+      ],
+      "ci_lower_one_sided_95": -0.016666666666666666,
+      "p_one_sided": 0.3872612738726127,
+      "n_states": 24
+    },
+    "fmt": {
+      "estimate": -0.0125,
+      "ci95": [
+        -0.037500000000000006,
+        0.008333333333333333
+      ],
+      "ci_lower_one_sided_95": -0.03333333333333333,
+      "p_one_sided": 0.9086091390860914,
+      "n_states": 24
+    }
+  },
+  "S3_H1_at_1024_counterfactual": {
+    "estimate": 0.1625,
+    "ci95": [
+      0.054166666666666675,
+      0.2625
+    ],
+    "ci_lower_one_sided_95": 0.075,
+    "p_one_sided": 0.0047995200479952005,
+    "n_states": 24
+  },
+  "S4_output_tokens_bare_minus_labelled_predicates_vertical": {
+    "estimate": 9.816666666666668,
+    "ci95": [
+      -19.745833333333348,
+      43.6625
+    ],
+    "ci_lower_one_sided_95": -15.48749999999999,
+    "p_one_sided": 0.28317168283171684,
+    "n_states": 24
+  },
+  "S4_tokens_by_cell": {
+    "natural_language|yup|bare": {
+      "input": 301.75,
+      "output": 329.2416666666667
+    },
+    "natural_language|yup|labelled": {
+      "input": 320.6875,
+      "output": 321.8125
+    },
+    "natural_language|ydown|bare": {
+      "input": 301.75,
+      "output": 327.0416666666667
+    },
+    "natural_language|ydown|labelled": {
+      "input": 320.6875,
+      "output": 331.825
+    },
+    "predicates|yup|bare": {
+      "input": 293.9375,
+      "output": 416.075
+    },
+    "predicates|yup|labelled": {
+      "input": 306.5625,
+      "output": 410.075
+    },
+    "predicates|ydown|bare": {
+      "input": 293.9375,
+      "output": 447.77916666666664
+    },
+    "predicates|ydown|labelled": {
+      "input": 306.5625,
+      "output": 440.00416666666666
+    }
+  },
+  "S5_by_optimal_direction": {
+    "N": {
+      "natural_language|yup|bare": {
+        "wa": 0.11666666666666667,
+        "ws": 0.08333333333333333
+      },
+      "natural_language|yup|labelled": {
+        "wa": 0.2,
+        "ws": 0.016666666666666666
+      },
+      "natural_language|ydown|bare": {
+        "wa": 0.2,
+        "ws": 0.08333333333333333
+      },
+      "natural_language|ydown|labelled": {
+        "wa": 0.23333333333333334,
+        "ws": 0.18333333333333335
+      },
+      "predicates|yup|bare": {
+        "wa": 0.43333333333333335,
+        "ws": 0.1
+      },
+      "predicates|yup|labelled": {
+        "wa": 0.2833333333333333,
+        "ws": 0.11666666666666667
+      },
+      "predicates|ydown|bare": {
+        "wa": 0.4,
+        "ws": 0.25
+      },
+      "predicates|ydown|labelled": {
+        "wa": 0.2833333333333333,
+        "ws": 0.4
+      }
+    },
+    "S": {
+      "natural_language|yup|bare": {
+        "wa": 0.06666666666666667,
+        "ws": 0.25
+      },
+      "natural_language|yup|labelled": {
+        "wa": 0.1,
+        "ws": 0.13333333333333333
+      },
+      "natural_language|ydown|bare": {
+        "wa": 0.15,
+        "ws": 0.15
+      },
+      "natural_language|ydown|labelled": {
+        "wa": 0.08333333333333334,
+        "ws": 0.15
+      },
+      "predicates|yup|bare": {
+        "wa": 0.45,
+        "ws": 0.18333333333333335
+      },
+      "predicates|yup|labelled": {
+        "wa": 0.26666666666666666,
+        "ws": 0.23333333333333334
+      },
+      "predicates|ydown|bare": {
+        "wa": 0.48333333333333334,
+        "ws": 0.08333333333333334
+      },
+      "predicates|ydown|labelled": {
+        "wa": 0.2833333333333333,
+        "ws": 0.13333333333333333
+      }
+    },
+    "E": {
+      "natural_language|yup|bare": {
+        "wa": 0.08333333333333334,
+        "ws": 0.08333333333333334
+      },
+      "natural_language|yup|labelled": {
+        "wa": 0.06666666666666667,
+        "ws": 0.06666666666666667
+      },
+      "natural_language|ydown|bare": {
+        "wa": 0.11666666666666667,
+        "ws": 0.06666666666666667
+      },
+      "natural_language|ydown|labelled": {
+        "wa": 0.1,
+        "ws": 0.08333333333333333
+      },
+      "predicates|yup|bare": {
+        "wa": 0.13333333333333333,
+        "ws": 0.08333333333333333
+      },
+      "predicates|yup|labelled": {
+        "wa": 0.18333333333333335,
+        "ws": 0.1
+      },
+      "predicates|ydown|bare": {
+        "wa": 0.13333333333333333,
+        "ws": 0.15000000000000002
+      },
+      "predicates|ydown|labelled": {
+        "wa": 0.18333333333333335,
+        "ws": 0.15
+      }
+    },
+    "W": {
+      "natural_language|yup|bare": {
+        "wa": 0.05,
+        "ws": 0.16666666666666669
+      },
+      "natural_language|yup|labelled": {
+        "wa": 0.05,
+        "ws": 0.11666666666666667
+      },
+      "natural_language|ydown|bare": {
+        "wa": 0.1,
+        "ws": 0.13333333333333333
+      },
+      "natural_language|ydown|labelled": {
+        "wa": 0.05,
+        "ws": 0.11666666666666667
+      },
+      "predicates|yup|bare": {
+        "wa": 0.16666666666666669,
+        "ws": 0.13333333333333333
+      },
+      "predicates|yup|labelled": {
+        "wa": 0.23333333333333334,
+        "ws": 0.09999999999999999
+      },
+      "predicates|ydown|bare": {
+        "wa": 0.23333333333333334,
+        "ws": 0.13333333333333333
+      },
+      "predicates|ydown|labelled": {
+        "wa": 0.25,
+        "ws": 0.13333333333333333
+      }
+    }
+  }
+}
