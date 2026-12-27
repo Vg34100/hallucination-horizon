@@ -1,0 +1,37 @@
+{
+ "purpose": "Launch manifest for gridworld placebo v1 (docs/placebo_v1/SPEC.md). Written BEFORE any placebo output.",
+ "written": "2026-12-27",
+ "bank_sha256": "2ad1bf0176b3eb75f4c56b1dd44515529a94e2cd7f6a94122ce3f701c09a7b93",
+ "frozen_poc_v2_run": "results/state_interface/poc_v2/si_poc_v2_qwen14b-hf-db1b8c434b",
+ "hashes_sha256": {
+  "src/state_interface/renderers/placebo_v2.py": "3a8e705882702046221092f5c0df0b651af7fda11d3beb7b504460fef66641d0",
+  "reports/placebo_v1/analysis.py": "d2cf590926098359336d773aace01c051d71ae09928f5a8e91137a73a7efa2c0",
+  "reports/placebo_v1/repro_check.py": "fc32ea6ced94d87ac6ccc55be0bb47ee1b46da78b2cdafd5470ecebd154dd3f6",
+  "docs/placebo_v1/SPEC.md": "f46f10e48157a8a57b96401c6a594fc022bc8f291962368f560ef17baed19470",
+  "reports/placebo_v1/launch.sh": "b46b06139443a1a77ae87d026742a2dd17ab7f21bdb140e9ec17942a17dac4f0",
+  "requirements-hf.lock.txt": "154fe76308d5728e470fe917dd901db4c2ff6737aa4a75a07b3c48fce4310ed6"
+ },
+ "runs": {
+  "repro": {
+   "config": "configs/placebo_v1/placebo_v1_repro_qwen14b.json",
+   "config_sha256": "b90140ffb01f2c9a0847a69b665e25d08adb3f44ce5cd367683376dd0dfaf836",
+   "expected_run_id": "si_placebo_v1_repro_qwen14b-hf-764a0fcaf7",
+   "expected_run_dir": "results/state_interface/placebo_v1/si_placebo_v1_repro_qwen14b-hf-764a0fcaf7",
+   "generations": 100
+  },
+  "keyorder": {
+   "config": "configs/placebo_v1/placebo_v1_qwen14b.json",
+   "config_sha256": "48ed3513359c46deda50eaadf3b3edfd59a21b982cd35199bd3134dc2dcd6265",
+   "expected_run_id": "si_placebo_v1_qwen14b-hf-f0ddc92283",
+   "expected_run_dir": "results/state_interface/placebo_v1/si_placebo_v1_qwen14b-hf-f0ddc92283",
+   "generations": 1000
+  },
+  "fresh": {
+   "config": "configs/placebo_v1/placebo_v1_fresh_qwen14b.json",
+   "config_sha256": "2655919f77b290c7bd8f9291aa3d529fba30b3d48d637fd2e63355bcc3abc8d4",
+   "expected_run_id": "si_placebo_v1_fresh_qwen14b-hf-803659c19e",
+   "expected_run_dir": "results/state_interface/placebo_v1/si_placebo_v1_fresh_qwen14b-hf-803659c19e",
+   "generations": 2000
+  }
+ }
+}

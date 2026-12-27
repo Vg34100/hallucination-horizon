@@ -39,17 +39,22 @@ pip install -e '.[dev]'
 python -m pytest
 ```
 
-**Real inference: Hugging Face (preferred).** Run the CLI from any
-environment that already has torch, transformers, accelerate and (for 4/8-bit)
-bitsandbytes. The package is pure Python, so `PYTHONPATH=src` is enough and
-nothing has to be installed into that environment:
+**Project environment (tests + real inference).** Since 2026-12-27 the repo has
+its own venv, pinned to the exact package versions POC v2 ran with
+(`docs/poc_v2/environment_hf.txt`; POC v2 itself ran in the shared
+`~/dev/vidi/multi-modality/.venv`, which has since been changed):
 
 ```bash
-HFPY=~/dev/vidi/multi-modality/.venv/bin/python     # existing PyTorch env (torch 2.11, transformers 5.17)
-PYTHONPATH=src $HFPY -m state_interface.cli check-models --config configs/state_interface_hf_smoke.json --provider hf
+uv venv .venv --python 3.14
+uv pip install --python .venv/bin/python --index-strategy unsafe-best-match \
+    -r requirements-hf.lock.txt -e .
+HFPY=.venv/bin/python
+$HFPY -m state_interface.cli check-models --config configs/state_interface_hf_smoke.json --provider hf
 ```
 
-Alternatively, `pip install -e '.[hf]'` installs the backend into this repo's venv.
+Any other environment with torch, transformers, accelerate and bitsandbytes also
+works with `PYTHONPATH=src`, but results are only comparable to POC v2 if the
+versions match.
 
 All commands run from the repository root.
 
@@ -302,6 +307,28 @@ Session summary and status: `docs/research_phase3/SESSION_SUMMARY.md`.
   ```
 * **Exploratory offline analysis** (format ensembling): plan in `docs/research_phase3/OFFLINE_MITIGATION_PLAN.md`;
   script in `reports/phase3_offline/mitigation.py`.
+
+## Placebo v1: gridworld negative control for POC v2 (designed 2026-12-27; NOT run)
+
+POC v2's +0.061 has no placebo floor. `json_keyorder@v2` is `json@v2` with the JSON keys reordered, which is
+semantically null and certified on all 200 POC v2 states. Spec: `docs/placebo_v1/SPEC.md`.
+
+* **Step 1: environment reproduction check.** 100 generations, about 10 min. It reruns `json@v2` on 20 states and
+  compares the output token by token with the frozen POC v2 rows. It is needed because the shared inference
+  environment was changed on 2026-12-10.
+* **Step 2.** On PASS, run 2a: `json_keyorder@v2` only (1,000 generations, about 1.6 h). On FAIL, run 2b: both
+  members of the pair, fresh (2,000 generations, about 3.2 h).
+
+Each step needs approval. The GPU runs, in order:
+
+```bash
+tmux new -d -s placebo "bash reports/placebo_v1/launch.sh repro ~/pilot_logs/placebo_repro_$(date +%Y%m%d_%H%M%S).log"
+PYTHONPATH=src python reports/placebo_v1/repro_check.py --repro results/state_interface/placebo_v1/si_placebo_v1_repro_qwen14b-hf-764a0fcaf7 \
+    --frozen results/state_interface/poc_v2/si_poc_v2_qwen14b-hf-db1b8c434b --out reports/placebo_v1/repro_check.json
+tmux new -d -s placebo "bash reports/placebo_v1/launch.sh 2a ~/pilot_logs/placebo_2a_$(date +%Y%m%d_%H%M%S).log"   # or 2b, as step 1 decides
+PYTHONPATH=src python reports/placebo_v1/analysis.py --poc results/state_interface/poc_v2/si_poc_v2_qwen14b-hf-db1b8c434b \
+    --placebo results/state_interface/placebo_v1/<run id> --json-source frozen --out reports/placebo_v1/analysis_frozen.json   # fresh for 2b
+```
 
 ## Calibration protocol (competence diagnosis; NOT paper-evaluation data)
 
