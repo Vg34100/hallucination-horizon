@@ -1,0 +1,262 @@
+{
+  "status": "placebo v1 analysis (frozen before data)",
+  "poc_run": "results/state_interface/poc_v2/si_poc_v2_qwen14b-hf-db1b8c434b",
+  "placebo_run": "results/state_interface/placebo_v1/si_placebo_v1_qwen14b-hf-f0ddc92283",
+  "json_source": "frozen",
+  "n_states": 200,
+  "samples_per_cell": 5,
+  "reference_4format_exact_excess": {
+    "same": 0.356,
+    "cross": 0.41706666666666664,
+    "excess": 0.061066666666666665,
+    "excess_ci95": [
+      0.04499166666666666,
+      0.0769
+    ],
+    "p_one_sided": 0.000999000999000999,
+    "n_states": 200
+  },
+  "NC1_G_placebo_pair_exact_excess": {
+    "same": 0.371,
+    "cross": 0.4424,
+    "excess": 0.0714,
+    "excess_ci95": [
+      0.04775000000000001,
+      0.09685
+    ],
+    "p_one_sided": 0.000999000999000999,
+    "n_states": 200
+  },
+  "NC2_G_format_pairs_minus_placebo_exact": {
+    "estimate": -0.010333333333333332,
+    "ci95": [
+      -0.04031666666666666,
+      0.019975
+    ],
+    "p_one_sided": 0.7503249675032497,
+    "n_states": 200
+  },
+  "NC2_J_json_pairs_minus_placebo_exact": {
+    "estimate": -0.012933333333333333,
+    "ci95": [
+      -0.04458333333333333,
+      0.019300000000000005
+    ],
+    "p_one_sided": 0.7891210878912108,
+    "n_states": 200
+  },
+  "NC1_G_placebo_pair_quality_excess": {
+    "same": 0.296,
+    "cross": 0.35660000000000003,
+    "excess": 0.06060000000000001,
+    "excess_ci95": [
+      0.03875000000000001,
+      0.0866
+    ],
+    "p_one_sided": 0.000999000999000999,
+    "n_states": 200
+  },
+  "NC2_G_format_pairs_minus_placebo_quality": {
+    "estimate": -0.002599999999999999,
+    "ci95": [
+      -0.02921666666666666,
+      0.02426666666666667
+    ],
+    "p_one_sided": 0.5701429857014298,
+    "n_states": 200
+  },
+  "NC2_J_json_pairs_minus_placebo_quality": {
+    "estimate": -0.004566666666666668,
+    "ci95": [
+      -0.03355,
+      0.022966666666666663
+    ],
+    "p_one_sided": 0.622937706229377,
+    "n_states": 200
+  },
+  "NC1_G_positive": true,
+  "NC2_G_format_specific": false,
+  "placebo_fraction_of_4format_excess": 1.1692139737991267,
+  "quality_rates_by_serializer": {
+    "json": {
+      "optimal": {
+        "rate": 0.6960000000000001,
+        "ci95": [
+          0.644,
+          0.74
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.262,
+        "ci95": [
+          0.215,
+          0.312
+        ]
+      },
+      "invalid": {
+        "rate": 0.021,
+        "ci95": [
+          0.012,
+          0.031000000000000003
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.021,
+        "ci95": [
+          0.012,
+          0.031000000000000003
+        ]
+      }
+    },
+    "key_value": {
+      "optimal": {
+        "rate": 0.699,
+        "ci95": [
+          0.653,
+          0.744
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.214,
+        "ci95": [
+          0.176,
+          0.255
+        ]
+      },
+      "invalid": {
+        "rate": 0.046,
+        "ci95": [
+          0.029,
+          0.064
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.041,
+        "ci95": [
+          0.028,
+          0.055
+        ]
+      }
+    },
+    "natural_language": {
+      "optimal": {
+        "rate": 0.834,
+        "ci95": [
+          0.795,
+          0.87
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.135,
+        "ci95": [
+          0.10200000000000001,
+          0.168
+        ]
+      },
+      "invalid": {
+        "rate": 0.021,
+        "ci95": [
+          0.011000000000000001,
+          0.033
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.01,
+        "ci95": [
+          0.004,
+          0.017
+        ]
+      }
+    },
+    "predicates": {
+      "optimal": {
+        "rate": 0.602,
+        "ci95": [
+          0.554,
+          0.648
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.211,
+        "ci95": [
+          0.169,
+          0.253
+        ]
+      },
+      "invalid": {
+        "rate": 0.15,
+        "ci95": [
+          0.123,
+          0.18
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.037000000000000005,
+        "ci95": [
+          0.026000000000000002,
+          0.048
+        ]
+      }
+    },
+    "json_pair": {
+      "optimal": {
+        "rate": 0.6960000000000001,
+        "ci95": [
+          0.651,
+          0.741
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.262,
+        "ci95": [
+          0.217,
+          0.311
+        ]
+      },
+      "invalid": {
+        "rate": 0.021,
+        "ci95": [
+          0.012,
+          0.032
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.021,
+        "ci95": [
+          0.012,
+          0.031000000000000003
+        ]
+      }
+    },
+    "json_keyorder": {
+      "optimal": {
+        "rate": 0.551,
+        "ci95": [
+          0.497,
+          0.601
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.369,
+        "ci95": [
+          0.317,
+          0.419
+        ]
+      },
+      "invalid": {
+        "rate": 0.053000000000000005,
+        "ci95": [
+          0.035,
+          0.07300000000000001
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.027000000000000003,
+        "ci95": [
+          0.017,
+          0.037000000000000005
+        ]
+      }
+    }
+  }
+}

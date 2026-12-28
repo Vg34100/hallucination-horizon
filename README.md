@@ -308,7 +308,7 @@ Session summary and status: `docs/research_phase3/SESSION_SUMMARY.md`.
 * **Exploratory offline analysis** (format ensembling): plan in `docs/research_phase3/OFFLINE_MITIGATION_PLAN.md`;
   script in `reports/phase3_offline/mitigation.py`.
 
-## Placebo v1: gridworld negative control for POC v2 (designed 2026-12-27; NOT run)
+## Placebo v1: gridworld negative control for POC v2 (run 2026-12-27; results in `reports/placebo_v1/RESULTS.md`)
 
 POC v2's +0.061 has no placebo floor. `json_keyorder@v2` is `json@v2` with the JSON keys reordered, which is
 semantically null and certified on all 200 POC v2 states. Spec: `docs/placebo_v1/SPEC.md`.
