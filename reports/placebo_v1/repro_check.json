@@ -1,0 +1,26 @@
+{
+  "status": "placebo v1 step-1 reproduction check (rule fixed before data)",
+  "repro_run": "results/state_interface/placebo_v1/si_placebo_v1_repro_qwen14b-hf-764a0fcaf7",
+  "frozen_run": "results/state_interface/poc_v2/si_poc_v2_qwen14b-hf-db1b8c434b",
+  "n_rows": 100,
+  "n_states": 20,
+  "error_rows": 0,
+  "prompt_hash_mismatches": 0,
+  "seed_mismatches": 0,
+  "token_identical_rate": 1.0,
+  "exact_action_agreement_rate": 1.0,
+  "thresholds": {
+    "token_identical_min": 0.95,
+    "exact_action_agreement_min": 0.95
+  },
+  "load_fingerprints": {
+    "repro": [
+      "cb0f3a0f482636fb"
+    ],
+    "frozen": [
+      "cb0f3a0f482636fb"
+    ]
+  },
+  "PASS": true,
+  "next_step": "2a: configs/placebo_v1/placebo_v1_qwen14b.json (pair with frozen json@v2)"
+}
