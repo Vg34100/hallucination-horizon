@@ -1,6 +1,9 @@
 # GPU job register (operational; updated 2026-10-21)
 
 **Rules**
+* Since 2026-12-27 every GPU job goes through the machine-wide queue `gpu-queue` (`~/.local/bin/gpu-queue`, shared
+  with other projects): `tmux new -d -s <name> "gpu-queue run <name> --need-gb 13 -- bash <launch script> ..."`.
+  Check it with `gpu-queue status`.
 * One model process at a time. `reports/ops/gpu_guard.sh` refuses to start a job if any
   `state_interface…cli`/`benchmarks` process is running. Under WSL, `nvidia-smi --query-compute-apps` lists no
   processes and must not be used as a busy check.
