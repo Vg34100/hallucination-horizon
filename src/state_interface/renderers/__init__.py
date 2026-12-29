@@ -12,6 +12,7 @@ from state_interface.renderers.natural_language import NaturalLanguageRenderer
 from state_interface.renderers.mechanism_v1 import MECHANISM_V1
 from state_interface.renderers.mechanism_v2 import MECHANISM_V2
 from state_interface.renderers.placebo_v2 import PLACEBO_V2
+from state_interface.renderers.order_v1 import ORDER_V1
 from state_interface.renderers.predicates import PredicateRenderer
 
 PRIMARY_SERIALIZERS: tuple[str, ...] = ("natural_language", "json", "key_value", "predicates")
@@ -26,6 +27,7 @@ MECHANISM_SERIALIZERS_V1: tuple[str, ...] = tuple(r.qualified_id for r in MECHAN
 MECHANISM_SERIALIZERS_V2: tuple[str, ...] = tuple(r.qualified_id for r in MECHANISM_V2)
 # Gridworld placebo (semantically null JSON key reordering of json@v2; docs/placebo_v1/). Never a primary serializer.
 PLACEBO_SERIALIZERS_V2: tuple[str, ...] = tuple(r.qualified_id for r in PLACEBO_V2)
+ORDER_SERIALIZERS_V1: tuple[str, ...] = tuple(r.qualified_id for r in ORDER_V1)
 
 _REGISTRY: dict[str, Renderer] = {
     r.serializer_id: r
@@ -36,7 +38,7 @@ _REGISTRY: dict[str, Renderer] = {
 
 # Versioned registry: "id@version" -> renderer. A bare id means the v1 renderer
 # registered in _REGISTRY, so all pre-v2 configs and run identities are unchanged.
-_VERSIONED: dict[str, Renderer] = {r.qualified_id: r for r in list(_REGISTRY.values()) + list(FROZEN_V2) + list(MECHANISM_V1) + list(MECHANISM_V2) + list(PLACEBO_V2)}
+_VERSIONED: dict[str, Renderer] = {r.qualified_id: r for r in list(_REGISTRY.values()) + list(FROZEN_V2) + list(MECHANISM_V1) + list(MECHANISM_V2) + list(PLACEBO_V2) + list(ORDER_V1)}
 
 
 def get_renderer(serializer_ref: str) -> Renderer:
@@ -52,4 +54,4 @@ def all_renderers() -> list[Renderer]:
     return [_REGISTRY[s] for s in PRIMARY_SERIALIZERS]
 
 
-__all__ = ["DecodeError", "Renderer", "PRIMARY_SERIALIZERS", "PRIMARY_SERIALIZERS_V2", "CALIBRATION_SERIALIZERS", "MECHANISM_SERIALIZERS_V1", "PLACEBO_SERIALIZERS_V2", "get_renderer", "all_renderers"]
+__all__ = ["DecodeError", "Renderer", "PRIMARY_SERIALIZERS", "PRIMARY_SERIALIZERS_V2", "CALIBRATION_SERIALIZERS", "MECHANISM_SERIALIZERS_V1", "PLACEBO_SERIALIZERS_V2", "ORDER_SERIALIZERS_V1", "get_renderer", "all_renderers"]

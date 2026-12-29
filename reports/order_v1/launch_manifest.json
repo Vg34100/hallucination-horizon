@@ -1,0 +1,37 @@
+{
+ "purpose": "Launch manifest for key-order study v1 (docs/order_v1/SPEC.md). Written BEFORE any order-study output.",
+ "written": "2026-12-29",
+ "bank_sha256": "2ad1bf0176b3eb75f4c56b1dd44515529a94e2cd7f6a94122ce3f701c09a7b93",
+ "hashes_sha256": {
+  "src/state_interface/renderers/order_v1.py": "399cafe1b63c3f1a4f28bc812b8a3bbc4a1f929b809c3cc7fe9a224a4222b71e",
+  "src/state_interface/renderers/placebo_v2.py": "3a8e705882702046221092f5c0df0b651af7fda11d3beb7b504460fef66641d0",
+  "reports/order_v1/analysis.py": "dca2bd3f4740fc2355a075ee2a60fd37534906d51bd53a46f34a17071212e953",
+  "reports/placebo_v1/analysis.py": "d2cf590926098359336d773aace01c051d71ae09928f5a8e91137a73a7efa2c0",
+  "reports/order_v1/launch.sh": "8582f8ab47295ed07ebd1dc48e8c87f4cf2fe90cc72caf8388f59784e83f5242",
+  "docs/order_v1/SPEC.md": "35719278fb5592a6da7ac5cf2177cd0f625ebaf0e86f8a33cbb613435ab57b15",
+  "requirements-hf.lock.txt": "154fe76308d5728e470fe917dd901db4c2ff6737aa4a75a07b3c48fce4310ed6"
+ },
+ "runs": {
+  "smoke": {
+   "config": "configs/order_v1/order_v1_smoke.json",
+   "config_sha256": "9f7d8363270cad63600eb1a4422943fc1be92372c112782680ed959f3d01274c",
+   "expected_run_id": null,
+   "expected_run_dir": null,
+   "generations": 135
+  },
+  "A": {
+   "config": "configs/order_v1/order_v1_A_qwen14b.json",
+   "config_sha256": "2f717b4616a57881808abc3144665aa84dca4a86a0083411c1f0ee3a4fcb004c",
+   "expected_run_id": "si_order_v1_A_qwen14b-hf-a16bc9b9f7",
+   "expected_run_dir": "results/state_interface/order_v1/si_order_v1_A_qwen14b-hf-a16bc9b9f7",
+   "generations": 6000
+  },
+  "B": {
+   "config": "configs/order_v1/order_v1_B_qwen14b.json",
+   "config_sha256": "998758c1317327073cde042ef2398581c1af549b148c97057469a4951da1f87e",
+   "expected_run_id": "si_order_v1_B_qwen14b-hf-ae1f9f0136",
+   "expected_run_dir": "results/state_interface/order_v1/si_order_v1_B_qwen14b-hf-ae1f9f0136",
+   "generations": 3000
+  }
+ }
+}
