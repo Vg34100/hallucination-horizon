@@ -1,0 +1,326 @@
+{
+  "status": "order v1 analysis (frozen before data)",
+  "stage_a": "results/state_interface/order_v1/si_order_v1_A_qwen14b-hf-a16bc9b9f7",
+  "stage_b": null,
+  "n_states": 200,
+  "samples_per_cell": 5,
+  "P1_placebo_replication_exact_excess": {
+    "same": 0.3855,
+    "cross": 0.4516,
+    "excess": 0.0661,
+    "excess_ci95": [
+      0.04365,
+      0.08920000000000002
+    ],
+    "p_one_sided": 0.000999000999000999,
+    "n_states": 200,
+    "p_holm": 0.004995004995004995
+  },
+  "P1_positive": true,
+  "P2_variant_exact_excess": {
+    "json_keyorder": {
+      "same": 0.3855,
+      "cross": 0.4516,
+      "excess": 0.0661,
+      "excess_ci95": [
+        0.04365,
+        0.08920000000000002
+      ],
+      "p_one_sided": 0.000999000999000999,
+      "n_states": 200,
+      "p_holm": 0.004995004995004995
+    },
+    "json_toporder": {
+      "same": 0.35325,
+      "cross": 0.3774,
+      "excess": 0.02415,
+      "excess_ci95": [
+        0.008150000000000001,
+        0.04095
+      ],
+      "p_one_sided": 0.001998001998001998,
+      "n_states": 200,
+      "p_holm": 0.005994005994005994
+    },
+    "json_innerorder": {
+      "same": 0.3705,
+      "cross": 0.4636,
+      "excess": 0.0931,
+      "excess_ci95": [
+        0.06590000000000001,
+        0.1228
+      ],
+      "p_one_sided": 0.000999000999000999,
+      "n_states": 200,
+      "p_holm": 0.004995004995004995
+    },
+    "json_perm1": {
+      "same": 0.366,
+      "cross": 0.387,
+      "excess": 0.021000000000000005,
+      "excess_ci95": [
+        0.0046,
+        0.03900000000000001
+      ],
+      "p_one_sided": 0.001998001998001998,
+      "n_states": 200,
+      "p_holm": 0.005994005994005994
+    },
+    "json_perm2": {
+      "same": 0.3435,
+      "cross": 0.3584,
+      "excess": 0.014900000000000007,
+      "excess_ci95": [
+        0.0006500000000000076,
+        0.029050000000000006
+      ],
+      "p_one_sided": 0.02197802197802198,
+      "n_states": 200,
+      "p_holm": 0.02197802197802198
+    }
+  },
+  "P2_variant_optimal_rate_minus_json": {
+    "json_keyorder": {
+      "estimate": -0.14400000000000002,
+      "ci95": [
+        -0.188,
+        -0.10200000000000001
+      ],
+      "p_two_sided": 9.999000099990002e-05,
+      "p_holm": 0.0004999500049995
+    },
+    "json_toporder": {
+      "estimate": -0.042,
+      "ci95": [
+        -0.078,
+        -0.005999999999999997
+      ],
+      "p_two_sided": 0.025197480251974803,
+      "p_holm": 0.05039496050394961
+    },
+    "json_innerorder": {
+      "estimate": -0.14300000000000002,
+      "ci95": [
+        -0.188,
+        -0.096
+      ],
+      "p_two_sided": 9.999000099990002e-05,
+      "p_holm": 0.0004999500049995
+    },
+    "json_perm1": {
+      "estimate": -0.048,
+      "ci95": [
+        -0.08399999999999999,
+        -0.012999999999999998
+      ],
+      "p_two_sided": 0.010498950104989501,
+      "p_holm": 0.0314968503149685
+    },
+    "json_perm2": {
+      "estimate": -0.036000000000000004,
+      "ci95": [
+        -0.07,
+        -0.005
+      ],
+      "p_two_sided": 0.031996800319968,
+      "p_holm": 0.05039496050394961
+    }
+  },
+  "P2_factor_carries_placebo_effect": {
+    "json_toporder": false,
+    "json_innerorder": true
+  },
+  "P3_keyorder_floor_exact": {
+    "estimate": 0.04385000000000001,
+    "ci95": [
+      0.03125000000000001,
+      0.057260000000000005
+    ],
+    "range_over_variants": [
+      0.014900000000000007,
+      0.0931
+    ]
+  },
+  "quality_rates_by_serializer": {
+    "json": {
+      "optimal": {
+        "rate": 0.676,
+        "ci95": [
+          0.628,
+          0.723
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.273,
+        "ci95": [
+          0.228,
+          0.319
+        ]
+      },
+      "invalid": {
+        "rate": 0.025,
+        "ci95": [
+          0.014,
+          0.037000000000000005
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.026000000000000002,
+        "ci95": [
+          0.016,
+          0.037000000000000005
+        ]
+      }
+    },
+    "json_keyorder": {
+      "optimal": {
+        "rate": 0.532,
+        "ci95": [
+          0.481,
+          0.582
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.377,
+        "ci95": [
+          0.327,
+          0.428
+        ]
+      },
+      "invalid": {
+        "rate": 0.063,
+        "ci95": [
+          0.046,
+          0.082
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.028,
+        "ci95": [
+          0.017,
+          0.04
+        ]
+      }
+    },
+    "json_toporder": {
+      "optimal": {
+        "rate": 0.634,
+        "ci95": [
+          0.584,
+          0.685
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.304,
+        "ci95": [
+          0.255,
+          0.352
+        ]
+      },
+      "invalid": {
+        "rate": 0.031,
+        "ci95": [
+          0.02,
+          0.044000000000000004
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.031000000000000003,
+        "ci95": [
+          0.021,
+          0.043000000000000003
+        ]
+      }
+    },
+    "json_innerorder": {
+      "optimal": {
+        "rate": 0.533,
+        "ci95": [
+          0.47900000000000004,
+          0.584
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.398,
+        "ci95": [
+          0.34500000000000003,
+          0.452
+        ]
+      },
+      "invalid": {
+        "rate": 0.032,
+        "ci95": [
+          0.02,
+          0.045000000000000005
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.037000000000000005,
+        "ci95": [
+          0.024,
+          0.053000000000000005
+        ]
+      }
+    },
+    "json_perm1": {
+      "optimal": {
+        "rate": 0.628,
+        "ci95": [
+          0.575,
+          0.68
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.28900000000000003,
+        "ci95": [
+          0.244,
+          0.337
+        ]
+      },
+      "invalid": {
+        "rate": 0.047,
+        "ci95": [
+          0.032,
+          0.062
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.036000000000000004,
+        "ci95": [
+          0.025,
+          0.048
+        ]
+      }
+    },
+    "json_perm2": {
+      "optimal": {
+        "rate": 0.64,
+        "ci95": [
+          0.589,
+          0.6900000000000001
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.291,
+        "ci95": [
+          0.24,
+          0.343
+        ]
+      },
+      "invalid": {
+        "rate": 0.041,
+        "ci95": [
+          0.027,
+          0.057
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.028,
+        "ci95": [
+          0.017,
+          0.039
+        ]
+      }
+    }
+  }
+}
