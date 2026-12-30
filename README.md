@@ -330,6 +330,20 @@ PYTHONPATH=src python reports/placebo_v1/analysis.py --poc results/state_interfa
     --placebo results/state_interface/placebo_v1/<run id> --json-source frozen --out reports/placebo_v1/analysis_frozen.json   # fresh for 2b
 ```
 
+## Running on luso (shared lab GPU server)
+
+Since 2026-12-29 GPU studies can run on luso (RTX 3090 Ti, 24 GB) instead of the local 5080. Reach it with
+`ucd-ssh` (UC Davis VPN). Big files never go in the NFS home, which is shared and nearly full:
+
+* `/mnt/scratch/nvme/prodriguezqu/` (private, mode 700) is a **working copy only**. Scratch is not backed up.
+  It holds `env.sh` (source it first: HF cache, uv cache, Python installs and gpu-queue state), `hf/`, `uv-cache/`,
+  and `spatial_failure/` (this repo, synced with rsync, with its own `.venv` built from `requirements-hf.lock.txt`).
+* Copy results back to the PC after every run. The PC and GitHub stay the source of truth.
+* luso is shared with other users and with another of the user's projects. Before any job, check `nvidia-smi`, and
+  start every job through `gpu-queue` (installed in `~/.local/bin` there):
+  `tmux new -d -s <name> "source /mnt/scratch/nvme/prodriguezqu/env.sh; cd $SCRATCH/spatial_failure; gpu-queue run <name> --need-gb 13 -- bash reports/order_v1/launch.sh <step> <log>"`
+* Rows from luso are never mixed with rows from the 5080: a different GPU gives different tokens.
+
 ## Calibration protocol (competence diagnosis; NOT paper-evaluation data)
 
 `configs/calibration/calib_{current,reasoning,ascii,explicit_valid}.json` run
