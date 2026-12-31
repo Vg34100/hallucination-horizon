@@ -30,6 +30,28 @@ Numbers: `analysis_stageA.json`.
 say which swap matters; a likely candidate is y-before-x ordering conflicting with `[x, y]` positions. A follow-up
 would vary one inner object at a time.
 
-## Stage B, P4 (formats vs floor)
+## Stage B (2026-12-30 08:55 to 16:50), P4
 
-Running on luso since 2026-12-30 08:55 (`si_order_v1_B_qwen14b-hf-ae1f9f0136`, 3,000 generations).
+Run `si_order_v1_B_qwen14b-hf-ae1f9f0136`: 3,000/3,000 ok, same load fingerprint `f7daa1e3489477e5`, uninterrupted.
+Numbers: `analysis_full.json`, which recomputes P1–P3 identically from the same rows.
+
+| quantity | estimate | 95% CI | one-sided p |
+|---|---|---|---|
+| 4-format excess on luso (POC v2 replication; 5080: +0.061) | +0.052 | [0.036, 0.068] | 0.001 |
+| **P4: formats minus key-order floor** | +0.008 | [−0.012, 0.027] | 0.22 |
+| NC2-G with json_keyorder only (placebo v1 replication; 5080: −0.010) | −0.014 | [−0.043, 0.012] | 0.85 |
+
+* The POC v2 format effect **replicates on new hardware** (+0.052, p = 0.001).
+* **P4: formats do not exceed the floor.** SPEC reading: *format sensitivity is not distinguishable from key-order
+  sensitivity.* Switching between JSON, key-value, NL and predicates moves actions about as much as meaningless key
+  reorderings of one JSON.
+
+**Descriptive.** Optimal-action rates on luso: NL 0.813, key_value 0.709, json 0.676, predicates 0.607. The inner
+key swaps alone (0.533) cost about as much accuracy as the gap between the best and worst formats.
+
+## Overall reading (Qwen2.5-14B; two machines)
+
+1. Matched-state behaviour shifts with representation, robustly: POC v2, placebo v1, and both stages here.
+2. That shift is **not specific to format type**. Meaningless key order produces as much, in both domains tested.
+3. Within key order, the disruptive part is the **inner, coordinate-related swaps**, not block placement. The next
+   question is which coordinate swap matters (exploratory hypothesis: y-before-x).
