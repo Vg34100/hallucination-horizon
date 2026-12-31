@@ -1,0 +1,26 @@
+{
+  "status": "swap v1 step-1 reproduction check (placebo v1 rule, fixed before data)",
+  "repro_run": "results/state_interface/swap_v1/si_swap_v1_repro_qwen14b-hf-ad2d9e82af",
+  "frozen_run": "results/state_interface/order_v1/si_order_v1_A_qwen14b-hf-a16bc9b9f7",
+  "n_rows": 100,
+  "n_states": 20,
+  "error_rows": 0,
+  "prompt_hash_mismatches": 0,
+  "seed_mismatches": 0,
+  "token_identical_rate": 1.0,
+  "exact_action_agreement_rate": 1.0,
+  "thresholds": {
+    "token_identical_min": 0.95,
+    "exact_action_agreement_min": 0.95
+  },
+  "load_fingerprints": {
+    "repro": [
+      "f7daa1e3489477e5"
+    ],
+    "frozen": [
+      "f7daa1e3489477e5"
+    ]
+  },
+  "PASS": true,
+  "next_step": "2a: configs/swap_v1/swap_v1_qwen14b.json (pair with order v1 stage A json + innerorder)"
+}
