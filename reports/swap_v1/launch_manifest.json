@@ -1,0 +1,42 @@
+{
+ "purpose": "Launch manifest for single-swap study v1 (docs/swap_v1/SPEC.md). Written BEFORE any swap-study output.",
+ "written": "2026-12-31",
+ "bank_sha256": "2ad1bf0176b3eb75f4c56b1dd44515529a94e2cd7f6a94122ce3f701c09a7b93",
+ "reference_run": "results/state_interface/order_v1/si_order_v1_A_qwen14b-hf-a16bc9b9f7",
+ "reference_generations_sha256": "7e8cc38605d70f7ee49dad129eccb391eeca60b645adcb7b6b1b2e6e4a1690b8",
+ "hashes_sha256": {
+  "src/state_interface/renderers/swap_v1.py": "6985e152de8f0fda3f25c4e608d00dbbaabd0940778319ac9cd38e3a6e175555",
+  "src/state_interface/renderers/placebo_v2.py": "3a8e705882702046221092f5c0df0b651af7fda11d3beb7b504460fef66641d0",
+  "reports/swap_v1/analysis.py": "1dd47e0499f19c53348ef2eac9fcc8640f727295d6f70f04fe11e41f0665f5eb",
+  "reports/swap_v1/repro_check.py": "1f60716f0e4b0182028971f7195fe6cbdb7d854ece9e7088f9ae36efa82834ca",
+  "reports/order_v1/analysis.py": "dca2bd3f4740fc2355a075ee2a60fd37534906d51bd53a46f34a17071212e953",
+  "reports/placebo_v1/analysis.py": "d2cf590926098359336d773aace01c051d71ae09928f5a8e91137a73a7efa2c0",
+  "reports/placebo_v1/repro_check.py": "fc32ea6ced94d87ac6ccc55be0bb47ee1b46da78b2cdafd5470ecebd154dd3f6",
+  "reports/swap_v1/launch.sh": "5d6681e8cfa6903611fcb554c6a2a09712991af189e0d0f1812b477ad33b92f9",
+  "docs/swap_v1/SPEC.md": "861974aac10efa3b518a346954338161a3a2c7050a4d8ff6fde97ba7dd5122fa",
+  "requirements-hf.lock.txt": "154fe76308d5728e470fe917dd901db4c2ff6737aa4a75a07b3c48fce4310ed6"
+ },
+ "runs": {
+  "repro": {
+   "config": "configs/swap_v1/swap_v1_repro_qwen14b.json",
+   "config_sha256": "35fa4aa55a3ced86c4f7a91680644beea03488a7e185ba9f3575f90eb7fa83f5",
+   "expected_run_id": "si_swap_v1_repro_qwen14b-hf-ad2d9e82af",
+   "expected_run_dir": "results/state_interface/swap_v1/si_swap_v1_repro_qwen14b-hf-ad2d9e82af",
+   "generations": 100
+  },
+  "2a": {
+   "config": "configs/swap_v1/swap_v1_qwen14b.json",
+   "config_sha256": "0b1d5c84a52def08c00e2591bd742b64d5e3f56a17ac5edf0c0c6fe194e6a860",
+   "expected_run_id": "si_swap_v1_qwen14b-hf-9bcd7e8263",
+   "expected_run_dir": "results/state_interface/swap_v1/si_swap_v1_qwen14b-hf-9bcd7e8263",
+   "generations": 4000
+  },
+  "2b": {
+   "config": "configs/swap_v1/swap_v1_fresh_qwen14b.json",
+   "config_sha256": "196bea55bab7e84fcbe3afc285ff7f8e608a5451d2942861c44ebe897fdde5cf",
+   "expected_run_id": "si_swap_v1_fresh_qwen14b-hf-f9dc8f0a59",
+   "expected_run_dir": "results/state_interface/swap_v1/si_swap_v1_fresh_qwen14b-hf-f9dc8f0a59",
+   "generations": 6000
+  }
+ }
+}

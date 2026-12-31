@@ -330,6 +330,15 @@ PYTHONPATH=src python reports/placebo_v1/analysis.py --poc results/state_interfa
     --placebo results/state_interface/placebo_v1/<run id> --json-source frozen --out reports/placebo_v1/analysis_frozen.json   # fresh for 2b
 ```
 
+## Single-swap study v1 (designed 2026-12-31; NOT run)
+
+Order study v1 (`reports/order_v1/RESULTS.md`) found that reversing four inner key orders of `json@v2` at once
+(`grid`, `origin`, `axes`, action deltas) costs about 14 points of optimal-action rate. This study tests each swap
+alone on luso: `docs/swap_v1/SPEC.md` (pre-registration), `src/state_interface/renderers/swap_v1.py`,
+`configs/swap_v1/`, `reports/swap_v1/{launch.sh,repro_check.py,analysis.py}`. Step 1 (100 generations) checks that
+luso still reproduces the order v1 stage A rows; on PASS step 2a runs only the 4 swap arms (4,000 generations, about
+12 h), on FAIL step 2b reruns all 6 arms (6,000, about 18 h).
+
 ## Running on luso (shared lab GPU server)
 
 Since 2026-12-29 GPU studies can run on luso (RTX 3090 Ti, 24 GB) instead of the local 5080. Reach it with
