@@ -330,7 +330,7 @@ PYTHONPATH=src python reports/placebo_v1/analysis.py --poc results/state_interfa
     --placebo results/state_interface/placebo_v1/<run id> --json-source frozen --out reports/placebo_v1/analysis_frozen.json   # fresh for 2b
 ```
 
-## Single-swap study v1 (designed 2026-12-31; NOT run)
+## Single-swap study v1 (run 2026-12-31 to 2027-01-01; results in `reports/swap_v1/RESULTS.md`)
 
 Order study v1 (`reports/order_v1/RESULTS.md`) found that reversing four inner key orders of `json@v2` at once
 (`grid`, `origin`, `axes`, action deltas) costs about 14 points of optimal-action rate. This study tests each swap

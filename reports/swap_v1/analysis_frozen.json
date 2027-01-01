@@ -1,0 +1,325 @@
+{
+  "status": "swap v1 analysis (frozen before data)",
+  "swaps_run": "results/state_interface/swap_v1/si_swap_v1_qwen14b-hf-9bcd7e8263",
+  "ref_run": "results/state_interface/order_v1/si_order_v1_A_qwen14b-hf-a16bc9b9f7",
+  "ref_source": "separate run (2a)",
+  "n_states": 200,
+  "samples_per_cell": 5,
+  "S0_innerorder_optimal_rate_minus_json": {
+    "estimate": -0.14300000000000002,
+    "ci95": [
+      -0.184,
+      -0.099
+    ],
+    "p_two_sided": 9.999000099990002e-05
+  },
+  "S0_innerorder_exact_excess": {
+    "same": 0.3705,
+    "cross": 0.4636,
+    "excess": 0.0931,
+    "excess_ci95": [
+      0.06590000000000001,
+      0.1228
+    ],
+    "p_one_sided": 0.000999000999000999,
+    "n_states": 200
+  },
+  "S1_swap_optimal_rate_minus_json": {
+    "json_swapgrid": {
+      "estimate": -0.093,
+      "ci95": [
+        -0.134,
+        -0.053
+      ],
+      "p_two_sided": 9.999000099990002e-05,
+      "p_holm": 0.00039996000399960006
+    },
+    "json_swaporigin": {
+      "estimate": 0.013,
+      "ci95": [
+        -0.017000000000000005,
+        0.046
+      ],
+      "p_two_sided": 0.48175182481751827,
+      "p_holm": 0.9635036496350365
+    },
+    "json_swapaxes": {
+      "estimate": -0.009999999999999998,
+      "ci95": [
+        -0.039999999999999994,
+        0.019000000000000003
+      ],
+      "p_two_sided": 0.5560443955604439,
+      "p_holm": 0.9635036496350365
+    },
+    "json_swapdelta": {
+      "estimate": -0.068,
+      "ci95": [
+        -0.102,
+        -0.034999999999999996
+      ],
+      "p_two_sided": 9.999000099990002e-05,
+      "p_holm": 0.00039996000399960006
+    }
+  },
+  "S1_swap_exact_excess": {
+    "json_swapgrid": {
+      "same": 0.371,
+      "cross": 0.4176,
+      "excess": 0.0466,
+      "excess_ci95": [
+        0.025850000000000005,
+        0.0698
+      ],
+      "p_one_sided": 0.000999000999000999,
+      "n_states": 200,
+      "p_holm": 0.003996003996003996
+    },
+    "json_swaporigin": {
+      "same": 0.34800000000000003,
+      "cross": 0.356,
+      "excess": 0.008000000000000002,
+      "excess_ci95": [
+        -0.0059000000000000025,
+        0.022200000000000004
+      ],
+      "p_one_sided": 0.12387612387612387,
+      "n_states": 200,
+      "p_holm": 0.24775224775224775
+    },
+    "json_swapaxes": {
+      "same": 0.34700000000000003,
+      "cross": 0.342,
+      "excess": -0.0049999999999999975,
+      "excess_ci95": [
+        -0.01585,
+        0.006950000000000001
+      ],
+      "p_one_sided": 0.8021978021978022,
+      "n_states": 200,
+      "p_holm": 0.8021978021978022
+    },
+    "json_swapdelta": {
+      "same": 0.364,
+      "cross": 0.3808,
+      "excess": 0.0168,
+      "excess_ci95": [
+        0.0009499999999999978,
+        0.03495
+      ],
+      "p_one_sided": 0.011988011988011988,
+      "n_states": 200,
+      "p_holm": 0.03596403596403597
+    }
+  },
+  "S1_harmful": {
+    "json_swapgrid": true,
+    "json_swaporigin": false,
+    "json_swapaxes": false,
+    "json_swapdelta": true
+  },
+  "S1_main_driver": {
+    "json_swapgrid": true,
+    "json_swaporigin": false,
+    "json_swapaxes": false,
+    "json_swapdelta": false
+  },
+  "S2_yfirst_contrast": {
+    "estimate": 0.06999999999999999,
+    "ci95": [
+      0.04633333333333334,
+      0.095
+    ],
+    "p_one_sided": 9.999000099990002e-05,
+    "supported": true
+  },
+  "S3_additivity_sum_of_swaps_minus_innerorder": {
+    "estimate": -0.015000000000000005,
+    "ci95": [
+      -0.098,
+      0.07300000000000001
+    ]
+  },
+  "quality_rates_by_serializer": {
+    "json": {
+      "optimal": {
+        "rate": 0.676,
+        "ci95": [
+          0.625,
+          0.723
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.273,
+        "ci95": [
+          0.225,
+          0.318
+        ]
+      },
+      "invalid": {
+        "rate": 0.025,
+        "ci95": [
+          0.013000000000000001,
+          0.038
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.026000000000000002,
+        "ci95": [
+          0.016,
+          0.038
+        ]
+      }
+    },
+    "json_innerorder": {
+      "optimal": {
+        "rate": 0.533,
+        "ci95": [
+          0.47800000000000004,
+          0.584
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.398,
+        "ci95": [
+          0.34700000000000003,
+          0.451
+        ]
+      },
+      "invalid": {
+        "rate": 0.032,
+        "ci95": [
+          0.021,
+          0.045000000000000005
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.037000000000000005,
+        "ci95": [
+          0.024,
+          0.051000000000000004
+        ]
+      }
+    },
+    "json_swapgrid": {
+      "optimal": {
+        "rate": 0.583,
+        "ci95": [
+          0.531,
+          0.633
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.35,
+        "ci95": [
+          0.297,
+          0.398
+        ]
+      },
+      "invalid": {
+        "rate": 0.031000000000000003,
+        "ci95": [
+          0.021,
+          0.042
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.036000000000000004,
+        "ci95": [
+          0.023,
+          0.051000000000000004
+        ]
+      }
+    },
+    "json_swaporigin": {
+      "optimal": {
+        "rate": 0.6890000000000001,
+        "ci95": [
+          0.638,
+          0.736
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.269,
+        "ci95": [
+          0.221,
+          0.316
+        ]
+      },
+      "invalid": {
+        "rate": 0.017,
+        "ci95": [
+          0.01,
+          0.026000000000000002
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.025,
+        "ci95": [
+          0.015000000000000001,
+          0.036000000000000004
+        ]
+      }
+    },
+    "json_swapaxes": {
+      "optimal": {
+        "rate": 0.666,
+        "ci95": [
+          0.616,
+          0.716
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.279,
+        "ci95": [
+          0.228,
+          0.327
+        ]
+      },
+      "invalid": {
+        "rate": 0.023,
+        "ci95": [
+          0.013000000000000001,
+          0.034
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.032,
+        "ci95": [
+          0.021,
+          0.044000000000000004
+        ]
+      }
+    },
+    "json_swapdelta": {
+      "optimal": {
+        "rate": 0.608,
+        "ci95": [
+          0.557,
+          0.659
+        ]
+      },
+      "valid_suboptimal": {
+        "rate": 0.332,
+        "ci95": [
+          0.28300000000000003,
+          0.382
+        ]
+      },
+      "invalid": {
+        "rate": 0.033,
+        "ci95": [
+          0.02,
+          0.047
+        ]
+      },
+      "parse_failure": {
+        "rate": 0.027000000000000003,
+        "ci95": [
+          0.018000000000000002,
+          0.037000000000000005
+        ]
+      }
+    }
+  }
+}
